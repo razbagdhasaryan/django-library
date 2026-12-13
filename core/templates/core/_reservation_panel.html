@@ -1,0 +1,24 @@
+{% load i18n %}
+<section class="reserve-box reservation-panel" id="reserveBook{{ book.pk }}" data-reservation-panel>
+  <div class="reserve-top"><p class="eyebrow">{% translate "Local library" %}</p>{% if available_copies %}<span class="stock"><i aria-hidden="true"></i>{% blocktranslate count n=available_copies %}{{ n }} copy available{% plural %}{{ n }} copies available{% endblocktranslate %}</span>{% else %}<span class="stock out"><i aria-hidden="true"></i>{% translate "Currently unavailable" %}</span>{% endif %}</div>
+  {% if my_loan %}<h3>{% translate my_loan.state_label %}</h3>{% if my_loan.is_pending %}<p>{% translate "Pick up by" %} {{ my_loan.hold_expires_at|date:"j M, H:i" }}</p>{% elif my_loan.is_on_loan %}<p>{% translate "Due date" %} · {{ my_loan.due_date|date:"j M Y" }}</p>{% endif %}<a class="btn btn-dark" href="{% url 'borrow_slip' my_loan.borrow_token %}">{% translate "Open my slip" %}<span aria-hidden="true">→</span></a>
+  {% elif my_entry and not my_entry.paused %}<h3>{% translate "You are on the waiting list" %}</h3><p>{% blocktranslate %}Your place in the waiting list is {{ position }}.{% endblocktranslate %}</p><form method="post" action="{% url 'leave_queue' book.pk %}" data-confirm="{% translate 'Leave this waiting list?' %}">{% csrf_token %}<button class="btn btn-line">{% translate "Leave waiting list" %}</button></form>
+  {% elif can_reserve and sign_in_to_borrow %}<p>{% translate "Sign in to reserve this copy. Your book will wait at the library for pickup." %}</p><a class="btn btn-dark" href="{% url 'login' %}?next={{ request.path|urlencode }}">{% translate "Sign in to reserve" %}<span aria-hidden="true">→</span></a>
+  {% elif can_reserve or circulating and user.is_authenticated %}
+    <p class="reservation-promise">{% if can_reserve %}{% blocktranslate %}Held for {{ hold_hours }} hours. Your {{ loan_days }}-day loan starts when you collect it.{% endblocktranslate %}{% else %}{% translate "When a copy returns, the first eligible reader gets a reservation on their shelf." %}{% endif %}</p>
+    <form method="post" class="borrow-form" id="borrowForm{{ book.pk }}" action="{% url 'reserve_book' book.pk %}" data-async-action="reserve" data-book-id="{{ book.pk }}">
+      {% csrf_token %}{% if not can_reserve %}<input type="hidden" name="mode" value="wait">{% endif %}
+      {% if form.non_field_errors %}<div class="error-msg" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% if user.is_authenticated and form.first_name.value and form.last_name.value and form.phone.value and not form.errors %}
+      <p class="reservation-person"><span class="member-initial" aria-hidden="true">{{ form.first_name.value|slice:":1"|upper }}</span><span><strong>{{ form.first_name.value }} {{ form.last_name.value }}</strong><small>{{ form.phone.value }}</small></span></p>
+      <details class="reservation-contact"><summary>{% translate "Edit contact details" %}</summary>
+      {% else %}<details class="reservation-contact" open><summary>{% translate "Your contact details" %}</summary>{% endif %}
+        <div class="field-row">{% include "core/_field.html" with field=form.first_name %}{% include "core/_field.html" with field=form.last_name %}</div>
+        {% include "core/_field.html" with field=form.phone %}
+      </details>
+      <button class="btn btn-dark reserve-confirm" data-pending="{% translate 'Saving…' %}">{% if can_reserve %}{% translate "Confirm reservation" %}{% else %}{% translate "Join waiting list" %}{% endif %}<span aria-hidden="true">→</span></button>
+      <p class="reservation-footnote">{% translate "Bring a photo ID when collecting your book." %}</p>
+    </form>
+  {% elif circulating %}<p>{% translate "A copy may become available when another reader returns it." %}</p><a class="btn btn-line" href="{% url 'login' %}?next={{ request.path|urlencode }}">{% translate "Sign in to join the waiting list" %}</a>
+  {% else %}<p>{% translate "This title is not currently available for borrowing. Contact the desk for help." %}</p><a class="text-link" href="{% url 'contact' %}">{% translate "Contact the desk" %}<span aria-hidden="true">→</span></a>{% endif %}
+</section>

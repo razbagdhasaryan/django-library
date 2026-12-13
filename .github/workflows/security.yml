@@ -1,0 +1,30 @@
+name: Security verification
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '35 4 * * 1'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Resolved dependency audit
+        run: python -m pip_audit --format json --output dependency-audit.json
+      - name: Static security scan
+        if: always()
+        run: python -m bandit -r core library -x 'core/migrations' -ll -ii -f json -o bandit-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-reports
+          path: |
+            dependency-audit.json
+            bandit-results.json

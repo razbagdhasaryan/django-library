@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local secrets and databases
+.env
+.env.*
+!.env.example
+!.env.production.example
+backups/
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db
+
+# Django generated files
+staticfiles/
+
+# User uploads (review and selectively commit demo assets if licensed)
+media/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Verification outputs
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+locust-results*
+verification-v6/
+!.env.demo.example

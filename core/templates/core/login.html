@@ -1,0 +1,43 @@
+{% extends "core/auth_base.html" %}
+{% load i18n %}
+{% block title %}
+  {% translate "Sign in" %}
+{% endblock %}
+{% block heading %}
+  {% translate "Welcome back." %}
+{% endblock %}
+{% block fields %}
+  <p>{% translate "Sign in to see your reservations, saved books and due dates." %}</p>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% if login_locked %}
+      <p class="error-msg" role="alert">{% translate "Too many failed sign-in attempts. Please try again later." %}</p>
+    {% elif login_error %}
+      <p class="error-msg" role="alert">{% translate "Invalid email or password. Please try again." %}</p>
+    {% endif %}
+    <div class="field">
+      <label for="email">{% translate "Email address" %}</label>
+      <input id="email"
+             name="username"
+             value="{{ request.POST.username }}"
+             autocomplete="username"
+             required>
+    </div>
+    <div class="field">
+      <label for="password">{% translate "Password" %}</label>
+      <input id="password"
+             type="password"
+             name="password"
+             autocomplete="current-password"
+             required>
+    </div>
+    <div class="between">
+      <label class="check-line">
+        <input type="checkbox" name="remember">
+        {% translate "Remember me" %}
+      </label>
+      <a class="quiet-link" href="{% url 'password_reset' %}">{% translate "Forgot password?" %}</a>
+    </div>
+    <button class="btn btn-dark" data-pending="{% translate 'Signing in…' %}">{% translate "Sign in" %} →</button></form><p class="auth-other"><a class="text-link"
+                                                                                                                                                  href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Create a reader account" %} ↗</a></p>{% endblock %}

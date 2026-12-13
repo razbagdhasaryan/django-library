@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "About Folio" %}{% endblock %}
+{% block content %}
+  <section class="wrap info-page">
+    <div class="page-intro">
+      <p class="eyebrow"><span class="short-rule"></span>{% translate "About Folio" %}</p>
+      <h1>{% translate "A library for" %}<br><em>{% translate "curious readers." %}</em></h1>
+    </div>
+    <div class="about-spread">
+      <img src="{% static 'core/reading-room.webp' %}" alt="{% translate 'Open books arranged side by side' %}" width="700" height="450">
+      <div>
+        <h2>{% translate "A collection you can borrow" %}</h2>
+        <p>{% blocktranslate with n=stats.titles copies=stats.copies %}The catalogue holds {{ n }} titles and {{ copies }} physical copies. Each copy has its own shelf location and borrowing record.{% endblocktranslate %}</p>
+        <p>{% translate "Find a title in English, Armenian or another language, set a copy aside online and collect it at the desk." %}</p>
+        <a class="btn btn-dark" href="{% url 'explore' %}">{% translate "Open the catalogue" %} →</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

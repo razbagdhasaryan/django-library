@@ -1,0 +1,137 @@
+{
+  "release": "Folio 4.0",
+  "basis": "Actual Open Library Search API via the application provider and shared database cache; no metadata fixtures.",
+  "query": "friedrich nietzsche",
+  "upstream": [
+    {
+      "parameters": {
+        "q": "\"friedrich\" AND \"nietzsche\"",
+        "page": 1,
+        "limit": 24,
+        "fields": "key,title,author_name,first_publish_year,cover_i,edition_count,ebook_access,public_scan_b,language,first_sentence,editions,editions.key,editions.title,editions.ebook_access,editions.language,editions.cover_i"
+      },
+      "status": "success",
+      "records": 24,
+      "elapsed_seconds": 8.206
+    },
+    {
+      "parameters": {
+        "q": "\"friedrich\" AND \"nietzsche\" AND ebook_access:public",
+        "page": 1,
+        "limit": 24,
+        "fields": "key,title,author_name,first_publish_year,cover_i,edition_count,ebook_access,public_scan_b,language,first_sentence,editions,editions.key,editions.title,editions.ebook_access,editions.language,editions.cover_i"
+      },
+      "status": "success",
+      "records": 24,
+      "elapsed_seconds": 5.68
+    }
+  ],
+  "results": [
+    {
+      "kind": "all_external",
+      "status": "fresh",
+      "total": 13209,
+      "returned": 24,
+      "error": "",
+      "retry_after": 0,
+      "sample": [
+        {
+          "work_id": "OL98174W",
+          "title": "Jenseits von Gut und Böse",
+          "authors": [
+            "Friedrich Nietzsche"
+          ],
+          "readable": true,
+          "read_url": "https://openlibrary.org/books/OL27923566M",
+          "source_url": "https://openlibrary.org/works/OL98174W"
+        },
+        {
+          "work_id": "OL98130W",
+          "title": "Also sprach Zarathustra",
+          "authors": [
+            "Friedrich Nietzsche"
+          ],
+          "readable": true,
+          "read_url": "https://openlibrary.org/books/OL7033415M",
+          "source_url": "https://openlibrary.org/works/OL98130W"
+        },
+        {
+          "work_id": "OL15692719W",
+          "title": "Der Antichrist",
+          "authors": [
+            "Friedrich Nietzsche"
+          ],
+          "readable": true,
+          "read_url": "https://openlibrary.org/books/OL6533349M",
+          "source_url": "https://openlibrary.org/works/OL15692719W"
+        },
+        {
+          "work_id": "OL98169W",
+          "title": "Zur Genealogie der Moral",
+          "authors": [
+            "Friedrich Nietzsche"
+          ],
+          "readable": true,
+          "read_url": "https://openlibrary.org/books/OL6623529M",
+          "source_url": "https://openlibrary.org/works/OL98169W"
+        },
+        {
+          "work_id": "OL98152W",
+          "title": "Die Geburt der Tragödie",
+          "authors": [
+            "Friedrich Nietzsche"
+          ],
+          "readable": true,
+          "read_url": "https://openlibrary.org/books/OL7176985M",
+          "source_url": "https://openlibrary.org/works/OL98152W"
+        }
+      ]
+    },
+    {
+      "kind": "public_editions",
+      "status": "fresh",
+      "total": 526,
+      "returned": 24,
+      "error": "",
+      "all_selected_links_canonical": true,
+      "sample": [
+        {
+          "work_id": "OL98174W",
+          "title": "Jenseits von Gut und Böse",
+          "readable": true,
+          "read_url": "https://openlibrary.org/books/OL27923566M"
+        },
+        {
+          "work_id": "OL98130W",
+          "title": "Also sprach Zarathustra",
+          "readable": true,
+          "read_url": "https://openlibrary.org/books/OL7033415M"
+        },
+        {
+          "work_id": "OL15692719W",
+          "title": "Der Antichrist",
+          "readable": true,
+          "read_url": "https://openlibrary.org/books/OL6533349M"
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "repeat_search": {
+    "status": "cached",
+    "extra_upstream_calls": 0
+  },
+  "warmed_detail": {
+    "status": "cached",
+    "extra_upstream_calls": 0,
+    "work_id": "OL98174W"
+  },
+  "combined_http": {
+    "status": 200,
+    "external_section": true,
+    "sample_title_in_html": true,
+    "extra_upstream_calls": 0
+  },
+  "physical_stock_unchanged": true,
+  "upstream_call_count": 2
+}

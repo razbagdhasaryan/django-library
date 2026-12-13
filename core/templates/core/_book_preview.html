@@ -1,0 +1,10 @@
+{% load i18n %}
+<article class="preview-book" data-preview-book-id="{{ book.pk }}">
+  <div class="preview-visual"><div class="preview-jacket">{% include "core/_jacket.html" with eager=True %}</div><span class="preview-language">{% translate book.language %}{% if book.publication_year %} · {{ book.publication_year }}{% endif %}</span><a class="quiet-link" href="{% url 'book_detail' book.pk %}">{% translate "Open book page" %}<span aria-hidden="true">↗</span></a></div>
+  <div class="preview-main"><p class="eyebrow">{% translate book.genre %}</p><h2 class="preview-title" tabindex="-1">{{ book.title }}</h2><p class="preview-author">{{ book.author }}</p>
+    {% include "core/_reservation_panel.html" %}
+    <div class="preview-secondary">{% if user.is_authenticated %}<form method="post" action="{% url 'save_book' book.pk %}" data-async-action="save">{% csrf_token %}<input type="hidden" name="next" value="{% url 'book_detail' book.pk %}"><button class="btn btn-line btn-sm{% if saved %} is-saved{% endif %}" name="state" value="{% if saved %}remove{% else %}save{% endif %}" aria-pressed="{% if saved %}true{% else %}false{% endif %}"><span class="mini-bookmark" aria-hidden="true"></span><span data-save-label>{% if saved %}{% translate "Saved" %}{% else %}{% translate "Save to my shelf" %}{% endif %}</span></button></form>{% else %}<a class="btn btn-line btn-sm" href="{% url 'login' %}?next={% url 'book_detail' book.pk %}"><span class="mini-bookmark" aria-hidden="true"></span>{% translate "Sign in to save" %}</a>{% endif %}<a class="quiet-link" href="{% url 'services' %}">{% translate "Borrowing guide" %}</a></div>
+    {% if book.description %}<details class="preview-about"><summary>{% translate "About this book" %}</summary><p>{{ book.description }}</p></details>{% endif %}
+    <dl class="preview-metadata">{% if book.page_count %}<div><dt>{% translate "Pages" %}</dt><dd>{{ book.page_count }}</dd></div>{% endif %}{% if book.isbn %}<div><dt>ISBN</dt><dd>{{ book.isbn }}</dd></div>{% endif %}{% if book.edition %}<div><dt>{% translate "Edition" %}</dt><dd>{{ book.edition }}</dd></div>{% endif %}</dl>
+  </div>
+</article>

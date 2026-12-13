@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Contact" %}{% endblock %}
+{% block content %}
+<section class="wrap info-page">
+  <div class="page-intro"><p class="eyebrow"><span class="short-rule"></span>{% translate "Reader services" %}</p><h1>{% translate "A little help" %}<br><em>{% translate "from the desk." %}</em></h1><p>{% translate "Questions about a title, your membership or a return? Start here." %}</p></div>
+  <div class="info-grid"><div><h2>{% translate "Send a message" %}</h2>
+    {% if demo_mode %}<p class="intro-note">{% translate "Messages are saved in this demo. The contact details are placeholders and no reply is sent." %}</p>{% endif %}
+    {% if sent %}<p class="flash success" role="status">{% translate "Your message was saved." %}</p>{% endif %}
+    <form method="post" class="contact-form">{% csrf_token %}<div class="trap" aria-hidden="true"><label for="id_website">Website</label><input name="website" id="id_website" tabindex="-1" autocomplete="off"></div>
+      {% if throttled %}<p class="error-msg" role="alert">{% translate "Please wait before sending another message." %}</p>{% elif form.non_field_errors %}<div class="error-msg" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="field-row">{% include "core/_field.html" with field=form.first_name %}{% include "core/_field.html" with field=form.last_name %}</div>
+      {% include "core/_field.html" with field=form.email %}{% include "core/_field.html" with field=form.subject %}{% include "core/_field.html" with field=form.message %}
+      <button class="btn btn-dark" data-pending="{% translate 'Sending…' %}">{% translate "Send message" %}<span aria-hidden="true">→</span></button>
+    </form>
+  </div><aside class="hours"><p class="eyebrow">{% translate "Visit the reading room" %}</p><h2>{{ site_info.name|default:_("Yerevan desk") }}</h2>
+    <dl class="contact-details">
+      {% if site_info.address %}<div><dt>{% translate "Address" %}</dt><dd>{{ site_info.address }}{% if site_info.city %}<br>{{ site_info.city }}{% endif %}</dd></div>{% endif %}
+      {% if site_info.email %}<div><dt>{% if demo_mode %}{% translate "Email (sample)" %}{% else %}{% translate "Email address" %}{% endif %}</dt><dd><a href="mailto:{{ site_info.email }}">{{ site_info.email }}</a></dd></div>{% elif demo_mode %}<div><dt>{% translate "Email (sample)" %}</dt><dd>demo@example.com</dd></div>{% endif %}
+      {% if site_info.phone %}<div><dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ site_info.phone }}">{{ site_info.phone }}</a></dd></div>{% endif %}
+    </dl>
+    {% if site_info.map_url %}<a class="text-link" href="{{ site_info.map_url }}" target="_blank" rel="noopener noreferrer">{% translate "Get directions" %}<span aria-hidden="true">↗</span></a>{% endif %}<a class="text-link" href="{% url 'services' %}">{% translate "View opening hours" %}<span aria-hidden="true">→</span></a>
+  </aside></div>
+</section>
+{% endblock %}

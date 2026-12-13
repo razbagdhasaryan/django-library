@@ -1,0 +1,155 @@
+name: Library checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        database: [sqlite, postgres]
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: folio
+          POSTGRES_USER: folio
+          POSTGRES_PASSWORD: ci-local
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_NAME: ${{ matrix.database == 'postgres' && 'folio' || '' }}
+      DB_USER: folio
+      DB_PASSWORD: ci-local
+      DB_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python -m coverage run manage.py test --noinput
+      - run: python -m coverage report
+      - run: python -m coverage xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.database }}
+          path: coverage.xml
+      - run: python manage.py spectacular --file openapi.yaml --validate
+      - run: python manage.py migrate --noinput
+      - run: python manage.py configure_library --name 'CI Library' --email 'library@example.test' --phone '+37410123456' --address 'CI test address' --confirm-hours
+      - run: python manage.py check_production
+        env:
+          DJANGO_DEBUG: 'False'
+          DEMO_MODE: 'False'
+          DJANGO_SECRET_KEY: ci-only-configuration-check-secret-is-long-enough-and-not-a-deployment-secret
+          DJANGO_ALLOWED_HOSTS: library.example.test
+          DJANGO_CSRF_TRUSTED_ORIGINS: https://library.example.test
+          PUBLIC_BASE_URL: https://library.example.test
+          EMAIL_HOST: smtp.example.test
+          DEFAULT_FROM_EMAIL: library@example.test
+      - run: python manage.py collectstatic --noinput
+        env:
+          DJANGO_DEBUG: 'False'
+          DJANGO_SECRET_KEY: ci-only-static-build
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check .
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_smoke.py
+      - run: python scripts/browser_discovery.py
+      - run: python scripts/browser_experience.py
+      - run: python scripts/browser_design.py
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t folio-ci .
+      - name: Start production WSGI process
+        run: |
+          docker run -d --name folio-ci -p 127.0.0.1:8000:8000 \
+            -e DJANGO_SECRET_KEY=ci-only-container-smoke-secret-is-long-enough-and-has-no-production-use \
+            -e DJANGO_SECURE_SSL_REDIRECT=False -e DJANGO_DEBUG=False \
+            -e DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost \
+            folio-ci sh -c 'python manage.py migrate --noinput && python manage.py seed_demo && exec gunicorn library.wsgi:application --bind 0.0.0.0:8000 --workers 2'
+      - name: Verify HTTP and collected assets
+        run: |
+          python - <<'PY'
+          import re
+          import time
+          import urllib.request
+          for attempt in range(45):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8000/health/ready/', timeout=2) as response:
+                      assert response.status == 200
+                  break
+              except Exception:
+                  if attempt == 44:
+                      raise
+                  time.sleep(1)
+          html = urllib.request.urlopen('http://127.0.0.1:8000/').read().decode()
+          assets = re.findall(r'href="(/static/[^\"]+\.css)"', html)
+          assert assets, 'No collected stylesheet was linked'
+          for asset in assets:
+              assert urllib.request.urlopen('http://127.0.0.1:8000' + asset).status == 200
+          for path in ['/explore/', '/login/']:
+              assert urllib.request.urlopen('http://127.0.0.1:8000' + path).status == 200
+          PY
+      - name: Container logs
+        if: always()
+        run: docker logs folio-ci
+      - name: Stop container
+        if: always()
+        run: docker rm -f folio-ci
+
+  load:
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_DEBUG: 'True'
+      DISCOVERY_ENABLED: 'False'
+      FOLIO_DEV_API_ANON_RATE: '6000/minute'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python manage.py migrate --noinput
+      - run: python manage.py seed_demo
+      - name: Run read-only HTTP load smoke test
+        run: |
+          python manage.py runserver 127.0.0.1:8000 --noreload > server.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          for i in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:8000/health/ready/; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/health/ready/
+          python -m locust -f scripts/locustfile.py --headless --host http://127.0.0.1:8000 -u 20 -r 5 -t 30s --csv locust-results --exit-code-on-error 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: http-load-smoke
+          path: |
+            locust-results*.csv
+            server.log

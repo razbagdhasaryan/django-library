@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% if readable_only %}{% translate "Read online" %}{% else %}{% translate "World catalogue" %}{% endif %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/explore.css' %}">{% endblock %}
+{% block content %}
+<section class="wrap catalogue" data-search-source="world">
+  {% include "core/_catalogue_search.html" %}
+  <div class="catalogue-results"><div class="result-line"><span id="filterCount" role="status" aria-live="polite">{{ summary }}</span>{% include "core/_catalogue_view_switch.html" %}</div>
+    <div class="provider-notice" id="providerNotice"{% if provider_status != 'stale' %} hidden{% endif %}>{% translate "Showing saved catalogue results while the source is temporarily unavailable." %}</div>
+    <div class="catalogue-progress" id="catalogueProgress" hidden><span></span></div><p class="sr" id="catalogueLoading" role="status" aria-live="polite" data-label="{% translate 'Searching the world catalogue…' %}"></p>
+    <div class="catalogue-error" id="catalogueError" role="alert" hidden><p>{% translate "Could not load these books. Your current results are still here." %}</p><button type="button" class="text-link" id="catalogueRetry">{% translate "Try again" %} ↻</button><a class="quiet-link" id="catalogueFallback" href="{{ catalogue_url }}">{% translate "Open results page" %}</a></div>
+    <div class="book-grid catalogue-grid list-view" id="catalogueGrid" data-first="{{ first|default:1 }}">{% include "core/_discovery_cards.html" %}</div>
+    <div class="pager"><a id="prevPageLink" class="btn btn-line" href="{{ prev_url }}"{% if not prev_url %} hidden{% endif %}>← {% translate "Previous" %}</a><a class="btn btn-line" id="loadMoreBtn" href="{{ next_url }}"{% if not next_url %} hidden{% endif %}>{% translate "Load more" %}<span aria-hidden="true">↓</span></a></div>
+    <p class="provider-credit"><span>{% translate "Catalogue data and covers from Open Library." %}</span><span>{% translate "Online editions open on the source website." %}</span></p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'core/explore-catalog.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}403 · {% translate "Folio" %}{% endblock %}
+{% block content %}<section class="wrap error-page"><div class="error-code" aria-hidden="true">403</div><h1>{% translate "This page needs a different key." %}</h1><p>{% translate "Your account does not have access to this page. You can return to the catalogue or ask the desk for help." %}</p><div class="actions"><a class="btn btn-dark" href="{% url 'explore' %}">{% translate "Explore the catalogue" %}<span aria-hidden="true">→</span></a><a class="btn btn-line" href="{% url 'contact' %}">{% translate "Contact the desk" %}</a></div></section>{% endblock %}

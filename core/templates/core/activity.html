@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Activity" %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/desk.css' %}">{% endblock %}
+{% block content %}
+<div class="wrap desk-page">
+  <header class="desk-heading"><div><p class="eyebrow"><span class="short-rule"></span>{% translate "Staff workspace" %}</p><h1>{% translate "Activity" %}<em>.</em></h1><p class="muted">{% translate "A chronological record of circulation changes." %}</p></div></header>
+  {% include "core/_desk_nav.html" %}
+  <section class="desk-panel">
+    <form class="desk-search hero-search" action="{% url 'activity' %}" role="search"><label class="search-field"><span class="glass" aria-hidden="true"></span><span class="sr">{% translate "Transaction or copy barcode" %}</span><input name="q" type="search" maxlength="100" value="{{ q }}" placeholder="{% translate 'Transaction or copy barcode' %}"></label><button class="btn btn-dark">{% translate "Search" %}</button></form>
+    <div class="record-table" role="region" aria-label="{% translate 'Activity' %}" tabindex="0"><table><thead><tr><th scope="col">{% translate "Event" %}</th><th scope="col">{% translate "Title" %}</th><th scope="col">{% translate "Actor" %}</th><th scope="col">{% translate "Date" %}</th><th scope="col">{% translate "Due date" %}</th></tr></thead><tbody>
+      {% for event in page %}<tr><td><strong>{{ event.get_action_display }}</strong></td><td><a class="inventory-title" href="{% url 'borrow_slip' event.loan.borrow_token %}">{{ event.loan.copy.book.title }}</a><small class="code-text">{{ event.loan.transaction_code }} · {{ event.loan.copy.barcode }}</small></td><td>{% if event.actor %}{{ event.actor.get_full_name|default:event.actor.username }}{% else %}{% translate "System / guest" %}{% endif %}</td><td>{{ event.created_at|date:"j M Y, H:i" }}</td><td>{{ event.due_date|date:"j M Y" }}</td></tr>
+      {% empty %}<tr><td colspan="5">{% translate "No matching record" %}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% include "core/_pager.html" %}
+  </section>
+</div>
+{% endblock %}

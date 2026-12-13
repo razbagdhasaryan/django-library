@@ -1,0 +1,22 @@
+{% extends "core/auth_base.html" %}
+{% load i18n %}
+{% block title %}
+  {% translate "Create account" %}
+{% endblock %}
+{% block heading %}
+  {% translate "Join the library." %}
+{% endblock %}
+{% block fields %}
+  <p>{% translate "Keep a reading list, manage your loans and join the queue for a book." %}</p>
+  {% if registration_errors %}<div class="error-msg" id="registrationErrors" role="alert">{% for error in registration_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="field-row">
+      {% include "core/_field.html" with field=form.first_name summary_errors=True %}
+      {% include "core/_field.html" with field=form.last_name summary_errors=True %}
+    </div>
+    {% include "core/_field.html" with field=form.email summary_errors=True %}
+    {% include "core/_field.html" with field=form.password summary_errors=True %}
+    <button class="btn btn-dark" data-pending="{% translate 'Saving…' %}">{% translate "Create account" %} →</button></form><p class="auth-other"><a class="text-link"
+                                                                                                                                                     href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Sign in" %} →</a></p>{% endblock %}

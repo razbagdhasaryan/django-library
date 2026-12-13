@@ -1,0 +1,91 @@
+x-app: &app
+  build: .
+  env_file: .env.production
+  environment:
+    DJANGO_DEBUG: 'False'
+    DEMO_MODE: 'False'
+    DB_NAME: ${DB_NAME:-folio}
+    DB_USER: ${DB_USER:-folio}
+    DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.production}
+    DB_HOST: db
+    DB_PORT: '5432'
+    MEDIA_ROOT: /data/media
+    TRUSTED_PROXY_COUNT: '1'
+    HEALTH_REQUIRE_SCHEMA: 'True'
+  volumes:
+    - media:/data/media
+    - backups:/data/backups
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-folio}
+      POSTGRES_USER: ${DB_USER:-folio}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.production}
+    volumes:
+      - postgres17:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  migrate:
+    <<: *app
+    command: [python, manage.py, migrate, --noinput]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+  web:
+    <<: *app
+    restart: unless-stopped
+    expose: ['8000']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, '-c', 'import urllib.request; urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8000/health/ready/", headers={"X-Forwarded-Proto": "https"}), timeout=5)']
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 30s
+
+  scheduler:
+    <<: *app
+    restart: unless-stopped
+    command: ['sh', '-c', 'python manage.py check_production && while true; do python manage.py library_tick || echo "library_tick failed" >&2; sleep $${SCHEDULER_INTERVAL_SECONDS:-60}; done']
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, manage.py, check_scheduler]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in .env.production}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - media:/srv/media:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  postgres17:
+  media:
+  backups:
+  caddy_data:
+  caddy_config:

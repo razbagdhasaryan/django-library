@@ -1,0 +1,4 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}404 · {% translate "Folio" %}{% endblock %}
+{% block content %}<section class="wrap error-page"><div class="error-code" aria-hidden="true">404</div><h1>{% translate "This chapter is missing." %}</h1><p>{% translate "The page may have moved, or the link may no longer be available. There are still plenty of books to explore." %}</p><div class="actions"><a class="btn btn-dark" href="{% url 'explore' %}">{% translate "Explore the catalogue" %}<span aria-hidden="true">→</span></a><a class="btn btn-line" href="{% url 'contact' %}">{% translate "Contact the desk" %}</a></div></section>{% endblock %}

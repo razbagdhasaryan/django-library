@@ -1,0 +1,267 @@
+[
+  {
+    "title": "1984",
+    "author": "George Orwell",
+    "language": "English",
+    "genre": "Sci-Fi",
+    "publication_year": 1949,
+    "page_count": 328,
+    "publisher": "Secker & Warburg",
+    "jacket": "1984",
+    "description": "A dystopian novel about surveillance, propaganda and the fragility of truth."
+  },
+  {
+    "title": "Fahrenheit 451",
+    "author": "Ray Bradbury",
+    "language": "English",
+    "genre": "Sci-Fi",
+    "publication_year": 1953,
+    "page_count": 249,
+    "publisher": "Ballantine Books",
+    "jacket": "fahrenheit-451",
+    "description": "In a future where books are outlawed, a fireman begins to question his job of burning them."
+  },
+  {
+    "title": "The Da Vinci Code",
+    "author": "Dan Brown",
+    "language": "English",
+    "genre": "Mystery",
+    "publication_year": 2003,
+    "page_count": 454,
+    "publisher": "Doubleday",
+    "jacket": "the-da-vinci-code",
+    "description": "A symbologist races through Paris and London to decode a secret hidden in famous artworks."
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "language": "English",
+    "genre": "Classic",
+    "publication_year": 1960,
+    "page_count": 281,
+    "publisher": "J. B. Lippincott & Co.",
+    "jacket": "to-kill-a-mockingbird",
+    "description": "A young girl in the American South watches her father defend a Black man falsely accused of a crime."
+  },
+  {
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "language": "English",
+    "genre": "Classic",
+    "publication_year": 1925,
+    "page_count": 180,
+    "publisher": "Charles Scribner's Sons",
+    "jacket": "the-great-gatsby",
+    "description": "A portrait of wealth, love and illusion in Jazz Age New York."
+  },
+  {
+    "title": "The Hobbit",
+    "author": "J. R. R. Tolkien",
+    "language": "English",
+    "genre": "Fantasy",
+    "publication_year": 1937,
+    "page_count": 310,
+    "publisher": "George Allen & Unwin",
+    "jacket": "the-hobbit",
+    "description": "Bilbo Baggins is swept into an adventure to reclaim a dwarf kingdom from a dragon."
+  },
+  {
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "language": "English",
+    "genre": "Romance",
+    "publication_year": 1813,
+    "page_count": 279,
+    "publisher": "T. Egerton",
+    "jacket": "pride-and-prejudice",
+    "description": "Elizabeth Bennet and Mr Darcy navigate manners, money and first impressions."
+  },
+  {
+    "title": "Moby-Dick",
+    "author": "Herman Melville",
+    "language": "English",
+    "genre": "Adventure",
+    "publication_year": 1851,
+    "page_count": 635,
+    "publisher": "Harper & Brothers",
+    "jacket": "moby-dick",
+    "description": "Captain Ahab's obsessive hunt for the white whale."
+  },
+  {
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "language": "English",
+    "genre": "Fantasy",
+    "publication_year": 1865,
+    "page_count": 200,
+    "publisher": "Macmillan",
+    "jacket": "alice-s-adventures-in-wonderland",
+    "description": "A girl tumbles down a rabbit hole into a world of nonsense."
+  },
+  {
+    "title": "Don Quixote",
+    "author": "Miguel de Cervantes",
+    "language": "English",
+    "genre": "Classic",
+    "publication_year": 1605,
+    "page_count": 863,
+    "publisher": "Francisco de Robles",
+    "jacket": "don-quixote",
+    "description": "A gentleman who reads too many chivalric romances sets out to revive knighthood."
+  },
+  {
+    "title": "The Adventures of Tintin",
+    "author": "Hergé",
+    "language": "English",
+    "genre": "Adventure",
+    "publication_year": 1930,
+    "page_count": 124,
+    "publisher": "Casterman",
+    "jacket": "the-adventures-of-tintin",
+    "description": "The young reporter Tintin and his dog Snowy travel the world."
+  },
+  {
+    "title": "The Road",
+    "author": "Cormac McCarthy",
+    "language": "English",
+    "genre": "Fiction",
+    "publication_year": 2006,
+    "page_count": 287,
+    "publisher": "Alfred A. Knopf",
+    "jacket": "the-road",
+    "description": "A father and son walk through a burned, ash-covered America."
+  },
+  {
+    "title": "Life of Pi",
+    "author": "Yann Martel",
+    "language": "English",
+    "genre": "Adventure",
+    "publication_year": 2001,
+    "page_count": 319,
+    "publisher": "Knopf Canada",
+    "jacket": "life-of-pi",
+    "description": "A boy survives 227 days at sea on a lifeboat with a Bengal tiger."
+  },
+  {
+    "title": "The Book Thief",
+    "author": "Markus Zusak",
+    "language": "English",
+    "genre": "Fiction",
+    "publication_year": 2005,
+    "page_count": 552,
+    "publisher": "Picador",
+    "jacket": "the-book-thief",
+    "description": "Death narrates the story of a girl who steals books in Nazi Germany."
+  },
+  {
+    "title": "The Catcher in the Rye",
+    "author": "J. D. Salinger",
+    "language": "English",
+    "genre": "Classic",
+    "publication_year": 1951,
+    "page_count": 234,
+    "publisher": "Little, Brown and Company",
+    "jacket": "the-catcher-in-the-rye",
+    "description": "Holden Caulfield wanders New York after being expelled from school."
+  },
+  {
+    "title": "Dream of the Red Chamber",
+    "author": "Cao Xueqin",
+    "language": "English",
+    "genre": "Classic",
+    "publication_year": 1791,
+    "page_count": 2500,
+    "publisher": "Cheng Weiyuan",
+    "jacket": "dream-of-the-red-chamber",
+    "description": "A sprawling Chinese classic about the rise and fall of a noble family."
+  },
+  {
+    "title": "The Hunger Games",
+    "author": "Suzanne Collins",
+    "language": "English",
+    "genre": "Sci-Fi",
+    "publication_year": 2008,
+    "page_count": 374,
+    "publisher": "Scholastic",
+    "jacket": "the-hunger-games",
+    "description": "Katniss Everdeen volunteers for a televised fight to the death."
+  },
+  {
+    "title": "The Kite Runner",
+    "author": "Khaled Hosseini",
+    "language": "English",
+    "genre": "Fiction",
+    "publication_year": 2003,
+    "page_count": 371,
+    "publisher": "Riverhead Books",
+    "jacket": "the-kite-runner",
+    "description": "A story of friendship, betrayal and redemption in Afghanistan and America."
+  },
+  {
+    "title": "Gone Girl",
+    "author": "Gillian Flynn",
+    "language": "English",
+    "genre": "Mystery",
+    "publication_year": 2012,
+    "page_count": 422,
+    "publisher": "Crown Publishing",
+    "jacket": "gone-girl",
+    "description": "On their anniversary, a woman disappears and her husband becomes the prime suspect."
+  },
+  {
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "language": "English",
+    "genre": "Fiction",
+    "publication_year": 1988,
+    "page_count": 208,
+    "publisher": "HarperOne",
+    "jacket": "the-alchemist",
+    "description": "A shepherd travels from Spain to Egypt in search of treasure and his personal legend."
+  },
+  {
+    "title": "Անուշ",
+    "author": "Հովհաննես Թումանյան",
+    "language": "Armenian",
+    "genre": "Classic",
+    "publisher": "Folio sample edition",
+    "jacket": "anush",
+    "description": "Թումանյանի պոեմը պատմում է Անուշի ու Սարոյի սիրո և լեռնաշխարհի խիստ սովորույթների մասին։"
+  },
+  {
+    "title": "Գիքորը",
+    "author": "Հովհաննես Թումանյան",
+    "language": "Armenian",
+    "genre": "Fiction",
+    "publisher": "Folio sample edition",
+    "jacket": "gikor",
+    "description": "Գյուղից քաղաք տարված պատանի Գիքորը հայտնվում է վաճառական Բազազ Արտեմի տանը։"
+  },
+  {
+    "title": "Սամվել",
+    "author": "Րաֆֆի",
+    "language": "Armenian",
+    "genre": "History",
+    "publisher": "Folio sample edition",
+    "jacket": "samvel",
+    "description": "Չորրորդ դարի Հայաստանում Սամվելը հայտնվում է ընտանիքի և հայրենիքի հանդեպ պարտքի միջև։"
+  },
+  {
+    "title": "Քաոս",
+    "author": "Ալեքսանդր Շիրվանզադե",
+    "language": "Armenian",
+    "genre": "Classic",
+    "publisher": "Folio sample edition",
+    "jacket": "chaos",
+    "description": "Նավթարդյունաբերող Ալիմյանի մահից հետո ընտանիքի անդամները կանգնում են հարստության ու ժառանգության հարցի առաջ։"
+  },
+  {
+    "title": "Белые ночи",
+    "author": "Фёдор Достоевский",
+    "language": "Russian",
+    "genre": "Classic",
+    "publisher": "Folio sample edition",
+    "jacket": "white-nights",
+    "description": "Петербургский мечтатель знакомится с Настенькой и за четыре белые ночи успевает представить совсем другую жизнь."
+  }
+]

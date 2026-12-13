@@ -1,0 +1,1352 @@
+{
+  "release": "Folio 4.0",
+  "validation_date": "2026-12-10",
+  "runtime": {
+    "python": "3.12.16",
+    "django": "6.1.4",
+    "postgresql": "17.12",
+    "playwright": "1.62.0",
+    "chromium": "156.0.8078.79",
+    "gunicorn": "27.0.1"
+  },
+  "sqlite": {
+    "tests_run": 458,
+    "test_seconds": 77.969,
+    "skipped": 15,
+    "failures": 0,
+    "errors": 0,
+    "summary": [
+      "Found 458 test(s).",
+      "System check identified no issues (0 silenced).",
+      "Ran 458 tests in 77.969s",
+      "OK (skipped=15)"
+    ]
+  },
+  "postgresql": {
+    "tests_run": 458,
+    "test_seconds": 92.975,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "summary": [
+      "Found 458 test(s).",
+      "System check identified no issues (0 silenced).",
+      "Ran 458 tests in 92.975s",
+      "OK"
+    ]
+  },
+  "progressive_routing_after_full_matrix": {
+    "exit_code": 0,
+    "tests_run": 60,
+    "test_seconds": 1.207,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "scope": [
+      "core.test_unified_search",
+      "core.test_discovery_views",
+      "core.test_catalogue"
+    ],
+    "after_full_matrix_delta": "Gated progressive=1 full HTML response renders local results with external pending; ordinary full GET remains complete.",
+    "new_test_methods": 0,
+    "summary": [
+      "Ran 60 tests in 1.207s",
+      "OK",
+      "Found 60 test(s).",
+      "System check identified no issues (0 silenced)."
+    ]
+  },
+  "browser_core": {
+    "result": "PASS",
+    "checks": [
+      "desktop home, local images, no horizontal overflow",
+      "live search, grid/list, load more, Armenian language labels",
+      "failed catalogue fetch retains results and can be retried",
+      "mobile menu and four public screens at 320/390/768px",
+      "registration, password spaces preserved, saved phone/book, reservation, private PDF",
+      "restricted staff search, pickup, renewal and overdue return",
+      "staff payment and reasoned waiver, zero remaining balance",
+      "walk-in checkout, damaged-copy resolution and restoration",
+      "CSV upload, read-only preview, explicit import and export",
+      "public contact message and staff inbox resolution",
+      "all staff workspaces and responsive reader account",
+      "Armenian public/profile pages and staff mobile tables",
+      "catalogue works without JavaScript"
+    ]
+  },
+  "browser_discovery": {
+    "basis": "Deterministic normalized provider fixtures; real Django views, database, CSRF and browser interactions.",
+    "live_provider_test": false,
+    "child_server_discovery_enabled": false,
+    "fixture_search_pages": [
+      24,
+      6
+    ],
+    "checks": [
+      "idle world screen, explicit cached search, 24+6 pagination, public edition modal/source link",
+      "card/modal save state synchronizes and persists; title request creates one durable record",
+      "manager fulfills request against an existing local book; reader sees public status without staff notes",
+      "reader isolation ignores forged account member query; real server rejects missing CSRF and staff access",
+      "busy append and real disabled/cold-source errors retain cards; explicit retry recovers; absent preview returns503",
+      "local preview Escape/Back restore focus and scroll; complete member confirms reservation inline",
+      "world catalogue, online detail, saved/request account and modal fit320/390/768px",
+      "Armenian world/detail/account pages fit a320px viewport",
+      "without JavaScript: world search, save POST redirect, full detail and local reservation all persist"
+    ],
+    "result": "PASS",
+    "browser_external_requests": 0,
+    "javascript_errors": []
+  },
+  "browser_experience": {
+    "basis": "Real Django/browser journeys with deterministic cached metadata; no live provider access.",
+    "live_provider_test": false,
+    "checks": [
+      "home search shows local content while one world response is pending, cleans its URL, and preserves complete no-JavaScript search plus copied-flag fallback",
+      "default all scope: typing does not search the provider; one explicit Nietzsche query displays two external fixture works with no local copies",
+      "an empty local search offers a working broader-search link that preserves the reader's query",
+      "bounded local autocomplete exposes combobox/listbox semantics, supports Arrow/Escape/Enter, opens the real local preview and restores input focus",
+      "delayed old local and world responses cannot replace the newer query or mislabel external results",
+      "opening a local preview cancels an in-flight live-filter response; one close and subsequent Back cannot reopen the modal",
+      "selecting an available local suggestion cancels the pending live-filter timer before it sends a catalogue request",
+      "browser Back restores query and scope; modal Back restores the same results and opener focus",
+      "real preview interaction invokes finite Web Animations; dark default and explicit light preference persist across reload",
+      "sampled normal/large text meets 4.5:1 / 3:1 contrast in both themes and keyboard focus has a visible indicator",
+      "homepage, combined results and empty-local continuation fit 320/390/768/1440px without horizontal overflow",
+      "prefers-reduced-motion keeps the preview usable while bypassing nonzero Web Animations",
+      "local/external saved previews remove and restore underlying rows on unsave/undo with one count change; final removal persists and focuses active navigation"
+    ],
+    "contrast_samples": [
+      {
+        "theme": "light",
+        "samples": [
+          {
+            "selector": ".catalogue-heading h1",
+            "text": "Catalogue",
+            "ratio": 11.92,
+            "threshold": 3,
+            "font": 30,
+            "foreground": "rgb(37, 49, 42)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".catalogue-heading p",
+            "text": "A title, an author, a new direction.",
+            "ratio": 5.19,
+            "threshold": 4.5,
+            "font": 15,
+            "foreground": "rgb(89, 104, 94)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".scope-tab",
+            "text": "All books",
+            "ratio": 7.33,
+            "threshold": 4.5,
+            "font": 15,
+            "foreground": "rgb(49, 81, 59)",
+            "background": [
+              231,
+              235,
+              225
+            ]
+          },
+          {
+            "selector": ".scope-tab",
+            "text": "In library",
+            "ratio": 5.19,
+            "threshold": 4.5,
+            "font": 15,
+            "foreground": "rgb(89, 104, 94)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".scope-tab",
+            "text": "Read online",
+            "ratio": 5.19,
+            "threshold": 4.5,
+            "font": 15,
+            "foreground": "rgb(89, 104, 94)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".filter-submit",
+            "text": "Search→",
+            "ratio": 8.12,
+            "threshold": 4.5,
+            "font": 16,
+            "foreground": "rgb(243, 246, 239)",
+            "background": [
+              49,
+              81,
+              59
+            ]
+          },
+          {
+            "selector": ".result-section-title",
+            "text": "Beyond our shelves",
+            "ratio": 11.92,
+            "threshold": 3,
+            "font": 24,
+            "foreground": "rgb(37, 49, 42)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".book-card h3",
+            "text": "Thus Spoke Zarathustra",
+            "ratio": 11.92,
+            "threshold": 4.5,
+            "font": 17,
+            "foreground": "rgb(37, 49, 42)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".book-card h3",
+            "text": "Beyond Good and Evil",
+            "ratio": 11.92,
+            "threshold": 4.5,
+            "font": 17,
+            "foreground": "rgb(37, 49, 42)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".book-card p",
+            "text": "Friedrich Nietzsche",
+            "ratio": 5.19,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(89, 104, 94)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".book-card p",
+            "text": "Friedrich Nietzsche",
+            "ratio": 5.19,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(89, 104, 94)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".card-primary",
+            "text": "Open online↗",
+            "ratio": 7.8,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(49, 81, 59)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".card-primary",
+            "text": "Open online↗",
+            "ratio": 7.8,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(49, 81, 59)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": "#searchInput",
+            "text": "",
+            "ratio": 13.02,
+            "threshold": 4.5,
+            "font": 17,
+            "foreground": "rgb(37, 49, 42)",
+            "background": [
+              250,
+              251,
+              246
+            ]
+          },
+          {
+            "selector": ".footer-brand",
+            "text": "FolioA little more room for reading.",
+            "ratio": 11.92,
+            "threshold": 4.5,
+            "font": 23,
+            "foreground": "rgb(37, 49, 42)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".footer-brand span",
+            "text": "A little more room for reading.",
+            "ratio": 5.19,
+            "threshold": 4.5,
+            "font": 13,
+            "foreground": "rgb(89, 104, 94)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".footer nav a",
+            "text": "Help",
+            "ratio": 5.19,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(89, 104, 94)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".footer nav a",
+            "text": "Contact",
+            "ratio": 5.19,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(89, 104, 94)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".footer nav a",
+            "text": "About",
+            "ratio": 5.19,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(89, 104, 94)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          },
+          {
+            "selector": ".demo-banner",
+            "text": "Portfolio demo · not an official site of the National Library of Armen",
+            "ratio": 4.51,
+            "threshold": 4.5,
+            "font": 12,
+            "foreground": "rgb(100, 113, 104)",
+            "background": [
+              240,
+              241,
+              236
+            ]
+          }
+        ]
+      },
+      {
+        "theme": "dark",
+        "samples": [
+          {
+            "selector": ".catalogue-heading h1",
+            "text": "Catalogue",
+            "ratio": 15.24,
+            "threshold": 3,
+            "font": 30,
+            "foreground": "rgb(237, 240, 235)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".catalogue-heading p",
+            "text": "A title, an author, a new direction.",
+            "ratio": 8.02,
+            "threshold": 4.5,
+            "font": 15,
+            "foreground": "rgb(168, 178, 170)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".scope-tab",
+            "text": "All books",
+            "ratio": 8.69,
+            "threshold": 4.5,
+            "font": 15,
+            "foreground": "rgb(185, 207, 173)",
+            "background": [
+              36,
+              43,
+              38
+            ]
+          },
+          {
+            "selector": ".scope-tab",
+            "text": "In library",
+            "ratio": 8.02,
+            "threshold": 4.5,
+            "font": 15,
+            "foreground": "rgb(168, 178, 170)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".scope-tab",
+            "text": "Read online",
+            "ratio": 8.02,
+            "threshold": 4.5,
+            "font": 15,
+            "foreground": "rgb(168, 178, 170)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".filter-submit",
+            "text": "Search→",
+            "ratio": 9.53,
+            "threshold": 4.5,
+            "font": 16,
+            "foreground": "rgb(25, 37, 27)",
+            "background": [
+              185,
+              207,
+              173
+            ]
+          },
+          {
+            "selector": ".result-section-title",
+            "text": "Beyond our shelves",
+            "ratio": 15.24,
+            "threshold": 3,
+            "font": 24,
+            "foreground": "rgb(237, 240, 235)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".book-card h3",
+            "text": "Thus Spoke Zarathustra",
+            "ratio": 15.24,
+            "threshold": 4.5,
+            "font": 17,
+            "foreground": "rgb(237, 240, 235)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".book-card h3",
+            "text": "Beyond Good and Evil",
+            "ratio": 15.24,
+            "threshold": 4.5,
+            "font": 17,
+            "foreground": "rgb(237, 240, 235)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".book-card p",
+            "text": "Friedrich Nietzsche",
+            "ratio": 8.02,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(168, 178, 170)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".book-card p",
+            "text": "Friedrich Nietzsche",
+            "ratio": 8.02,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(168, 178, 170)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".card-primary",
+            "text": "Open online↗",
+            "ratio": 10.51,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(185, 207, 173)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".card-primary",
+            "text": "Open online↗",
+            "ratio": 10.51,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(185, 207, 173)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": "#searchInput",
+            "text": "",
+            "ratio": 13.54,
+            "threshold": 4.5,
+            "font": 17,
+            "foreground": "rgb(237, 240, 235)",
+            "background": [
+              32,
+              37,
+              34
+            ]
+          },
+          {
+            "selector": ".footer-brand",
+            "text": "FolioA little more room for reading.",
+            "ratio": 15.24,
+            "threshold": 4.5,
+            "font": 23,
+            "foreground": "rgb(237, 240, 235)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".footer-brand span",
+            "text": "A little more room for reading.",
+            "ratio": 8.02,
+            "threshold": 4.5,
+            "font": 13,
+            "foreground": "rgb(168, 178, 170)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".footer nav a",
+            "text": "Help",
+            "ratio": 7.23,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(159, 169, 161)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".footer nav a",
+            "text": "Contact",
+            "ratio": 7.23,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(159, 169, 161)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".footer nav a",
+            "text": "About",
+            "ratio": 7.23,
+            "threshold": 4.5,
+            "font": 14,
+            "foreground": "rgb(159, 169, 161)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          },
+          {
+            "selector": ".demo-banner",
+            "text": "Portfolio demo · not an official site of the National Library of Armen",
+            "ratio": 4.87,
+            "threshold": 4.5,
+            "font": 12,
+            "foreground": "rgb(126, 138, 129)",
+            "background": [
+              23,
+              26,
+              25
+            ]
+          }
+        ]
+      }
+    ],
+    "javascript_errors": [],
+    "blocked_external_requests": [],
+    "home_world_requests": 1,
+    "home_local_visible_before_world_response": true,
+    "world_requests_for_explicit_query": 1,
+    "early_suggestion_selection_ms": 202.1,
+    "normal_motion_calls": [
+      {
+        "tag": "DIALOG",
+        "id": "bookPreview",
+        "classes": "book-dialog",
+        "duration": 280,
+        "time": 601.2000000001863
+      },
+      {
+        "tag": "ARTICLE",
+        "id": "",
+        "classes": "preview-book external-preview",
+        "duration": 260,
+        "time": 638.7000000001863
+      }
+    ],
+    "reduced_motion_calls": [],
+    "stock_unchanged": true,
+    "result": "PASS"
+  },
+  "visual": {
+    "result": "PASS",
+    "basis": "Real Chromium screenshots and DOM widths against isolated local demo data. External results use normalized visual fixtures, not live provider evidence.",
+    "checks": 54,
+    "configurations": [
+      "en1440",
+      "en390",
+      "hy1440",
+      "hy390",
+      "hy320",
+      "hy768"
+    ],
+    "javascript_errors": [],
+    "failures": []
+  },
+  "checks": {
+    "python": "3.12.16",
+    "django": "6.1.4",
+    "checks": [
+      {
+        "command": [
+          "manage.py",
+          "check"
+        ],
+        "exit_code": 0,
+        "output": "System check identified no issues (0 silenced)."
+      },
+      {
+        "command": [
+          "manage.py",
+          "makemigrations",
+          "--check",
+          "--dry-run"
+        ],
+        "exit_code": 0,
+        "output": "No changes detected"
+      },
+      {
+        "command": [
+          "check",
+          "--select",
+          "E9,F",
+          "core",
+          "library",
+          "scripts"
+        ],
+        "exit_code": 0,
+        "output": "All checks passed!"
+      }
+    ],
+    "javascript_syntax": "PASS",
+    "armenian": {
+      "active": 829,
+      "missing": 0,
+      "fuzzy": 0,
+      "compiled": true
+    },
+    "windows_launcher_crlf": true
+  },
+  "production_http": {
+    "method": "Actual loopback HTTP requests to Gunicorn with two workers, DEBUG=False, DEMO_MODE=False, WhiteNoise manifest storage; forwarded HTTPS simulates a trusted reverse proxy. No external TLS endpoint or live SMTP/provider service is tested.",
+    "mail_backend": "django.core.mail.backends.locmem.EmailBackend",
+    "discovery_enabled": false,
+    "checks": [
+      {
+        "name": "home",
+        "path": "/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 12580,
+        "security_headers": {
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "same-origin"
+        },
+        "passed": true
+      },
+      {
+        "name": "combined_catalogue",
+        "path": "/explore/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 38944,
+        "passed": true
+      },
+      {
+        "name": "local_catalogue",
+        "path": "/explore/?source=local",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 38854,
+        "passed": true
+      },
+      {
+        "name": "combined_disabled_search",
+        "path": "/explore/?source=all&q=Nietzsche",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 10361,
+        "passed": true
+      },
+      {
+        "name": "local_suggestions",
+        "path": "/explore/?suggest=1&q=Fahrenheit",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 141,
+        "json": {
+          "query": "Fahrenheit"
+        },
+        "passed": true
+      },
+      {
+        "name": "world_idle",
+        "path": "/explore/?source=world",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 9472,
+        "passed": true
+      },
+      {
+        "name": "world_idle_partial",
+        "path": "/explore/?source=world&partial=1",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 702,
+        "json": {
+          "provider_status": "idle",
+          "total": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "world_disabled_search",
+        "path": "/explore/?source=world&q=classics",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 9368,
+        "passed": true
+      },
+      {
+        "name": "world_disabled_partial",
+        "path": "/explore/?source=world&q=classics&partial=1",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 586,
+        "json": {
+          "provider_status": "unavailable",
+          "total": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "world_cold_detail",
+        "path": "/discover/books/OL1W/",
+        "status": 503,
+        "expected_status": 503,
+        "bytes": 4518,
+        "passed": true
+      },
+      {
+        "name": "world_cold_preview",
+        "path": "/discover/books/OL1W/?preview=1",
+        "status": 503,
+        "expected_status": 503,
+        "bytes": 386,
+        "passed": true
+      },
+      {
+        "name": "world_invalid_id",
+        "path": "/discover/books/not-a-work/",
+        "status": 404,
+        "expected_status": 404,
+        "bytes": 4470,
+        "passed": true
+      },
+      {
+        "name": "local_quick_preview",
+        "path": "/book/1/?preview=1",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 2739,
+        "passed": true
+      },
+      {
+        "name": "branded_404",
+        "path": "/missing-page-for-production-gate/",
+        "status": 404,
+        "expected_status": 404,
+        "bytes": 4457,
+        "passed": true
+      },
+      {
+        "name": "liveness",
+        "path": "/health/live/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 16,
+        "json": {
+          "status": "ok"
+        },
+        "passed": true
+      },
+      {
+        "name": "readiness",
+        "path": "/health/ready/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 16,
+        "json": {
+          "status": "ok"
+        },
+        "passed": true
+      },
+      {
+        "name": "login_secure_cookie",
+        "path": "/login/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 5691,
+        "csrf_cookie_secure": true,
+        "passed": true
+      },
+      {
+        "name": "http_redirect",
+        "path": "/",
+        "status": 301,
+        "expected_status": 301,
+        "bytes": 0,
+        "location": "https://folio-gate.example.test/",
+        "passed": true
+      },
+      {
+        "name": "static_motion.js",
+        "path": "/static/core/motion.ab6b99c6a059.js",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 6877,
+        "content_type": "text/javascript; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_book-preview.js",
+        "path": "/static/core/book-preview.ba4369fc821a.js",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 16005,
+        "content_type": "text/javascript; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_explore-catalog.js",
+        "path": "/static/core/explore-catalog.c6f6d888dd67.js",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 15167,
+        "content_type": "text/javascript; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_explore.css",
+        "path": "/static/core/explore.09bf74a486d9.css",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 14537,
+        "content_type": "text/css; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_global.css",
+        "path": "/static/core/global.9006f0a6287a.css",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 57579,
+        "content_type": "text/css; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      }
+    ],
+    "setup": {
+      "migrations_applied": true,
+      "roles_created": true,
+      "contacts_and_hours_configured": true,
+      "scheduler_ran": true,
+      "schema_and_scheduler_readiness_required": true,
+      "local_titles": 25,
+      "physical_copies": 75,
+      "temporary_manifest_entries": 172
+    },
+    "gunicorn_workers_started": 2,
+    "external_connection_attempts": 0,
+    "discovery_cache_rows_after_http": 0,
+    "provider_state_rows_after_http": 1,
+    "stock_unchanged": true,
+    "passed": true,
+    "elapsed_seconds": 4.104
+  },
+  "live_provider": {
+    "release": "Folio 4.0",
+    "basis": "Actual Open Library Search API via the application provider and shared database cache; no metadata fixtures.",
+    "query": "friedrich nietzsche",
+    "upstream": [
+      {
+        "parameters": {
+          "q": "\"friedrich\" AND \"nietzsche\"",
+          "page": 1,
+          "limit": 24,
+          "fields": "key,title,author_name,first_publish_year,cover_i,edition_count,ebook_access,public_scan_b,language,first_sentence,editions,editions.key,editions.title,editions.ebook_access,editions.language,editions.cover_i"
+        },
+        "status": "success",
+        "records": 24,
+        "elapsed_seconds": 8.206
+      },
+      {
+        "parameters": {
+          "q": "\"friedrich\" AND \"nietzsche\" AND ebook_access:public",
+          "page": 1,
+          "limit": 24,
+          "fields": "key,title,author_name,first_publish_year,cover_i,edition_count,ebook_access,public_scan_b,language,first_sentence,editions,editions.key,editions.title,editions.ebook_access,editions.language,editions.cover_i"
+        },
+        "status": "success",
+        "records": 24,
+        "elapsed_seconds": 5.68
+      }
+    ],
+    "results": [
+      {
+        "kind": "all_external",
+        "status": "fresh",
+        "total": 13209,
+        "returned": 24,
+        "error": "",
+        "retry_after": 0,
+        "sample": [
+          {
+            "work_id": "OL98174W",
+            "title": "Jenseits von Gut und Böse",
+            "authors": [
+              "Friedrich Nietzsche"
+            ],
+            "readable": true,
+            "read_url": "https://openlibrary.org/books/OL27923566M",
+            "source_url": "https://openlibrary.org/works/OL98174W"
+          },
+          {
+            "work_id": "OL98130W",
+            "title": "Also sprach Zarathustra",
+            "authors": [
+              "Friedrich Nietzsche"
+            ],
+            "readable": true,
+            "read_url": "https://openlibrary.org/books/OL7033415M",
+            "source_url": "https://openlibrary.org/works/OL98130W"
+          },
+          {
+            "work_id": "OL15692719W",
+            "title": "Der Antichrist",
+            "authors": [
+              "Friedrich Nietzsche"
+            ],
+            "readable": true,
+            "read_url": "https://openlibrary.org/books/OL6533349M",
+            "source_url": "https://openlibrary.org/works/OL15692719W"
+          },
+          {
+            "work_id": "OL98169W",
+            "title": "Zur Genealogie der Moral",
+            "authors": [
+              "Friedrich Nietzsche"
+            ],
+            "readable": true,
+            "read_url": "https://openlibrary.org/books/OL6623529M",
+            "source_url": "https://openlibrary.org/works/OL98169W"
+          },
+          {
+            "work_id": "OL98152W",
+            "title": "Die Geburt der Tragödie",
+            "authors": [
+              "Friedrich Nietzsche"
+            ],
+            "readable": true,
+            "read_url": "https://openlibrary.org/books/OL7176985M",
+            "source_url": "https://openlibrary.org/works/OL98152W"
+          }
+        ]
+      },
+      {
+        "kind": "public_editions",
+        "status": "fresh",
+        "total": 526,
+        "returned": 24,
+        "error": "",
+        "all_selected_links_canonical": true,
+        "sample": [
+          {
+            "work_id": "OL98174W",
+            "title": "Jenseits von Gut und Böse",
+            "readable": true,
+            "read_url": "https://openlibrary.org/books/OL27923566M"
+          },
+          {
+            "work_id": "OL98130W",
+            "title": "Also sprach Zarathustra",
+            "readable": true,
+            "read_url": "https://openlibrary.org/books/OL7033415M"
+          },
+          {
+            "work_id": "OL15692719W",
+            "title": "Der Antichrist",
+            "readable": true,
+            "read_url": "https://openlibrary.org/books/OL6533349M"
+          }
+        ]
+      }
+    ],
+    "passed": true,
+    "repeat_search": {
+      "status": "cached",
+      "extra_upstream_calls": 0
+    },
+    "warmed_detail": {
+      "status": "cached",
+      "extra_upstream_calls": 0,
+      "work_id": "OL98174W"
+    },
+    "combined_http": {
+      "status": 200,
+      "external_section": true,
+      "sample_title_in_html": true,
+      "extra_upstream_calls": 0
+    },
+    "physical_stock_unchanged": true,
+    "upstream_call_count": 2
+  },
+  "catalogue_scale": {
+    "method": "Django Client, serial in-process HTML requests, anonymous English session; SQLite; DEBUG=True; no web server, network, browser, static assets, concurrency or capacity measured.",
+    "dataset": {
+      "titles": 10000,
+      "copies": 30000,
+      "available_copies": 20000,
+      "publishers": 1,
+      "authors": 400,
+      "loans": 0,
+      "languages": 9,
+      "genres": 15,
+      "book_setup_seconds": 1.752
+    },
+    "warmup_per_case": 2,
+    "measured_requests_per_case": 5,
+    "results": [
+      {
+        "case": "home",
+        "median_ms": 96.253,
+        "min_ms": 92.325,
+        "max_ms": 98.151,
+        "query_counts": [
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "status": 200
+      },
+      {
+        "case": "catalogue_default",
+        "median_ms": 38.584,
+        "min_ms": 35.236,
+        "max_ms": 40.265,
+        "query_counts": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "status": 200
+      },
+      {
+        "case": "broad_search",
+        "median_ms": 72.247,
+        "min_ms": 69.397,
+        "max_ms": 78.566,
+        "query_counts": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "status": 200
+      },
+      {
+        "case": "specific_title_search",
+        "median_ms": 46.895,
+        "min_ms": 43.112,
+        "max_ms": 48.308,
+        "query_counts": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "status": 200
+      },
+      {
+        "case": "unicode_title_uppercase",
+        "median_ms": 43.253,
+        "min_ms": 42.087,
+        "max_ms": 48.527,
+        "query_counts": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "status": 200
+      },
+      {
+        "case": "isbn_search",
+        "median_ms": 9.668,
+        "min_ms": 8.78,
+        "max_ms": 10.144,
+        "query_counts": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "status": 200
+      },
+      {
+        "case": "filters_and_year_sort",
+        "median_ms": 19.21,
+        "min_ms": 16.845,
+        "max_ms": 20.592,
+        "query_counts": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "status": 200
+      },
+      {
+        "case": "title_sort",
+        "median_ms": 43.112,
+        "min_ms": 38.955,
+        "max_ms": 47.0,
+        "query_counts": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "status": 200
+      },
+      {
+        "case": "late_page",
+        "median_ms": 47.863,
+        "min_ms": 46.37,
+        "max_ms": 48.245,
+        "query_counts": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "status": 200
+      },
+      {
+        "case": "local_suggestions",
+        "median_ms": 30.653,
+        "min_ms": 30.577,
+        "max_ms": 33.373,
+        "query_counts": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": 200
+      },
+      {
+        "case": "typo_suggestions",
+        "median_ms": 31.274,
+        "min_ms": 27.561,
+        "max_ms": 31.935,
+        "query_counts": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": 200
+      }
+    ]
+  },
+  "archive_gate": {
+    "archive": "Folio_Library_4.0.zip",
+    "commands": [
+      {
+        "command": "migrate",
+        "status": "PASS"
+      },
+      {
+        "command": "seed_demo",
+        "status": "PASS"
+      },
+      {
+        "command": "demo_accounts",
+        "status": "PASS"
+      },
+      {
+        "command": "check",
+        "status": "PASS"
+      },
+      {
+        "command": "makemigrations",
+        "status": "PASS"
+      },
+      {
+        "command": "audit_circulation",
+        "status": "PASS"
+      }
+    ],
+    "http": {
+      "/": 200,
+      "/explore/": 200,
+      "/explore/?source=local": 200,
+      "/explore/?source=world&readable=1": 200,
+      "/explore/?source=all&q=friedrich+nietzsche&progressive=1": 200,
+      "/explore/?source=local&q=Fahrenheit&partial=1": 200,
+      "/explore/?suggest=1&q=Fahrenhet": 200,
+      "/book/1/?preview=1": 200,
+      "/login/": 200,
+      "/static/core/motion.js": 200,
+      "/static/core/explore-catalog.js": 200
+    },
+    "result": "PASS",
+    "source_payload_sha256": "ebb7436d464d179c2f73386e89d2a478b2899c7e43d7b46ed564cb3de4168cce",
+    "tested_archive_sha256": "5ee4e8fa83ee7ab0c2b18d42692133dbd5e693aa8d4d58be71afe45b64884e7d",
+    "data": {
+      "titles": 25,
+      "copies": 75,
+      "accounts": 3
+    },
+    "armenian_compiled_render": true
+  },
+  "not_executed": [
+    "Public deployment / external TLS",
+    "Native Windows launcher execution",
+    "Complete Docker/Caddy stack",
+    "External SMTP delivery",
+    "Hosted CI",
+    "Concurrent production load or capacity test",
+    "Comprehensive accessibility audit"
+  ]
+}

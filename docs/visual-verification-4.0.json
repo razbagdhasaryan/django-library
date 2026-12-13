@@ -1,0 +1,599 @@
+{
+  "result": "PASS",
+  "basis": "Real Chromium screenshots and DOM widths against isolated local demo data. External results use normalized visual fixtures, not live provider evidence.",
+  "checks": 54,
+  "configurations": [
+    "en1440",
+    "en390",
+    "hy1440",
+    "hy390",
+    "hy320",
+    "hy768"
+  ],
+  "javascript_errors": [],
+  "failures": [],
+  "pages": [
+    {
+      "name": "profile",
+      "lang": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "home",
+      "lang": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local",
+      "lang": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "all",
+      "lang": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "world",
+      "lang": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "overview",
+      "lang": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "saved",
+      "lang": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "requests",
+      "lang": "en",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local-preview",
+      "lang": "en",
+      "width": 1440,
+      "overflow": {
+        "scroll": 948,
+        "width": 948
+      }
+    },
+    {
+      "name": "profile",
+      "lang": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "home",
+      "lang": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local",
+      "lang": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "all",
+      "lang": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "world",
+      "lang": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "overview",
+      "lang": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "saved",
+      "lang": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "requests",
+      "lang": "en",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local-preview",
+      "lang": "en",
+      "width": 390,
+      "overflow": {
+        "scroll": 388,
+        "width": 388
+      }
+    },
+    {
+      "name": "profile",
+      "lang": "hy",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "home",
+      "lang": "hy",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local",
+      "lang": "hy",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "all",
+      "lang": "hy",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "world",
+      "lang": "hy",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "overview",
+      "lang": "hy",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "saved",
+      "lang": "hy",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "requests",
+      "lang": "hy",
+      "width": 1440,
+      "status": 200,
+      "overflow": {
+        "width": 1440,
+        "scroll": 1440,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local-preview",
+      "lang": "hy",
+      "width": 1440,
+      "overflow": {
+        "scroll": 948,
+        "width": 948
+      }
+    },
+    {
+      "name": "profile",
+      "lang": "hy",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "home",
+      "lang": "hy",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local",
+      "lang": "hy",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "all",
+      "lang": "hy",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "world",
+      "lang": "hy",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "overview",
+      "lang": "hy",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "saved",
+      "lang": "hy",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "requests",
+      "lang": "hy",
+      "width": 390,
+      "status": 200,
+      "overflow": {
+        "width": 390,
+        "scroll": 390,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local-preview",
+      "lang": "hy",
+      "width": 390,
+      "overflow": {
+        "scroll": 388,
+        "width": 388
+      }
+    },
+    {
+      "name": "profile",
+      "lang": "hy",
+      "width": 320,
+      "status": 200,
+      "overflow": {
+        "width": 320,
+        "scroll": 320,
+        "nodes": []
+      }
+    },
+    {
+      "name": "home",
+      "lang": "hy",
+      "width": 320,
+      "status": 200,
+      "overflow": {
+        "width": 320,
+        "scroll": 320,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local",
+      "lang": "hy",
+      "width": 320,
+      "status": 200,
+      "overflow": {
+        "width": 320,
+        "scroll": 320,
+        "nodes": []
+      }
+    },
+    {
+      "name": "all",
+      "lang": "hy",
+      "width": 320,
+      "status": 200,
+      "overflow": {
+        "width": 320,
+        "scroll": 320,
+        "nodes": []
+      }
+    },
+    {
+      "name": "world",
+      "lang": "hy",
+      "width": 320,
+      "status": 200,
+      "overflow": {
+        "width": 320,
+        "scroll": 320,
+        "nodes": []
+      }
+    },
+    {
+      "name": "overview",
+      "lang": "hy",
+      "width": 320,
+      "status": 200,
+      "overflow": {
+        "width": 320,
+        "scroll": 320,
+        "nodes": []
+      }
+    },
+    {
+      "name": "saved",
+      "lang": "hy",
+      "width": 320,
+      "status": 200,
+      "overflow": {
+        "width": 320,
+        "scroll": 320,
+        "nodes": []
+      }
+    },
+    {
+      "name": "requests",
+      "lang": "hy",
+      "width": 320,
+      "status": 200,
+      "overflow": {
+        "width": 320,
+        "scroll": 320,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local-preview",
+      "lang": "hy",
+      "width": 320,
+      "overflow": {
+        "scroll": 318,
+        "width": 318
+      }
+    },
+    {
+      "name": "profile",
+      "lang": "hy",
+      "width": 768,
+      "status": 200,
+      "overflow": {
+        "width": 768,
+        "scroll": 768,
+        "nodes": []
+      }
+    },
+    {
+      "name": "home",
+      "lang": "hy",
+      "width": 768,
+      "status": 200,
+      "overflow": {
+        "width": 768,
+        "scroll": 768,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local",
+      "lang": "hy",
+      "width": 768,
+      "status": 200,
+      "overflow": {
+        "width": 768,
+        "scroll": 768,
+        "nodes": []
+      }
+    },
+    {
+      "name": "all",
+      "lang": "hy",
+      "width": 768,
+      "status": 200,
+      "overflow": {
+        "width": 768,
+        "scroll": 768,
+        "nodes": []
+      }
+    },
+    {
+      "name": "world",
+      "lang": "hy",
+      "width": 768,
+      "status": 200,
+      "overflow": {
+        "width": 768,
+        "scroll": 768,
+        "nodes": []
+      }
+    },
+    {
+      "name": "overview",
+      "lang": "hy",
+      "width": 768,
+      "status": 200,
+      "overflow": {
+        "width": 768,
+        "scroll": 768,
+        "nodes": []
+      }
+    },
+    {
+      "name": "saved",
+      "lang": "hy",
+      "width": 768,
+      "status": 200,
+      "overflow": {
+        "width": 768,
+        "scroll": 768,
+        "nodes": []
+      }
+    },
+    {
+      "name": "requests",
+      "lang": "hy",
+      "width": 768,
+      "status": 200,
+      "overflow": {
+        "width": 768,
+        "scroll": 768,
+        "nodes": []
+      }
+    },
+    {
+      "name": "local-preview",
+      "lang": "hy",
+      "width": 768,
+      "overflow": {
+        "scroll": 718,
+        "width": 718
+      }
+    }
+  ]
+}

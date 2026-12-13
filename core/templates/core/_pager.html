@@ -1,0 +1,8 @@
+{% load i18n %}
+{% if page.paginator.num_pages > 1 %}
+<nav class="pager" aria-label="{% translate 'Pagination' %}">
+  {% if page.has_previous %}<a class="btn btn-line" href="{% querystring page=page.previous_page_number %}">← {% translate "Previous" %}</a>{% endif %}
+  <span>{% blocktranslate with current=page.number total=page.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a class="btn btn-line" href="{% querystring page=page.next_page_number %}">{% translate "Next" %}<span aria-hidden="true">→</span></a>{% endif %}
+</nav>
+{% endif %}

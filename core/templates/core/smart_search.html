@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+{% load i18n static %}
+{% block title %}{% translate 'Smart catalogue search' %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/explore.css' %}"><link rel="stylesheet" href="{% static 'core/v6.css' %}">{% endblock %}
+{% block content %}
+<section class="wrap v6-page">
+  <div class="v6-heading"><p class="eyebrow">Folio / {% translate 'Discovery' %}</p><h1>{% translate 'Find your next read.' %}</h1><p>{% translate 'Explore the local collection by meaning, topic or words in a description.' %}</p></div>
+  <form class="v6-search" method="get" action="{% url 'smart_search' %}">
+    <label>{% translate 'What are you interested in?' %}<input name="q" type="search" maxlength="100" value="{{ q }}" placeholder="{% translate 'For example: astronomy or mystery stories' %}" required></label>
+    <label>{% translate 'Search method' %}<select name="mode"><option value="semantic"{% if mode == 'semantic' %} selected{% endif %}>{% translate 'By meaning (local ML)' %}</option><option value="fulltext"{% if mode == 'fulltext' %} selected{% endif %}>{% translate 'Full text' %}</option></select></label>
+    <button class="btn btn-dark">{% translate 'Search' %} →</button>
+  </form>
+  <p class="note">{% translate 'The meaning-based model uses a bounded local catalogue and may miss relevant books. Full text searches the full local catalogue. No query is sent to an external AI service.' %}</p>
+  {% if q %}<div class="v6-result"><h2>{% translate 'Search results' %}</h2><span class="muted">{{ books|length }} {% translate 'matches' %}</span></div>
+  {% if books %}<div class="book-grid catalogue-grid">{% include 'core/_book_cards.html' %}</div>{% else %}<div class="v6-empty">{% translate 'No matches. Try another phrase or switch search methods.' %}</div>{% endif %}{% endif %}
+  <p><a class="text-link" href="{% url 'explore' %}?source=all&amp;q={{ q|urlencode }}">{% translate 'Back to the full catalogue' %} ↗</a></p>
+</section>
+{% endblock %}

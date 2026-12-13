@@ -1,0 +1,7 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<div class="wrap external-book-page"><a class="back-link" href="{% url 'explore' %}?source=all">← {% translate "Catalogue" %}</a>{% if provider_status == 'stale' %}<p class="info-banner">{% translate "Showing saved catalogue results while the source is temporarily unavailable." %}</p>{% endif %}{% include "core/_discovery_preview.html" with full_page=True %}
+{% if related_books %}<section class="related-section"><div class="section-heading"><div><p class="eyebrow">{% translate "Local library" %}</p><h2>{% translate "Related books on our shelves" %}</h2></div><a class="text-link" href="{% url 'explore' %}?source=local">{% translate "View all" %}<span aria-hidden="true">→</span></a></div><div class="book-grid related-grid">{% include "core/_book_cards.html" with books=related_books %}</div></section>{% endif %}</div>
+{% endblock %}

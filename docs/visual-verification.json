@@ -1,0 +1,56 @@
+{
+  "result": "PASS",
+  "screens": 12,
+  "checks": [
+    "All three hero selection positions keep the actual books and page geometry inside a 320px viewport.",
+    "Actual three-book selection, captions, native keyboard prev/next wrap, desktop/touch motion and reduced-motion selection are verified.",
+    "Home/catalogue/book/account and preview screenshots captured at 1440 and 390 with local covers and meaningful reader activity.",
+    "Navigation opens/closes with Escape and focus at 880/900px; crossing 901px exposes desktop navigation and resets mobile state."
+  ],
+  "motion_sequences": [
+    {
+      "name": "hero-desktop",
+      "basis": "Unmodified browser compositor frames plus requestAnimationFrame geometry; no animation-call spy or synthetic interpolation.",
+      "unique_compositor_frames": 51,
+      "unique_transform_samples": 37,
+      "caption_before": "SCI-FI / ENGLISH\n\nFahrenheit 451\n↗\n\nRay Bradbury",
+      "caption_after": "SCI-FI / ENGLISH\n\n1984\n↗\n\nGeorge Orwell",
+      "keyboard_selection_and_wrap": true,
+      "active_cover_preview_and_focus": true
+    },
+    {
+      "name": "hero-mobile",
+      "basis": "Unmodified browser compositor frames plus requestAnimationFrame geometry; no animation-call spy or synthetic interpolation.",
+      "unique_compositor_frames": 61,
+      "unique_transform_samples": 44,
+      "caption_before": "SCI-FI / ENGLISH\n\nFahrenheit 451\n↗\n\nRay Bradbury",
+      "caption_after": "SCI-FI / ENGLISH\n\n1984\n↗\n\nGeorge Orwell",
+      "keyboard_selection_and_wrap": true,
+      "active_cover_preview_and_focus": true
+    }
+  ],
+  "javascript_errors": [],
+  "visual_review": {
+    "status": "Reviewed: no unresolved rendering or interaction defect in the inspected states.",
+    "basis": "Direct inspection of real Chromium screenshots and raw compositor frames, separately from automated assertions.",
+    "reviewed_views": [
+      "Home, local catalogue, full book and reader account at1440px and390px",
+      "Settled desktop right inspector and mobile bottom sheet",
+      "Full desktop homepage and full mobile account including footer",
+      "Light unified search with deterministic external fixtures",
+      "Armenian mobile account",
+      "All three home scene selections at320px",
+      "Desktop and mobile hero start, intermediate compositor frame, and final selection"
+    ],
+    "observations": [
+      "The asymmetric homepage keeps the search visible and the book scene distinct; moving covers do not shift the search or headline.",
+      "The catalogue list gives titles, authors, availability and actions consistent alignment with few enclosing panels.",
+      "The reader account presents overdue status and immediate loan or pickup actions before saved suggestions; mobile navigation and rows remain legible.",
+      "The settled inspector contains the cover in its own area, with readable reservation controls. The handoff removes its temporary cover and restores the destination opacity.",
+      "The final narrow scene leaves every selected-position volume inside the320px viewport; measured horizontal bounds are approximately15.29 to303.10px.",
+      "Actual intermediate frames show the three volumes changing position and the selected caption updating. Keyboard controls, active-cover preview and focus return, and reduced-motion behavior pass.",
+      "The earlier Armenian heading overflow, light small-print contrast issue and narrow home cover overflow have been corrected and their affected gates pass."
+    ],
+    "scope": "This review assesses hierarchy, legibility, clipping and interaction continuity in the captured states. Visual taste remains a user judgment; passing tests alone is not aesthetic approval."
+  }
+}

@@ -1,0 +1,11 @@
+{$SITE_DOMAIN} {
+    encode zstd gzip
+    header X-Content-Type-Options nosniff
+    handle_path /media/* {
+        root * /srv/media
+        file_server
+    }
+    handle {
+        reverse_proxy web:8000
+    }
+}

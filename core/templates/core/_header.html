@@ -1,0 +1,21 @@
+{% load static i18n %}
+{% get_current_language as lang %}
+<script>document.documentElement.classList.add('js');</script>
+<header class="site-header">
+  <div class="wrap main-header">
+    <a class="wordmark" aria-label="{% translate 'Folio home' %}" href="{% url 'home' %}"><span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i></span>Folio</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="{% translate 'Menu' %}" aria-controls="siteNav" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="siteNav" aria-label="{% translate 'Main menu' %}">
+      <a href="{% url 'explore' %}"{% if request.resolver_match.url_name == 'explore' or request.resolver_match.url_name == 'discovery_book' or request.resolver_match.url_name == 'book_detail' %} aria-current="page"{% endif %}>{% translate "Catalogue" %}</a>
+      <a href="{% url 'account' %}"{% if request.resolver_match.url_name == 'account' %} aria-current="page"{% endif %}>{% translate "My library" %}</a>
+      <a href="{% url 'services' %}"{% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name == 'contact' %} aria-current="page"{% endif %}>{% translate "Help" %}</a>
+      {% if user.is_staff and perms.core.view_loan %}<a href="{% url 'desk' %}"{% if '/desk/' in request.path %} aria-current="page"{% endif %}>{% translate "Desk" %}</a>{% elif user.is_staff and perms.core.view_bookcopy %}<a href="{% url 'inventory' %}">{% translate "Inventory" %}</a>{% endif %}
+      <div class="nav-end">
+        <button type="button" class="theme-toggle" id="themeToggle" data-theme-toggle data-dark-label="{% translate 'Switch to dark theme' %}" data-light-label="{% translate 'Switch to light theme' %}" aria-label="{% translate 'Switch colour theme' %}" title="{% translate 'Switch colour theme' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 5a7 7 0 0 1 0 14Z" fill="currentColor"/></svg></button>
+        <form method="post" action="{% url 'set_language' %}" class="lang-switch">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">{% if lang == "hy" %}<button name="language" value="en" lang="en" aria-label="Switch to English">EN</button>{% else %}<button name="language" value="hy" lang="hy" aria-label="Հայերեն">ՀԱՅ</button>{% endif %}</form>
+        {% if user.is_authenticated %}<a class="btn btn-line btn-sm nav-profile" href="{% url 'account' %}?tab=profile">{{ user.first_name|default:user.username|truncatechars:16 }}</a>{% else %}<a class="btn btn-line btn-sm" href="{% url 'login' %}">{% translate "Sign in" %}</a>{% endif %}
+      </div>
+    </nav>
+  </div>
+</header>
+<script src="{% static 'core/nav.js' %}" defer></script>

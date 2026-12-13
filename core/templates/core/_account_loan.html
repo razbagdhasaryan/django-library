@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="shelf-row">
+  <a class="row-book" href="{% url 'book_detail' loan.copy.book_id %}" data-book-preview><span class="row-cover">{% include "core/_jacket.html" with book=loan.copy.book %}</span><span><b>{{ loan.copy.book.title }}</b><small>{{ loan.copy.book.author }}</small></span></a>
+  <div class="row-status{% if loan.overdue %} row-overdue{% elif loan.due_soon %} row-due-soon{% endif %}">
+    {% if loan.is_pending %}<strong>{% translate "On hold" %}</strong><small>{% translate "Pick up by" %} {{ loan.hold_expires_at|date:"j M, H:i" }}</small>
+    {% elif loan.is_on_loan %}<strong>{% if loan.overdue %}{% translate "Overdue" %}{% elif loan.due_soon %}{% translate "Due soon" %}{% else %}{% translate "On loan" %}{% endif %}</strong><small>{% translate "Due date" %} · {{ loan.due_date|date:"j M" }}{% if loan.fine_display %} · {{ loan.fine_display }} {{ fine_currency }}{% endif %}</small>
+    {% else %}<strong>{% translate loan.state_label %}</strong><small>{{ loan.return_date|date:"j M Y" }}{% if loan.outstanding %} · {{ loan.outstanding|floatformat:2 }} {{ fine_currency }} {% translate "unpaid" %}{% endif %}</small>{% endif %}
+  </div>
+  <div class="shelf-actions"><a class="btn btn-line btn-sm" href="{% url 'borrow_slip' loan.borrow_token %}">{% translate "View slip" %}<span aria-hidden="true">↗</span></a>{% if loan.is_pending %}<form method="post" action="{% url 'loan_action' loan.borrow_token 'cancel' %}" data-confirm="{% translate 'Cancel this reservation?' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="row-action">{% translate "Cancel reservation" %}</button></form>{% elif loan.is_on_loan and not loan.overdue and not loan.renewed_at %}<form method="post" action="{% url 'loan_action' loan.borrow_token 'renew' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="row-action" data-pending="{% translate 'Saving…' %}">{% translate "Renew" %}</button></form>{% endif %}</div>
+</div>

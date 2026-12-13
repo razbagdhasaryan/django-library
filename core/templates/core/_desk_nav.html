@@ -1,0 +1,12 @@
+{% load i18n %}
+<nav class="workspace-nav" aria-label="{% translate 'Staff workspace' %}">
+  {% if perms.core.view_loan %}<a href="{% url 'desk' %}"{% if request.resolver_match.url_name == 'desk' or tab == 'checkout' %} aria-current="page"{% endif %}>{% translate "Circulation desk" %}</a>{% endif %}
+  {% if perms.core.view_bookcopy %}<a href="{% url 'inventory' %}"{% if request.resolver_match.url_name == 'inventory' or request.resolver_match.url_name == 'copy_incident' %} aria-current="page"{% endif %}>{% translate "Inventory" %}</a>{% endif %}
+  {% if perms.core.view_readerprofile and perms.core.view_loan %}<a href="{% url 'readers' %}"{% if tab == 'readers' %} aria-current="page"{% endif %}>{% translate "Readers" %}</a>{% endif %}
+  {% if perms.core.view_loan %}<a href="{% url 'activity' %}"{% if request.resolver_match.url_name == 'activity' %} aria-current="page"{% endif %}>{% translate "Activity" %}</a>{% endif %}
+  {% if perms.core.add_book and perms.core.change_book %}{% url 'manage_catalogue' as import_url %}{% if import_url %}<a href="{{ import_url }}"{% if request.resolver_match.url_name == 'manage_catalogue' %} aria-current="page"{% endif %}>{% translate "Catalogue tools" %}</a>{% endif %}{% endif %}
+  {% if perms.core.view_acquisitionrequest %}<a href="{% url 'acquisition_requests' %}"{% if tab == 'requests' %} aria-current="page"{% endif %}>{% translate "Title requests" %}</a>{% endif %}
+  {% if perms.core.view_contactmessage %}{% url 'inbox' as inbox_url %}{% if inbox_url %}<a href="{{ inbox_url }}"{% if tab == 'inbox' %} aria-current="page"{% endif %}>{% translate "Messages" %}</a>{% endif %}{% endif %}
+  {% if perms.core.view_emaildelivery %}{% url 'operations' as operations_url %}{% if operations_url %}<a href="{{ operations_url }}"{% if tab == 'operations' %} aria-current="page"{% endif %}>{% translate "Operations" %}</a>{% endif %}{% endif %}
+  {% if perms.core.view_loan and perms.core.view_bookcopy %}<a href="{% url 'staff_analytics' %}"{% if request.resolver_match.url_name == 'staff_analytics' %} aria-current="page"{% endif %}>{% translate "Analytics" %}</a>{% endif %}
+</nav>

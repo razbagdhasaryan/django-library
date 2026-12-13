@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Catalogue" %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/explore.css' %}">{% endblock %}
+{% block content %}
+<section class="wrap catalogue" data-search-source="{{ source|default:'all' }}">
+  {% include "core/_catalogue_search.html" %}
+  <p class="note"><a class="text-link" href="{% url 'smart_search' %}{% if q %}?q={{ q|urlencode }}{% endif %}">{% translate "Search by meaning or description" %} ↗</a></p>
+  <div class="catalogue-results">
+    <div class="result-line"><div>{% if source == 'all' %}<h2 class="result-section-title" id="localHeading"{% if not q %} hidden{% endif %}>{% translate "In library" %}</h2>{% endif %}<span id="filterCount" role="status" aria-live="polite">{{ summary }}</span></div>{% include "core/_catalogue_view_switch.html" %}</div>
+    <div class="catalogue-progress" id="catalogueProgress" hidden><span></span></div><p class="sr" id="catalogueLoading" role="status" aria-live="polite" data-label="{% translate 'Updating the catalogue…' %}"></p>
+    <div class="catalogue-error" id="catalogueError" role="alert" hidden><p>{% translate "Could not load these books. Your current results are still here." %}</p><button type="button" class="text-link" id="catalogueRetry">{% translate "Try again" %}<span aria-hidden="true">↻</span></button><a class="quiet-link" id="catalogueFallback" href="{{ catalogue_url }}">{% translate "Open results page" %}</a></div>
+    <div class="book-grid catalogue-grid list-view" id="catalogueGrid" data-first="{{ first }}" data-error="{% translate 'Could not load these books. Try again.' %}">{% include "core/_book_cards.html" %}</div>
+    <div class="pager"><a id="prevPageLink" class="btn btn-line" href="{{ prev_url }}"{% if not prev_url %} hidden{% endif %}>← {% translate "Previous" %}</a><a class="btn btn-line" id="loadMoreBtn" href="{{ next_url }}"{% if not next_url %} hidden{% endif %}>{% translate "Load more" %}<span aria-hidden="true">↓</span></a></div>
+  </div>
+  {% if source == 'all' %}<section class="external-results" id="externalResults" data-remote-url="{{ remote_url }}" data-provider-status="{{ external.provider_status }}"{% if not q %} hidden{% endif %} aria-labelledby="externalHeading">
+    <div class="result-line"><div><h2 class="result-section-title" id="externalHeading">{% translate "Beyond our shelves" %}</h2><span id="externalCount" role="status" aria-live="polite">{{ external.summary }}</span></div><span class="source-credit">Open Library</span></div>
+    <div class="provider-notice" id="externalNotice"{% if external.provider_status != 'stale' %} hidden{% endif %}>{% translate "Showing saved catalogue results while the source is temporarily unavailable." %}</div>
+    <p class="external-loading" id="externalLoading" role="status"{% if external.provider_status != 'pending' %} hidden{% endif %}><span class="loading-dot" aria-hidden="true"></span>{% translate "Looking beyond our shelves…" %}</p>
+    {% if external.provider_status == 'pending' %}<noscript><a class="text-link" href="{{ catalogue_url }}">{% translate "Open results page" %} →</a></noscript>{% endif %}
+    <div class="catalogue-error" id="externalError" role="alert"{% if not external.provider_error %} hidden{% endif %}><p>{{ external.provider_error }}</p><button type="button" class="text-link" id="externalRetry">{% translate "Try again" %} ↻</button><a class="quiet-link" id="externalFallback" href="{{ external.catalogue_url }}">{% translate "Open results page" %}</a></div>
+    <div class="book-grid catalogue-grid list-view" id="externalGrid">{% if external.books %}{% include "core/_discovery_cards.html" with books=external.books catalogue_url=external.catalogue_url provider_status=external.provider_status provider_error=external.provider_error retry_url=external.catalogue_url %}{% elif external.provider_status != 'pending' and not external.provider_error %}{% include "core/_discovery_cards.html" with books=external.books catalogue_url=external.catalogue_url provider_status=external.provider_status provider_error=external.provider_error retry_url=external.catalogue_url %}{% endif %}</div>
+    <div class="pager"><a class="btn btn-line" id="externalLoadMore" href="{{ external.next_url }}"{% if not external.next_url %} hidden{% endif %}>{% translate "More books" %}<span aria-hidden="true">↓</span></a></div>
+    <p class="provider-credit">{% translate "Online editions open on the source website." %}</p>
+  </section>{% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'core/explore-catalog.js' %}" defer></script>{% endblock %}

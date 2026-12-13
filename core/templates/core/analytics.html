@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+{% load static i18n %}
+{% block title %}{% translate 'Library analytics' %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/desk.css' %}"><link rel="stylesheet" href="{% static 'core/v6.css' %}">{% endblock %}
+{% block content %}
+<section class="wrap desk-page v6-page">
+  <div class="desk-heading"><div><p class="eyebrow">Folio / {% translate 'Staff workspace' %}</p><h1>{% translate 'Library analytics' %}<em>.</em></h1><p class="muted">{% translate 'Aggregate circulation and inventory insights; no reader identities.' %}</p></div></div>
+  {% include 'core/_desk_nav.html' %}
+  <div class="v6-kpis">
+    <div><span>{% translate 'Catalogue titles' %}</span><strong>{{ kpis.titles }}</strong></div><div><span>{% translate 'Available copies' %}</span><strong>{{ kpis.available }} / {{ kpis.copies }}</strong></div><div><span>{% translate 'Active loans' %}</span><strong>{{ kpis.active }}</strong></div><div><span>{% translate 'Open holds' %}</span><strong>{{ kpis.holds }}</strong></div><div><span>{% translate 'Overdue' %}</span><strong>{{ kpis.overdue }}</strong></div><div><span>{% translate 'Checkouts in period' %}</span><strong>{{ kpis.checkouts }}</strong></div>
+  </div>
+  <section class="v6-panel"><div class="v6-result"><h2>{% translate 'Daily checkouts' %}</h2><nav class="v6-period" aria-label="{% translate 'Period' %}"><a href="?days=7"{% if days == 7 %} aria-current="page"{% endif %}>7d</a><a href="?days=30"{% if days == 30 %} aria-current="page"{% endif %}>30d</a><a href="?days=90"{% if days == 90 %} aria-current="page"{% endif %}>90d</a></nav></div>
+  <div class="v6-chart" aria-label="{% translate 'Daily checkout count' %}">{% for row in trend %}<div class="v6-bar" title="{{ row.day|date:'Y-m-d' }}: {{ row.count }}"><span class="sr">{{ row.day|date:'Y-m-d' }}: {{ row.count }}</span><div class="v6-track"><div style="height:{{ row.percent }}%"></div></div></div>{% endfor %}</div>
+  <div class="v6-result muted"><small>{{ trend.0.day|date:'j M Y' }}</small><small>{{ end_date|date:'j M Y' }}</small><small>{% translate 'Peak' %}: {{ peak }}</small></div>
+  <details><summary>{% translate 'View exact daily counts' %}</summary><div class="v6-table-scroll"><table><thead><tr><th>{% translate 'Date' %}</th><th>{% translate 'Checkouts' %}</th></tr></thead><tbody>{% for row in trend %}<tr><td>{{ row.day|date:'Y-m-d' }}</td><td>{{ row.count }}</td></tr>{% endfor %}</tbody></table></div></details></section>
+  <div class="v6-columns"><section class="v6-panel"><h2>{% translate 'Most borrowed titles' %}</h2><table><thead><tr><th>{% translate 'Book' %}</th><th>{% translate 'Checkouts' %}</th></tr></thead><tbody>{% for item in top %}<tr><td><a href="{% url 'book_detail' item.copy__book_id %}">{{ item.copy__book__title }}</a></td><td>{{ item.n }}</td></tr>{% empty %}<tr><td colspan="2">{% translate 'No checkouts in this period.' %}</td></tr>{% endfor %}</tbody></table></section><section class="v6-panel"><h2>{% translate 'Inventory status' %}</h2><table><thead><tr><th>{% translate 'Status' %}</th><th>{% translate 'Copies' %}</th></tr></thead><tbody>{% for label, count in inventory %}<tr><td>{{ label }}</td><td>{{ count }}</td></tr>{% endfor %}</tbody></table></section></div>
+</section>
+{% endblock %}

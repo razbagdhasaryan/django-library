@@ -1,0 +1,10 @@
+{% if book.cover_url %}
+  <img src="{{ book.cover_url }}" alt="" width="210" height="320"
+       {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+{% else %}
+  <span class="plain-jacket" aria-hidden="true">
+    <small>FOLIO</small>
+    <b>{{ book.title|truncatechars:45 }}</b>
+    <i>{{ book.author|truncatechars:32 }}</i>
+  </span>
+{% endif %}

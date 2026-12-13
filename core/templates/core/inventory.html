@@ -1,0 +1,17 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Inventory" %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/desk.css' %}">{% endblock %}
+{% block content %}
+<div class="wrap desk-page">
+  <header class="desk-heading"><div><p class="eyebrow"><span class="short-rule"></span>{% translate "Staff workspace" %}</p><h1>{% translate "Inventory" %}<em>.</em></h1><p class="muted">{% translate "Every copy, its location and its place in circulation." %}</p></div><div class="actions">{% if perms.core.add_book and perms.core.change_book %}<a class="btn btn-line" href="{% url 'manage_catalogue' %}">{% translate "Import catalogue" %}<span aria-hidden="true">↗</span></a>{% endif %}{% if perms.core.add_bookcopy %}<a class="btn btn-dark" href="{% url 'admin:core_bookcopy_add' %}">+ {% translate "Add a copy" %}</a>{% endif %}</div></header>
+  {% include "core/_desk_nav.html" %}
+  <section class="desk-panel"><div class="desk-toolbar"><form class="desk-search hero-search" role="search" action="{% url 'inventory' %}"><input type="hidden" name="tab" value="{{ tab }}"><label class="search-field"><span class="glass" aria-hidden="true"></span><span class="sr">{% translate "Title, barcode or location" %}</span><input type="search" name="q" value="{{ q }}" maxlength="100" placeholder="{% translate 'Title, barcode or location' %}"></label><button class="btn btn-dark">{% translate "Search" %}<span aria-hidden="true">→</span></button></form><span class="muted">{% blocktranslate count n=page.paginator.count %}{{ n }} copy{% plural %}{{ n }} copies{% endblocktranslate %}</span></div>
+    <nav class="desk-tabs" aria-label="{% translate 'Copy status' %}">{% for key,label,count in status_options %}<a href="?tab={{ key }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"{% if tab == key %} aria-current="page"{% endif %}>{{ label }}<b>{{ count }}</b></a>{% endfor %}</nav>
+    <div class="record-table" role="region" aria-label="{% translate 'Inventory' %}" tabindex="0"><table><thead><tr><th scope="col">{% translate "Title" %}</th><th scope="col">{% translate "Barcode" %}</th><th scope="col">{% translate "Copy location" %}</th><th scope="col">{% translate "Copy status" %}</th><th scope="col">{% translate "Actions" %}</th></tr></thead><tbody>
+      {% for copy in page %}<tr><td><a class="inventory-title" href="{% url 'book_detail' copy.book_id %}">{{ copy.book.title }}</a><small>{{ copy.book.author }}</small></td><td class="code-text">{{ copy.barcode }}</td><td>{{ copy.location }}</td><td><span class="state-tag state-{{ copy.status }}">{% translate copy.get_status_display %}</span></td><td><div class="table-actions">{% if copy.is_available and perms.core.add_loan and perms.core.view_loan %}<a href="{% url 'walkin_checkout' %}?copy={{ copy.barcode|urlencode }}">{% translate "Check out" %} ↗</a>{% endif %}{% if perms.core.change_bookcopy and perms.core.change_loan and perms.core.view_loan %}<a href="{% url 'copy_incident' copy.pk %}">{% translate "Condition" %} ↗</a>{% endif %}{% if perms.core.change_bookcopy %}<a href="{% url 'admin:core_bookcopy_change' copy.pk %}">{% translate "Edit" %} ↗</a>{% endif %}</div></td></tr>
+      {% empty %}<tr><td colspan="5"><div class="table-empty"><h3>{% translate "No matching copies" %}</h3><p>{% translate "Try another title, barcode or shelf location." %}</p></div></td></tr>{% endfor %}
+    </tbody></table></div>{% include "core/_pager.html" %}
+  </section>
+</div>
+{% endblock %}

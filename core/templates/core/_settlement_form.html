@@ -1,0 +1,11 @@
+{% load i18n %}
+<details class="settlement">
+  <summary>{% translate "Record payment or waiver" %}<span aria-hidden="true">↓</span></summary>
+  <form method="post" action="{% url 'settle_loan' loan.pk %}">
+    {% csrf_token %}<input type="hidden" name="idempotency_key" value="{{ settlement_key }}">
+    <div class="form-grid"><div class="field"><label for="amount_{{ loan.pk }}">{% translate "Amount" %} · {{ fine_currency }}</label><input type="number" id="amount_{{ loan.pk }}" name="amount" min="0.01" max="{{ loan.outstanding|stringformat:'.2f' }}" step="0.01" value="{{ loan.outstanding|stringformat:'.2f' }}" required inputmode="decimal"></div><div class="field"><label for="kind_{{ loan.pk }}">{% translate "Type" %}</label><select id="kind_{{ loan.pk }}" name="kind"><option value="paid">{% translate "Payment received" %}</option><option value="waived">{% translate "Waive charge" %}</option></select></div></div>
+    <div class="field"><label for="reference_{{ loan.pk }}">{% translate "Receipt or reference" %}</label><input type="text" id="reference_{{ loan.pk }}" name="reference" maxlength="100" autocomplete="off"></div>
+    <div class="field"><label for="note_{{ loan.pk }}">{% translate "Note" %}</label><textarea id="note_{{ loan.pk }}" name="note" maxlength="1000" rows="2" aria-describedby="note_hint_{{ loan.pk }}"></textarea><p class="helptext" id="note_hint_{{ loan.pk }}">{% translate "A reason is required when waiving a charge." %}</p></div>
+    <button class="btn btn-dark btn-sm" data-pending="{% translate 'Saving…' %}">{% translate "Record settlement" %}<span aria-hidden="true">→</span></button>
+  </form>
+</details>

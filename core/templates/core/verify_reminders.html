@@ -1,0 +1,24 @@
+{% extends "core/auth_base.html" %}
+{% load i18n %}
+{% block title %}
+  {% translate "Email reminders" %}
+{% endblock %}
+{% block heading %}
+  {% if valid %}
+    {% translate "Email reminders" %}
+  {% else %}
+    {% translate "Link expired" %}
+  {% endif %}
+{% endblock %}
+{% block fields %}
+  {% if valid %}
+    <p>{% translate "Receive an email when a book is ready for pickup, due soon or overdue." %}</p>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-dark">{% translate "Confirm reminders" %}</button>
+    </form>
+  {% else %}
+    <p>{% translate "Request a fresh confirmation link from your profile." %}</p>
+    <a class="btn btn-line" href="{% url 'account' %}?tab=profile">{% translate "Reader profile" %} →</a>
+  {% endif %}
+{% endblock %}

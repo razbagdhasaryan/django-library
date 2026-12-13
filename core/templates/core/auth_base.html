@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block content %}
+  <div class="wrap auth-layout">
+    <aside class="auth-art" aria-hidden="true">
+      <p class="eyebrow">Folio / {% translate "Reader account" %}</p>
+      <div class="auth-spines"><i></i><i></i><i></i></div>
+      <p>{% translate "Your reading life," %}<br><em>{% translate "in one place." %}</em></p>
+    </aside>
+    <section class="auth-form">
+      <p class="eyebrow"><span class="short-rule"></span>{% translate "Reader account" %}</p>
+      <h1>{% block heading %}{% endblock %}</h1>
+      {% block fields %}{% endblock %}
+    </section>
+  </div>
+{% endblock %}

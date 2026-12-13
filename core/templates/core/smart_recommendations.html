@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% load static i18n %}
+{% block title %}{% translate 'Recommended books' %}{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'core/explore.css' %}"><link rel="stylesheet" href="{% static 'core/v6.css' %}">{% endblock %}
+{% block content %}
+<section class="wrap v6-page">
+  <div class="v6-heading"><p class="eyebrow">Folio / {% translate 'Your library' %}</p><h1>{% translate 'A shelf for you.' %}</h1>
+  {% if mode == 'personalized' %}<p>{% translate 'Suggestions based on the topics in books you saved or borrowed. Calculated locally; your reading history is not sent to an AI provider.' %}</p>{% else %}<p>{% translate 'Popular books to get you started. Save or borrow titles to help us personalize future suggestions.' %}</p>{% endif %}</div>
+  {% if books %}<div class="book-grid catalogue-grid">{% include 'core/_book_cards.html' %}</div>{% else %}<div class="v6-empty">{% translate 'No new suggestions yet. Browse the catalogue to discover more titles.' %}</div>{% endif %}
+  <div class="actions"><a class="btn btn-dark" href="{% url 'explore' %}?source=local">{% translate 'Browse the catalogue' %} →</a><a class="btn btn-line" href="{% url 'account' %}">{% translate 'My library' %}</a></div>
+</section>
+{% endblock %}

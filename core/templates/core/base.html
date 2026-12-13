@@ -1,0 +1,37 @@
+{% load static i18n %}
+{% get_current_language as lang %}<!DOCTYPE html>
+<html lang="{{ lang }}" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('folio-theme')==='light'?'light':'dark'}catch(_){}</script>
+  <meta name="description" content="{% block description %}{% translate 'Explore the library catalogue, reserve physical books and manage your loans with Folio.' %}{% endblock %}">
+  {% if demo_mode %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <title>{% block title %}{% translate "Library catalogue" %}{% endblock %} · Folio</title>
+  <link rel="icon" href="{% static 'core/mark.png' %}">
+  <link rel="preload" href="{% static 'core/fonts/DMSans_400Regular.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'core/global.css' %}">
+  {% block styles %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#content">{% translate "Skip to content" %}</a>
+  {% include "core/_header.html" %}
+  <main id="content" tabindex="-1">
+    {% if public_demo_read_only %}<p class="wrap demo-banner" role="status">{% translate "Public portfolio demo: browse sample books only. Reader accounts and staff operations are available in the local demo." %}</p>{% endif %}
+    {% if messages %}<div class="wrap flashes" aria-live="polite">{% for message in messages %}<p class="flash {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><div class="footer-top"><a class="footer-brand" href="{% url 'home' %}">Folio<span>{% translate "A little more room for reading." %}</span></a><nav aria-label="{% translate 'Footer' %}"><a href="{% url 'services' %}">{% translate "Help" %}</a><a href="{% url 'contact' %}">{% translate "Contact" %}</a><a href="{% url 'about' %}">{% translate "About" %}</a></nav></div>{% if demo_mode %}<p class="demo-banner">{% translate "Portfolio demo · not an official site of the National Library of Armenia." %}</p>{% elif site_info.address %}<p class="demo-banner">{{ site_info.address }}</p>{% endif %}</div></footer>
+  <dialog class="book-dialog" id="bookPreview" aria-labelledby="previewDialogTitle">
+    <div class="preview-chrome"><span class="eyebrow" id="previewDialogTitle">{% translate "Book preview" %}</span><button type="button" class="dialog-close" data-close-preview aria-label="{% translate 'Close preview' %}">×</button></div>
+    <div class="preview-body" id="bookPreviewBody"></div>
+  </dialog>
+  <div class="action-toast" id="actionToast" role="status" aria-live="polite" hidden></div>
+  <div id="interactionLabels" hidden data-loading="{% translate 'Loading book…' %}" data-error="{% translate 'Something went wrong. Please try again.' %}" data-open="{% translate 'Open book page' %}" data-retry="{% translate 'Try again' %}" data-save="{% translate 'Save' %}" data-saved="{% translate 'Saved' %}" data-saving="{% translate 'Saving…' %}" data-reserved="{% translate 'Reservation confirmed' %}" data-continue="{% translate 'Continue browsing' %}" data-slip="{% translate 'Open my slip' %}" data-requested="{% translate 'Requested' %}" data-account="{% url 'account' %}" data-account-label="{% translate 'My library' %}" data-uncertain="{% translate 'We could not confirm the result. Check your library before trying again.' %}" data-pickup="{% translate 'Pick up by' %}" data-login-label="{% translate 'Sign in' %}" data-empty-saved="{% translate 'No saved books in this section yet.' %}"></div>
+  <script src="{% static 'core/site.js' %}" defer></script>
+  <script src="{% static 'core/motion.js' %}" defer></script>
+  <script src="{% static 'core/book-preview.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

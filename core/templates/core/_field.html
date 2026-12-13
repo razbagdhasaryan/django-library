@@ -1,0 +1,7 @@
+{% load i18n %}
+<div class="field{% if field.errors %} invalid{% endif %}">
+  <label for="{{ field.id_for_label }}">{% translate field.label %}{% if field.field.required %}<span class="sr"> ({% translate "required" %})</span>{% endif %}</label>
+  {{ field }}
+  {% if field.help_text %}<div class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}
+  {% if field.errors and not summary_errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+</div>

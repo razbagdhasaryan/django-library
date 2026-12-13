@@ -1,0 +1,70 @@
+x-app: &app
+  build: .
+  environment:
+    DJANGO_DEBUG: 'True'
+    DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,web
+    DB_NAME: folio
+    DB_USER: folio
+    DB_PASSWORD: ${POSTGRES_PASSWORD:-folio-local-only}
+    DB_HOST: db
+    DB_PORT: '5432'
+    REDIS_URL: redis://redis:6379/0
+    MEDIA_ROOT: /data/media
+    PUBLIC_BASE_URL: http://127.0.0.1:8000
+    EMAIL_HOST: mail
+    EMAIL_PORT: '1025'
+    EMAIL_USE_TLS: 'False'
+    DEFAULT_FROM_EMAIL: Folio <folio@example.test>
+  volumes:
+    - media:/data/media
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  mail:
+    image: axllent/mailpit:v1.28
+    ports:
+      - '127.0.0.1:8025:8025'
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: folio
+      POSTGRES_USER: folio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-folio-local-only}
+    volumes:
+      - postgres17:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U folio -d folio']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  web:
+    <<: *app
+    command: ['sh', '-c', 'python manage.py migrate --noinput && python manage.py seed_demo && exec python manage.py runserver 0.0.0.0:8000 --noreload']
+    ports:
+      - '127.0.0.1:8000:8000'
+    healthcheck:
+      test: [CMD, python, '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/health/ready/", timeout=3)']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  scheduler:
+    <<: *app
+    depends_on:
+      web:
+        condition: service_healthy
+    command: ['sh', '-c', 'while true; do python manage.py library_tick || echo "library_tick failed" >&2; sleep 300; done']
+volumes:
+  postgres17:
+  media:

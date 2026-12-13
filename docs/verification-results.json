@@ -1,0 +1,933 @@
+{
+  "release": "Folio 5.0",
+  "validation_date": "2026-12-11",
+  "runtime": {
+    "python": "3.12.16",
+    "django": "6.1.4",
+    "browser": "Chromium 156.0.8078.79",
+    "playwright": "1.62.0"
+  },
+  "sqlite": {
+    "tests_run": 458,
+    "test_seconds": 78.531,
+    "skipped": 15,
+    "failures": 0,
+    "errors": 0,
+    "backend": "SQLite",
+    "result": "PASS"
+  },
+  "browser_functional": [
+    {
+      "script": "browser_smoke.py",
+      "exit_code": 0,
+      "groups": 13,
+      "passed": true,
+      "script_sha256": "2b5586de34c87f81ebc3815d2003758849015ba1a9cfe79623c48da4f6ff44d7"
+    },
+    {
+      "script": "browser_discovery.py",
+      "exit_code": 0,
+      "groups": 9,
+      "passed": true,
+      "script_sha256": "a8e11251291256457df4e387366db6f147c66462acc3a58069c6a15e2d528e44"
+    },
+    {
+      "script": "browser_experience.py",
+      "exit_code": 0,
+      "groups": 13,
+      "passed": true,
+      "script_sha256": "64224f595c156b138f16c6e4292d0e721deb2c7d683dfdf6660bf5dabb600d99"
+    }
+  ],
+  "design_browser": {
+    "result": "PASS",
+    "screens": 12,
+    "checks": [
+      "All three hero selection positions keep the actual books and page geometry inside a 320px viewport.",
+      "Actual three-book selection, captions, native keyboard prev/next wrap, desktop/touch motion and reduced-motion selection are verified.",
+      "Home/catalogue/book/account and preview screenshots captured at 1440 and 390 with local covers and meaningful reader activity.",
+      "Navigation opens/closes with Escape and focus at 880/900px; crossing 901px exposes desktop navigation and resets mobile state."
+    ],
+    "motion_sequences": [
+      {
+        "name": "hero-desktop",
+        "basis": "Unmodified browser compositor frames plus requestAnimationFrame geometry; no animation-call spy or synthetic interpolation.",
+        "unique_compositor_frames": 51,
+        "unique_transform_samples": 37,
+        "caption_before": "SCI-FI / ENGLISH\n\nFahrenheit 451\n↗\n\nRay Bradbury",
+        "caption_after": "SCI-FI / ENGLISH\n\n1984\n↗\n\nGeorge Orwell",
+        "keyboard_selection_and_wrap": true,
+        "active_cover_preview_and_focus": true
+      },
+      {
+        "name": "hero-mobile",
+        "basis": "Unmodified browser compositor frames plus requestAnimationFrame geometry; no animation-call spy or synthetic interpolation.",
+        "unique_compositor_frames": 61,
+        "unique_transform_samples": 44,
+        "caption_before": "SCI-FI / ENGLISH\n\nFahrenheit 451\n↗\n\nRay Bradbury",
+        "caption_after": "SCI-FI / ENGLISH\n\n1984\n↗\n\nGeorge Orwell",
+        "keyboard_selection_and_wrap": true,
+        "active_cover_preview_and_focus": true
+      }
+    ],
+    "javascript_errors": [],
+    "visual_review": {
+      "status": "Reviewed: no unresolved rendering or interaction defect in the inspected states.",
+      "basis": "Direct inspection of real Chromium screenshots and raw compositor frames, separately from automated assertions.",
+      "reviewed_views": [
+        "Home, local catalogue, full book and reader account at1440px and390px",
+        "Settled desktop right inspector and mobile bottom sheet",
+        "Full desktop homepage and full mobile account including footer",
+        "Light unified search with deterministic external fixtures",
+        "Armenian mobile account",
+        "All three home scene selections at320px",
+        "Desktop and mobile hero start, intermediate compositor frame, and final selection"
+      ],
+      "observations": [
+        "The asymmetric homepage keeps the search visible and the book scene distinct; moving covers do not shift the search or headline.",
+        "The catalogue list gives titles, authors, availability and actions consistent alignment with few enclosing panels.",
+        "The reader account presents overdue status and immediate loan or pickup actions before saved suggestions; mobile navigation and rows remain legible.",
+        "The settled inspector contains the cover in its own area, with readable reservation controls. The handoff removes its temporary cover and restores the destination opacity.",
+        "The final narrow scene leaves every selected-position volume inside the320px viewport; measured horizontal bounds are approximately15.29 to303.10px.",
+        "Actual intermediate frames show the three volumes changing position and the selected caption updating. Keyboard controls, active-cover preview and focus return, and reduced-motion behavior pass.",
+        "The earlier Armenian heading overflow, light small-print contrast issue and narrow home cover overflow have been corrected and their affected gates pass."
+      ],
+      "scope": "This review assesses hierarchy, legibility, clipping and interaction continuity in the captured states. Visual taste remains a user judgment; passing tests alone is not aesthetic approval."
+    }
+  },
+  "supporting_pages": {
+    "checks": [
+      {
+        "page": "overview",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "loans",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "profile",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "saved",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "history",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "requests",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "login",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "register",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "help",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "detail",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "desk",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "reader",
+        "language": "en",
+        "width": 1440,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "overview",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "loans",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "profile",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "saved",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "history",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "requests",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "login",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "register",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "help",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "detail",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "desk",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "reader",
+        "language": "en",
+        "width": 390,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "overview",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "loans",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "profile",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "saved",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "history",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "requests",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "login",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "register",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "help",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "detail",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "desk",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      },
+      {
+        "page": "reader",
+        "language": "hy",
+        "width": 320,
+        "status": 200,
+        "overflow": false
+      }
+    ],
+    "js_errors": []
+  },
+  "motion_lifecycle": {
+    "complete": true,
+    "checks": [
+      {
+        "name": "headline_masked_lines_stagger_60ms",
+        "passed": true,
+        "detail": [
+          {
+            "id": "line1",
+            "delay": 0,
+            "duration": 450
+          },
+          {
+            "id": "line2",
+            "delay": 60,
+            "duration": 450
+          }
+        ]
+      },
+      {
+        "name": "parent_not_double_animated",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "offscreen_content_visible_before_reveal",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "scroll_reveal_once",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "ajax_insert_observed_once",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "featured_source_is_active_cover",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "fallback_jacket_supported",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "desktop_inspector_slides_right",
+        "passed": true,
+        "detail": "translateX(100%)"
+      },
+      {
+        "name": "mobile_inspector_slides_from_bottom",
+        "passed": true,
+        "detail": "translateY(100%)"
+      },
+      {
+        "name": "ghost_is_inert_without_duplicate_ids",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "finished_ghost_restores_original_opacity",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "close_cancels_pending_ghost",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "reduced_motion_cancels_active_ghost",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "reduced_motion_static_dialog",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "overlapping_jobs_have_one_ghost_then_cleanup",
+        "passed": true,
+        "detail": {
+          "during": 1,
+          "after": 0,
+          "opacity": "0.42"
+        }
+      },
+      {
+        "name": "next_preview_cancels_current_ghost",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "rapid_disclosure_reversal_cleans_styles",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "new_theme_color_and_label",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "no_browser_errors",
+        "passed": true,
+        "detail": []
+      }
+    ],
+    "passed": 19,
+    "total": 19
+  },
+  "text_contrast": [
+    {
+      "theme": "light",
+      "samples": 21,
+      "minimum_ratio": 4.91,
+      "all_meet_size_threshold": true
+    },
+    {
+      "theme": "dark",
+      "samples": 21,
+      "minimum_ratio": 5.83,
+      "all_meet_size_threshold": true
+    }
+  ],
+  "armenian": {
+    "active_entries": 839,
+    "untranslated_or_fuzzy": [],
+    "placeholder_mismatches": [],
+    "msgfmt_check": true
+  },
+  "code_checks": {
+    "python": "3.12.16",
+    "django": "6.1.4",
+    "checks": [
+      {
+        "command": [
+          "/workspace/scratch/7ee44b14cf84/review-venv/bin/python",
+          "manage.py",
+          "check"
+        ],
+        "exit_code": 0,
+        "output": "System check identified no issues (0 silenced)."
+      },
+      {
+        "command": [
+          "/workspace/scratch/7ee44b14cf84/review-venv/bin/python",
+          "manage.py",
+          "makemigrations",
+          "--check",
+          "--dry-run"
+        ],
+        "exit_code": 0,
+        "output": "No changes detected"
+      },
+      {
+        "command": [
+          "/workspace/scratch/7ee44b14cf84/review-venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "--no-cache",
+          "core",
+          "library",
+          "scripts"
+        ],
+        "exit_code": 0,
+        "output": "All checks passed!"
+      }
+    ],
+    "python_syntax": {
+      "files": 109,
+      "passed": true,
+      "errors": []
+    },
+    "javascript_syntax": {
+      "files": 6,
+      "passed": true,
+      "results": [
+        {
+          "file": "core/static/core/site.js",
+          "exit_code": 0,
+          "output": ""
+        },
+        {
+          "file": "core/static/core/motion.js",
+          "exit_code": 0,
+          "output": ""
+        },
+        {
+          "file": "core/static/core/home-desk.js",
+          "exit_code": 0,
+          "output": ""
+        },
+        {
+          "file": "core/static/core/book-preview.js",
+          "exit_code": 0,
+          "output": ""
+        },
+        {
+          "file": "core/static/core/nav.js",
+          "exit_code": 0,
+          "output": ""
+        },
+        {
+          "file": "core/static/core/explore-catalog.js",
+          "exit_code": 0,
+          "output": ""
+        }
+      ]
+    },
+    "passed": true,
+    "elapsed_seconds": 2.036
+  },
+  "production_http": {
+    "method": "Actual loopback HTTP requests to Gunicorn with two workers, DEBUG=False, DEMO_MODE=False, WhiteNoise manifest storage; forwarded HTTPS simulates a trusted reverse proxy. No external TLS endpoint or live SMTP/provider service is tested.",
+    "mail_backend": "django.core.mail.backends.locmem.EmailBackend",
+    "discovery_enabled": false,
+    "release": "Folio 5.0",
+    "checks": [
+      {
+        "name": "home",
+        "path": "/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 16718,
+        "security_headers": {
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "same-origin"
+        },
+        "passed": true
+      },
+      {
+        "name": "combined_catalogue",
+        "path": "/explore/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 37712,
+        "passed": true
+      },
+      {
+        "name": "local_catalogue",
+        "path": "/explore/?source=local",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 37677,
+        "passed": true
+      },
+      {
+        "name": "combined_disabled_search",
+        "path": "/explore/?source=all&q=Nietzsche",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 10593,
+        "passed": true
+      },
+      {
+        "name": "local_suggestions",
+        "path": "/explore/?suggest=1&q=Fahrenheit",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 141,
+        "json": {
+          "query": "Fahrenheit"
+        },
+        "passed": true
+      },
+      {
+        "name": "world_idle",
+        "path": "/explore/?source=world",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 9689,
+        "passed": true
+      },
+      {
+        "name": "world_idle_partial",
+        "path": "/explore/?source=world&partial=1",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 702,
+        "json": {
+          "provider_status": "idle",
+          "total": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "world_disabled_search",
+        "path": "/explore/?source=world&q=classics",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 9585,
+        "passed": true
+      },
+      {
+        "name": "world_disabled_partial",
+        "path": "/explore/?source=world&q=classics&partial=1",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 586,
+        "json": {
+          "provider_status": "unavailable",
+          "total": 0
+        },
+        "passed": true
+      },
+      {
+        "name": "world_cold_detail",
+        "path": "/discover/books/OL1W/",
+        "status": 503,
+        "expected_status": 503,
+        "bytes": 4653,
+        "passed": true
+      },
+      {
+        "name": "world_cold_preview",
+        "path": "/discover/books/OL1W/?preview=1",
+        "status": 503,
+        "expected_status": 503,
+        "bytes": 386,
+        "passed": true
+      },
+      {
+        "name": "world_invalid_id",
+        "path": "/discover/books/not-a-work/",
+        "status": 404,
+        "expected_status": 404,
+        "bytes": 4605,
+        "passed": true
+      },
+      {
+        "name": "local_quick_preview",
+        "path": "/book/1/?preview=1",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 2739,
+        "passed": true
+      },
+      {
+        "name": "branded_404",
+        "path": "/missing-page-for-production-gate/",
+        "status": 404,
+        "expected_status": 404,
+        "bytes": 4592,
+        "passed": true
+      },
+      {
+        "name": "liveness",
+        "path": "/health/live/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 16,
+        "json": {
+          "status": "ok"
+        },
+        "passed": true
+      },
+      {
+        "name": "readiness",
+        "path": "/health/ready/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 16,
+        "json": {
+          "status": "ok"
+        },
+        "passed": true
+      },
+      {
+        "name": "login_secure_cookie",
+        "path": "/login/",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 5847,
+        "csrf_cookie_secure": true,
+        "passed": true
+      },
+      {
+        "name": "http_redirect",
+        "path": "/",
+        "status": 301,
+        "expected_status": 301,
+        "bytes": 0,
+        "location": "https://folio-gate.example.test/",
+        "passed": true
+      },
+      {
+        "name": "static_motion.js",
+        "path": "/static/core/motion.0eee292b7c4c.js",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 11683,
+        "content_type": "text/javascript; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_book-preview.js",
+        "path": "/static/core/book-preview.0725fed384a9.js",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 16283,
+        "content_type": "text/javascript; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_explore-catalog.js",
+        "path": "/static/core/explore-catalog.5b3b30de86ea.js",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 16092,
+        "content_type": "text/javascript; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_explore.css",
+        "path": "/static/core/explore.b87a07e327c1.css",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 16734,
+        "content_type": "text/css; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_global.css",
+        "path": "/static/core/global.ab8ce1b800df.css",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 49829,
+        "content_type": "text/css; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_home.css",
+        "path": "/static/core/home.efd342095ffb.css",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 11363,
+        "content_type": "text/css; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      },
+      {
+        "name": "static_home-desk.js",
+        "path": "/static/core/home-desk.4bb1b7aa9de2.js",
+        "status": 200,
+        "expected_status": 200,
+        "bytes": 4372,
+        "content_type": "text/javascript; charset=\"utf-8\"",
+        "cache_control": "max-age=315360000, public, immutable",
+        "content_type_nosniff": "nosniff",
+        "passed": true
+      }
+    ],
+    "discovery_user_agent_default": "Folio/5.0",
+    "setup": {
+      "migrations_applied": true,
+      "roles_created": true,
+      "contacts_and_hours_configured": true,
+      "scheduler_ran": true,
+      "schema_and_scheduler_readiness_required": true,
+      "local_titles": 25,
+      "physical_copies": 75,
+      "temporary_manifest_entries": 174
+    },
+    "home_assets": {
+      "home.css": {
+        "manifest_path": "core/home.efd342095ffb.css",
+        "referenced_by_home": true,
+        "http_status": 200
+      },
+      "home-desk.js": {
+        "manifest_path": "core/home-desk.4bb1b7aa9de2.js",
+        "referenced_by_home": true,
+        "http_status": 200
+      }
+    },
+    "gunicorn_workers_started": 2,
+    "external_connection_attempts": 0,
+    "discovery_cache_rows_after_http": 0,
+    "provider_state_rows_after_http": 1,
+    "stock_unchanged": true,
+    "passed": true,
+    "elapsed_seconds": 3.294
+  },
+  "archive_gate": {
+    "archive": "Folio_Library_5.0.zip",
+    "commands": [
+      {
+        "command": "migrate",
+        "status": "PASS"
+      },
+      {
+        "command": "seed_demo",
+        "status": "PASS"
+      },
+      {
+        "command": "demo_accounts",
+        "status": "PASS"
+      },
+      {
+        "command": "check",
+        "status": "PASS"
+      },
+      {
+        "command": "makemigrations",
+        "status": "PASS"
+      },
+      {
+        "command": "audit_circulation",
+        "status": "PASS"
+      }
+    ],
+    "http": {
+      "/": 200,
+      "/explore/": 200,
+      "/explore/?source=local": 200,
+      "/explore/?source=world&readable=1": 200,
+      "/explore/?source=all&q=friedrich+nietzsche&progressive=1": 200,
+      "/explore/?source=local&q=Fahrenheit&partial=1": 200,
+      "/explore/?suggest=1&q=Fahrenhet": 200,
+      "/book/1/?preview=1": 200,
+      "/login/": 200,
+      "/static/core/motion.js": 200,
+      "/static/core/home.css": 200,
+      "/static/core/home-desk.js": 200,
+      "/static/core/explore-catalog.js": 200
+    },
+    "result": "PASS",
+    "source_payload_sha256": "dfaba1d4bc1278706d84e5e42d723aec707b9599b733cd45908b49f45e1a5e3c",
+    "tested_archive_sha256": "02b84f029c850d042ee7ece8c2f98ced7bf4080174d95c52a2fc0943719e94a2",
+    "data": {
+      "titles": 25,
+      "copies": 75,
+      "accounts": 3
+    },
+    "armenian_compiled_render": true,
+    "armenian_home_headline": true
+  },
+  "historical_evidence": {
+    "release": "Folio 4.0",
+    "report": "VERIFICATION_4.0.md",
+    "data": "verification-results-4.0.json",
+    "live_provider": "discovery-live.json",
+    "note": "The PostgreSQL matrix, provider probe and scale timings in these files are prior-release evidence, not new 5.0 runs."
+  },
+  "not_executed": [
+    "New PostgreSQL full-suite run for this visual release",
+    "New live Open Library probe",
+    "Native Windows launcher execution",
+    "Firefox or Safari",
+    "Physical touch devices",
+    "Public deployment/TLS",
+    "External SMTP delivery",
+    "Complete Docker/Caddy stack",
+    "Hosted CI",
+    "Production capacity benchmark",
+    "Comprehensive accessibility audit"
+  ]
+}

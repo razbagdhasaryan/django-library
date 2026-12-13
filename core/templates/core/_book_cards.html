@@ -1,0 +1,25 @@
+{% load i18n %}
+{% for book in books %}
+<article class="book-card" data-book-id="{{ book.id }}" tabindex="-1">
+  <a class="book-card-main" href="{% url 'book_detail' book.pk %}" data-book-preview aria-labelledby="bookTitle{{ book.pk }}">
+    <div class="book-art">
+      <span class="card-jacket">{% include "core/_jacket.html" %}</span>
+    </div>
+    <div class="card-copy">
+      <div class="card-meta"><span class="card-language" title="{% translate book.language %}">{{ book.language_code|upper }}</span><span class="card-genre">{% translate book.genre %}{% if book.publication_year %} · {{ book.publication_year }}{% endif %}</span></div>
+      <h3 id="bookTitle{{ book.pk }}">{{ book.title }}</h3><p>{{ book.author }}</p>
+      <div class="card-bottom">{% if book.stock %}<span class="stock"><i aria-hidden="true"></i>{% blocktranslate count n=book.stock %}{{ n }} copy available{% plural %}{{ n }} copies available{% endblocktranslate %}</span>{% else %}<span class="stock out"><i aria-hidden="true"></i>{% translate "Currently unavailable" %}</span>{% endif %}</div>
+    </div>
+  </a>
+  <div class="card-actions">
+    <a class="card-primary" href="{% url 'book_detail' book.pk %}?reserve=1#reserveBook{{ book.pk }}" data-book-preview data-preview-focus="reservation">{% if book.stock %}{% translate "Reserve" %}{% else %}{% translate "View options" %}{% endif %}<span aria-hidden="true">→</span></a>
+    {% if user.is_authenticated %}<form method="post" action="{% url 'save_book' book.pk %}" data-async-action="save">{% csrf_token %}<input type="hidden" name="next" value="{{ catalogue_url|default:request.get_full_path }}"><button class="card-save{% if book.pk in saved_book_ids %} is-saved{% endif %}" name="state" value="{% if book.pk in saved_book_ids %}remove{% else %}save{% endif %}" aria-label="{% translate 'Save book' %} · {{ book.title }}" aria-pressed="{% if book.pk in saved_book_ids %}true{% else %}false{% endif %}"><span class="mini-bookmark" aria-hidden="true"></span><span data-save-label>{% if book.pk in saved_book_ids %}{% translate "Saved" %}{% else %}{% translate "Save" %}{% endif %}</span></button></form>{% else %}<a class="card-save" href="{% url 'login' %}?next={{ catalogue_url|default:request.get_full_path|urlencode }}" aria-label="{% translate 'Sign in to save' %} · {{ book.title }}"><span class="mini-bookmark" aria-hidden="true"></span><span>{% translate "Save" %}</span></a>{% endif %}
+  </div>
+</article>
+{% empty %}
+<div class="local-empty{% if source == 'all' and q %} local-empty-inline{% endif %}" data-empty-kind="{{ empty_kind }}">
+{% if empty_kind == 'filtered' %}<h3>{% translate "No library books match these filters." %}</h3><p>{% translate "Try fewer filters or search all books." %}</p><div class="actions"><a class="btn btn-line" href="{{ clear_filters_url }}">{% translate "Reset filters" %}</a><a class="text-link" id="globalSearchLink" href="{{ global_search_url }}">{% translate "Search all books" %} →</a></div>
+{% elif q %}<h3>{% translate "No matching copy in this library." %}</h3>{% if source == 'local' %}<p>{% translate "The same search can look beyond our shelves." %}</p><a class="btn btn-dark" id="globalSearchLink" href="{{ global_search_url }}">{% translate "Search all books" %}<span aria-hidden="true">→</span></a>{% endif %}
+{% else %}<h3>{% translate "The library catalogue is empty." %}</h3><p>{% translate "Search by title or author to discover books on Open Library." %}</p>{% endif %}
+</div>
+{% endfor %}

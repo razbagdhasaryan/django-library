@@ -1,0 +1,57 @@
+{% extends "core/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Find a book" %}{% endblock %}
+{% block body_class %}home-page{% endblock %}
+{% block styles %}<link rel="preload" href="{% static 'core/fonts/DMSans_700Bold.woff2' %}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{% static 'core/fonts/PlayfairDisplay_400Regular_Italic.woff2' %}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{% static 'core/home.css' %}">{% endblock %}
+{% block content %}
+<section class="wrap desk-hero" aria-labelledby="heroTitle">
+  <div class="desk-intro">
+    <p class="eyebrow desk-eyebrow"><span class="status-dot" aria-hidden="true"></span>{% translate "A library, within reach" %}</p>
+    <h1 id="heroTitle"><span class="headline-mask"><span data-line-reveal>{% translate "Find your" %}</span></span><span class="headline-mask"><em data-line-reveal>{% translate "next chapter." %}</em></span></h1>
+    <p class="home-intro">{% translate "Search our shelves and the world beyond. Borrow a book or read an available edition online." %}</p>
+    <form class="hero-search home-search" action="{% url 'explore' %}" role="search">
+      <input type="hidden" name="source" value="all">
+      <label class="search-field"><span class="glass" aria-hidden="true"></span><span class="sr">{% translate "Title, author or ISBN" %}</span><input name="q" type="search" maxlength="100" placeholder="{% translate 'Title, author or ISBN' %}" autocomplete="off"></label>
+      <button class="btn btn-dark">{% translate "Search" %}<span aria-hidden="true">↗</span></button>
+    </form>
+    <nav class="home-scopes" aria-label="{% translate 'Where to find books' %}">
+      <a href="{% url 'explore' %}?source=local">{% translate "In library" %}<span aria-hidden="true">↗</span></a>
+      <a href="{% url 'explore' %}?source=world&amp;readable=1">{% translate "Read online" %}<span aria-hidden="true">↗</span></a>
+      <span class="search-shortcut" aria-hidden="true"><kbd>/</kbd> {% translate "to search" %}</span>
+    </nav>
+  </div>
+  {% if featured_books %}
+  <div class="desk-feature" data-book-scene aria-label="{% translate 'On the reading desk' %}">
+    <div class="desk-scene-heading"><span class="eyebrow">{% translate "On the reading desk" %}</span><span class="desk-count" aria-hidden="true"><span data-desk-position>01</span> / {{ featured_books|length|stringformat:"02d" }}</span></div>
+    <div class="desk-stage">
+      <span class="desk-orbit" aria-hidden="true"></span><span class="desk-shadow" aria-hidden="true"></span>
+      {% for book in featured_books %}
+      <button type="button" class="desk-book{% if forloop.first %} is-active{% endif %}" data-desk-select="{{ forloop.counter0 }}" data-slot="{% if forloop.first %}front{% elif forloop.counter == 2 %}right{% else %}left{% endif %}" data-open-label="{{ book.title }} · {% translate 'Book preview' %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{% blocktranslate with title=book.title %}Select {{ title }}{% endblocktranslate %}" disabled>
+        <span class="desk-volume"><span class="desk-pages" aria-hidden="true"></span><span class="desk-cover">{% include "core/_jacket.html" with eager=forloop.first %}</span></span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="desk-caption-row">
+      <div class="desk-captions" aria-live="polite" aria-atomic="true">
+        {% for book in featured_books %}<div class="desk-caption" data-desk-caption="{{ forloop.counter0 }}"{% if not forloop.first %} hidden{% endif %}>
+          <p class="desk-book-kind">{% translate book.genre %}<span aria-hidden="true"> / </span>{% translate book.language %}</p>
+          <a class="desk-title-link" href="{% url 'book_detail' book.pk %}" data-book-preview><h2>{{ book.title }}</h2><span aria-hidden="true">↗</span></a>
+          <p class="desk-author">{{ book.author }}</p>
+        </div>{% endfor %}
+      </div>
+      <div class="desk-controls" hidden data-desk-controls><button type="button" data-desk-step="-1" aria-label="{% translate 'Previous book' %}">←</button><button type="button" data-desk-step="1" aria-label="{% translate 'Next book' %}">→</button></div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+<section class="wrap home-shelf" aria-labelledby="shelfTitle" data-reveal>
+  <div class="section-heading"><div><p class="eyebrow"><span class="section-index" aria-hidden="true">01 /</span>{% translate "The collection" %}</p><h2 id="shelfTitle">{% translate "A place to begin." %}</h2></div><a class="text-link" href="{% url 'explore' %}?source=local">{% translate "Explore the shelves" %}<span aria-hidden="true">↗</span></a></div>
+  <div class="book-grid home-grid">{% include "core/_book_cards.html" %}</div>
+  <div class="shelf-footnote"><span>{% blocktranslate count n=stats.titles %}{{ n }} title in this library{% plural %}{{ n }} titles in this library{% endblocktranslate %}</span><span>{% translate "More to discover in the world catalogue." %}</span></div>
+</section>
+<section class="wrap home-service" data-reveal>
+  <div><p class="eyebrow"><span class="section-index" aria-hidden="true">02 /</span>{% translate "Make yourself at home" %}</p><h2>{% translate "Your books. Your own pace." %}</h2></div>
+  <div class="home-service-copy"><p>{% translate "Save a title for later, reserve a library copy, and keep your pickup dates and loans together." %}</p><div class="actions"><a class="text-link" href="{% url 'account' %}">{% translate "My library" %}<span aria-hidden="true">↗</span></a><a class="quiet-link" href="{% url 'services' %}">{% translate "How borrowing works" %}</a></div></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'core/home-desk.js' %}" defer></script>{% endblock %}

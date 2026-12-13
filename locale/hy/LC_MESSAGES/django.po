@@ -1,0 +1,3755 @@
+# Armenian messages for the Folio reader interface.
+msgid ""
+msgstr ""
+"Project-Id-Version: Folio 5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 09:32+0400\n"
+"PO-Revision-Date: 2026-12-10 23:00+0400\n"
+"Last-Translator: Folio contributors\n"
+"Language: hy\n"
+"Language-Team: Armenian\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: core/auth_views.py:72
+msgid "Too many sign-ups from your network. Please try again later."
+msgstr "Ձեր ցանցից գրանցումները շատ են։ Փորձեք ավելի ուշ։"
+
+#: core/auth_views.py:79 core/forms.py:49
+msgid "An account with this email already exists."
+msgstr "Այս էլ․ հասցեով հաշիվ արդեն կա։"
+
+#: core/barcode_utils.py:38 core/templates/core/activity.html:11 core/templates/core/inventory.html:11
+#: core/templates/core/manage_catalogue.html:14
+msgid "Title"
+msgstr "Վերնագիր"
+
+#: core/barcode_utils.py:39
+msgid "Author"
+msgstr "Հեղինակ"
+
+#: core/barcode_utils.py:40 core/templates/core/borrow_slip.html:12
+#: core/templates/core/inventory.html:11
+msgid "Copy location"
+msgstr "Օրինակի տեղը"
+
+#: core/barcode_utils.py:41
+msgid "Transaction code"
+msgstr "Գործարքի կոդ"
+
+#: core/barcode_utils.py:45 core/templates/core/_account_loan.html:5
+#: core/templates/core/_reservation_panel.html:4 core/templates/core/base.html:29
+#: core/templates/core/borrow_slip.html:12 core/templates/core/desk.html:16
+#: core/templates/core/reader_detail.html:13
+msgid "Pick up by"
+msgstr "Ստանալ մինչև"
+
+#: core/barcode_utils.py:47
+msgid "Reservation slip - NOT a loan yet"
+msgstr "Ամրագրման կտրոն․ գիրքը դեռ չի տրամադրվել"
+
+#: core/barcode_utils.py:49
+msgid "Bring this slip and a photo ID to the circulation desk."
+msgstr "Սպասարկման սեղանին ներկայացրեք այս կտրոնը և լուսանկարով անձը հաստատող փաստաթուղթ։"
+
+#: core/barcode_utils.py:52 core/templates/core/_account_loan.html:6
+#: core/templates/core/_reservation_panel.html:4 core/templates/core/activity.html:11
+#: core/templates/core/borrow_slip.html:12 core/templates/core/desk.html:16
+#: core/templates/core/reader_detail.html:13
+msgid "Due date"
+msgstr "Վերադարձի ժամկետ"
+
+#: core/barcode_utils.py:53 core/templates/core/borrow_slip.html:8
+msgid "Your borrow slip"
+msgstr "Գրքի տրամադրման կտրոն"
+
+#: core/barcode_utils.py:53
+msgid "Show this barcode when returning the book."
+msgstr "Գիրքը վերադարձնելիս ներկայացրեք այս շտրիխկոդը։"
+
+#: core/barcode_utils.py:55 core/barcode_utils.py:56
+msgid "Returned"
+msgstr "Վերադարձված"
+
+#: core/barcode_utils.py:56
+msgid "This loan is closed."
+msgstr "Գրքի տրամադրումն ավարտված է։"
+
+#: core/barcode_utils.py:57
+msgid "This reservation is closed."
+msgstr "Այս ամրագրումն ավարտված է։"
+
+#: core/barcode_utils.py:104
+msgid "Portfolio demo · sample data"
+msgstr "Ցուցադրական նախագիծ · օրինակելի տվյալներ"
+
+#: core/catalogue.py:22 core/templates/core/_catalogue_search.html:10
+msgid "Shelf order"
+msgstr "Դարակի հերթականությամբ"
+
+#: core/catalogue.py:23
+msgid "Title A–Z"
+msgstr "Վերնագիր՝ այբբենական կարգով"
+
+#: core/catalogue.py:24
+msgid "Recently added"
+msgstr "Վերջերս ավելացված"
+
+#: core/catalogue.py:25
+msgid "Newest publication"
+msgstr "Նոր հրատարակությունները սկզբում"
+
+#: core/catalogue.py:26
+msgid "Oldest publication"
+msgstr "Հին հրատարակությունները սկզբում"
+
+#: core/catalogue.py:138
+#, python-format
+msgid "Showing %(n)s book"
+msgid_plural "Showing %(n)s books"
+msgstr[0] "Ցուցադրված է %(n)s գիրք"
+msgstr[1] "Ցուցադրված է %(n)s գիրք"
+
+#: core/catalogue.py:140
+#, python-format
+msgid "Showing %(last)s of %(total)s books"
+msgstr "Ցուցադրված է %(last)s-ը՝ ընդհանուր %(total)s գրքից"
+
+#: core/catalogue.py:141
+#, python-format
+msgid "Showing %(first)s–%(last)s of %(total)s books"
+msgstr "Ցուցադրված է %(first)s–%(last)s-ը՝ ընդհանուր %(total)s գրքից"
+
+#: core/catalogue.py:165
+msgid "All"
+msgstr "Բոլորը"
+
+#: core/catalogue.py:178 core/templates/core/_catalogue_search.html:10
+msgid "Relevance"
+msgstr "Համապատասխանություն"
+
+#: core/catalogue_admin.py:21
+msgid "Catalogue CSV"
+msgstr "Գրացուցակի CSV ֆայլ"
+
+#: core/catalogue_admin.py:26 core/catalogue_io.py:29
+msgid "The file must be no larger than 2 MB."
+msgstr "Ֆայլի չափը չպետք է գերազանցի 2 ՄԲ-ը։"
+
+#: core/catalogue_admin.py:28
+msgid "Choose a CSV file."
+msgstr "Ընտրեք CSV ֆայլ։"
+
+#: core/catalogue_admin.py:45
+msgid "The catalogue changed. Review a fresh preview before importing."
+msgstr "Գրացուցակը փոխվել է։ Ներմուծելուց առաջ ստուգեք նոր նախադիտումը։"
+
+#: core/catalogue_admin.py:47
+msgid "Catalogue imported successfully. Existing loans and copies were preserved."
+msgstr "Գրացուցակը հաջողությամբ ներմուծվեց։ Առկա տրամադրումներն ու օրինակները պահպանվեցին։"
+
+#: core/catalogue_io.py:33
+msgid "Save the CSV as UTF-8 and try again."
+msgstr "CSV ֆայլը պահեք UTF-8 կոդավորմամբ և կրկին փորձեք։"
+
+#: core/catalogue_io.py:35
+msgid "The CSV contains invalid characters."
+msgstr "CSV ֆայլում կան անվավեր նիշեր։"
+
+#: core/catalogue_io.py:38
+msgid "The CSV is empty."
+msgstr "CSV ֆայլը դատարկ է։"
+
+#: core/catalogue_io.py:43
+msgid ""
+"Use the supplied CSV template with unique column names. Required columns: title, author, "
+"publisher."
+msgstr ""
+"Օգտագործեք տրամադրված CSV ձևանմուշը՝ չկրկնվող սյունակների անուններով։ Պարտադիր սյունակներն են՝ "
+"title, author, publisher։"
+
+#: core/catalogue_io.py:48
+msgid "Import at most 2,000 titles at a time."
+msgstr "Միաժամանակ ներմուծեք առավելագույնը 2 000 անվանում։"
+
+#: core/catalogue_io.py:53
+msgid "This row has more values than column headings."
+msgstr "Այս տողում արժեքներն ավելի շատ են, քան սյունակների վերնագրերը։"
+
+#: core/catalogue_io.py:59
+msgid "Title, author and publisher are required and must fit within 255 characters."
+msgstr ""
+"Վերնագիրը, հեղինակը և հրատարակիչը պարտադիր են․ յուրաքանչյուրը պետք է պարունակի առավելագույնը 255 "
+"նիշ։"
+
+#: core/catalogue_io.py:64
+msgid "Choose a language and genre from the catalogue's supported values."
+msgstr "Ընտրեք գրացուցակում առկա լեզուներից և ժանրերից։"
+
+#: core/catalogue_io.py:66
+msgid "Edition, description or shelf location is too long."
+msgstr "Հրատարակության, նկարագրության կամ դարակի տեղադրության տեքստը չափազանց երկար է։"
+
+#: core/catalogue_io.py:70
+msgid "Year, pages and copies must be valid whole numbers; at most 100 copies per title."
+msgstr ""
+"Տարին, էջերի և օրինակների քանակը պետք է լինեն վավեր ամբողջ թվեր․ յուրաքանչյուր անվանման համար՝ "
+"առավելագույնը 100 օրինակ։"
+
+#: core/catalogue_io.py:74
+msgid "This title or ISBN appears more than once in the file."
+msgstr "Այս վերնագիրը կամ ISBN-ը ֆայլում կրկնվում է։"
+
+#: core/catalogue_io.py:82
+msgid "The CSV could not be parsed. Check quotes and delimiters."
+msgstr "Չհաջողվեց կարդալ CSV ֆայլը։ Ստուգեք չակերտներն ու բաժանարարները։"
+
+#: core/catalogue_io.py:84
+msgid "Add at least one title below the header."
+msgstr "Վերնագրերի տողից հետո ավելացրեք առնվազն մեկ գիրք։"
+
+#: core/catalogue_io.py:97
+msgid "Several catalogue records match this row. Add an ISBN or resolve the duplicates first."
+msgstr ""
+"Այս տողին համապատասխանում է գրացուցակի մի քանի գրառում։ Ավելացրեք ISBN կամ նախ վերացրեք "
+"կրկնությունները։"
+
+#: core/catalogue_io.py:116 core/catalogue_io.py:148
+msgid "Several publishers share this exact name. Resolve the duplicates before importing."
+msgstr "Այս նույն անունով մի քանի հրատարակիչ կա։ Ներմուծելուց առաջ վերացրեք կրկնությունները։"
+
+#: core/catalogue_io.py:140
+msgid "This preview expired. Upload the file again to review current catalogue data."
+msgstr ""
+"Այս նախադիտման ժամկետն ավարտվել է։ Ֆայլը կրկին վերբեռնեք՝ գրացուցակի ընթացիկ տվյալները ստուգելու "
+"համար։"
+
+#: core/catalogue_io.py:144
+msgid "The catalogue changed after this preview. Upload the file again before importing."
+msgstr "Նախադիտումից հետո գրացուցակը փոխվել է։ Ներմուծելուց առաջ ֆայլը կրկին վերբեռնեք։"
+
+#: core/circulation.py:36
+msgid "You already have an active loan or hold for this book."
+msgstr "Այս գիրքն արդեն վերցրել կամ ամրագրել եք։"
+
+#: core/circulation.py:39
+#, python-format
+msgid "You can have at most %(limit)s books on loan or on hold at once."
+msgstr "Միաժամանակ կարող եք վերցնել կամ ամրագրել առավելագույնը %(limit)s գիրք։"
+
+#: core/circulation.py:76
+msgid "This title has a waiting list. Join it to reserve the next copy."
+msgstr "Այս գրքի համար հերթ կա։ Միացեք՝ հաջորդ ազատ օրինակն ստանալու համար։"
+
+#: core/circulation.py:79
+msgid "No copies are currently available."
+msgstr "Այս պահին ազատ օրինակ չկա։"
+
+#: core/circulation.py:95
+msgid "A reader is waiting for this title. Process the waiting list first."
+msgstr "Այս գրքին ընթերցող է սպասում։ Նախ սպասարկեք հերթը։"
+
+#: core/circulation.py:98
+msgid "Only a copy that is on the shelf can be lent."
+msgstr "Կարելի է տրամադրել միայն դարակում առկա օրինակը։"
+
+#: core/circulation.py:128
+msgid "A copy is available. Reserve it now."
+msgstr "Ազատ օրինակ կա։ Կարող եք այն ամրագրել։"
+
+#: core/circulation.py:132
+msgid "There are no circulating copies of this title."
+msgstr "Այս գիրքը տուն տանելու օրինակներ չկան։"
+
+#: core/circulation.py:134
+msgid "Your waiting list already contains ten titles."
+msgstr "Արդեն հերթագրված եք տասը գրքի համար։"
+
+#: core/circulation.py:187
+msgid "Only a current loan that has not been renewed can be extended."
+msgstr "Կարելի է երկարաձգել միայն ընթացիկ, դեռ չերկարաձգված և չուշացված գրքի ժամկետը։"
+
+#: core/circulation.py:189
+msgid "Another reader is waiting for this title."
+msgstr "Այս գրքին մեկ այլ ընթերցող է սպասում։"
+
+#: core/contact_desk.py:20 core/forms.py:180 core/templates/core/acquisition_requests.html:12
+#: core/templates/core/inbox.html:10 core/templates/core/operations.html:15
+#: core/templates/core/reader_detail.html:22
+msgid "Status"
+msgstr "Կարգավիճակ"
+
+#: core/contact_desk.py:20
+msgid "New"
+msgstr "Նոր"
+
+#: core/contact_desk.py:20 core/models.py:549 core/templates/core/inbox.html:9
+msgid "In progress"
+msgstr "Ընթացքի մեջ"
+
+#: core/contact_desk.py:20 core/models.py:549 core/templates/core/inbox.html:9
+msgid "Resolved"
+msgstr "Լուծված"
+
+#: core/contact_desk.py:21
+msgid "Internal note"
+msgstr "Ներքին նշում"
+
+#: core/contact_desk.py:61
+msgid "Enquiry updated."
+msgstr "Հարցումը թարմացվեց։"
+
+#: core/desk.py:71
+msgid "All copies"
+msgstr "Բոլոր օրինակները"
+
+#: core/desk.py:97
+msgid "Pickup recorded. The return date is on the reader’s slip."
+msgstr "Գրքի տրամադրումը գրանցվեց։ Վերադարձի ժամկետը նշված է ընթերցողի կտրոնում։"
+
+#: core/desk.py:99
+msgid "Return recorded. The copy is ready for the next reader."
+msgstr "Վերադարձը գրանցվեց։ Օրինակը պատրաստ է հաջորդ ընթերցողի համար։"
+
+#: core/desk.py:101
+msgid "The record has changed. Check its current status."
+msgstr "Գրառումը փոխվել է։ Ստուգեք ընթացիկ կարգավիճակը։"
+
+#: core/discovery_actions.py:42 core/discovery_user_models.py:8
+msgid "Choose a valid Open Library work."
+msgstr "Ընտրեք Open Library-ի վավեր գրառում։"
+
+#: core/discovery_actions.py:57
+msgid "We could not verify this title right now. Please try again shortly."
+msgstr "Այս պահին չհաջողվեց ստուգել գիրքը։ Քիչ անց կրկին փորձեք։"
+
+#: core/discovery_actions.py:62 core/discovery_actions.py:65
+msgid "The catalogue returned an incomplete title. Please try again later."
+msgstr "Գրացուցակից ստացվեցին գրքի ոչ ամբողջական տվյալներ։ Ավելի ուշ կրկին փորձեք։"
+
+#: core/discovery_actions.py:93
+msgid "Your saved list is full. Remove a title before saving another."
+msgstr "Ձեր պահված գրքերի ցանկը լիքն է։ Նորը պահելուց առաջ հեռացրեք մի գիրք։"
+
+#: core/discovery_actions.py:129
+msgid "You have reached today's title request limit. Please try again later."
+msgstr "Դուք հասել եք այսօրվա գրքերի հայտերի սահմանաչափին։ Ավելի ուշ կրկին փորձեք։"
+
+#: core/discovery_actions.py:132
+msgid "Please wait for the library to review your open requests before adding more."
+msgstr "Նոր հայտ ուղարկելուց առաջ սպասեք, որ գրադարանը դիտարկի ձեր ընթացիկ հայտերը։"
+
+#: core/discovery_actions.py:156
+msgid "Choose a valid request status."
+msgstr "Ընտրեք հայտի վավեր կարգավիճակ։"
+
+#: core/discovery_actions.py:159
+msgid "Keep staff notes within 2,000 characters."
+msgstr "Աշխատակցի նշումը պետք է լինի առավելագույնը 2 000 նիշ։"
+
+#: core/discovery_actions.py:165
+msgid "Reload the request before updating it."
+msgstr "Թարմացնելուց առաջ վերաբացեք հայտը։"
+
+#: core/discovery_actions.py:171
+msgid "Choose the matching title already in the local catalogue."
+msgstr "Ընտրեք տեղական գրացուցակում արդեն առկա համապատասխան գիրքը։"
+
+#: core/discovery_actions.py:176
+msgid "The selected catalogue title no longer exists."
+msgstr "Ընտրված գիրքն այլևս չկա գրացուցակում։"
+
+#: core/discovery_actions.py:181
+msgid "Another staff member changed this request. Reload it before saving."
+msgstr "Մեկ այլ աշխատակից փոփոխել է այս հայտը։ Պահպանելուց առաջ վերաբացեք այն։"
+
+#: core/discovery_actions.py:183
+msgid "Reopen the request for review before making a different decision."
+msgstr "Այլ որոշում ընդունելուց առաջ հայտը վերադարձրեք դիտարկման։"
+
+#: core/discovery_actions.py:220
+msgid "Sign in to save or request a title."
+msgstr "Մուտք գործեք՝ գիրքը պահելու կամ հայտ ուղարկելու համար։"
+
+#: core/discovery_actions.py:239
+msgid "Title removed from your saved list."
+msgstr "Գիրքը հեռացվել է ձեր պահված ցանկից։"
+
+#: core/discovery_actions.py:242
+msgid "Title saved to your reading list."
+msgstr "Գիրքը պահվել է ձեր ընթերցանության ցանկում։"
+
+#: core/discovery_actions.py:256
+msgid "Your title request has been sent to the library."
+msgstr "Գրքի ձեր հայտը ուղարկվել է գրադարան։"
+
+#: core/discovery_actions.py:256
+msgid "This title is already in your request history."
+msgstr "Այս գիրքն արդեն կա ձեր հայտերի պատմության մեջ։"
+
+#: core/discovery_actions.py:324
+msgid "Request updated."
+msgstr "Հայտը թարմացվել է։"
+
+#: core/discovery_actions.py:324
+msgid "The request is already up to date."
+msgstr "Հայտն արդեն թարմացված է։"
+
+#: core/discovery_user_models.py:10
+msgid "Public reading edition"
+msgstr "Հանրությանը հասանելի տարբերակ"
+
+#: core/discovery_user_models.py:11
+msgid "Borrowing may be available"
+msgstr "Փոխառությունը կարող է հասանելի լինել"
+
+#: core/discovery_user_models.py:12
+msgid "Accessible edition"
+msgstr "Մատչելի ձևաչափով տարբերակ"
+
+#: core/discovery_user_models.py:13
+msgid "No reading edition listed"
+msgstr "Ընթերցելու տարբերակ նշված չէ"
+
+#: core/discovery_user_models.py:14
+msgid "Check reading availability"
+msgstr "Ստուգել ընթերցելու հնարավորությունը"
+
+#: core/discovery_user_models.py:20
+msgid "Provide up to eight author names, each no longer than 120 characters."
+msgstr "Նշեք մինչև ութ հեղինակի անուն՝ յուրաքանչյուրը առավելագույնը 120 նիշ։"
+
+#: core/discovery_user_models.py:68 core/templates/core/account.html:32
+#: core/templates/core/acquisition_requests.html:9 core/templates/core/base.html:29
+msgid "Requested"
+msgstr "Ուղարկված"
+
+#: core/discovery_user_models.py:69 core/templates/core/acquisition_requests.html:9
+msgid "Under review"
+msgstr "Դիտարկվում է"
+
+#: core/discovery_user_models.py:70 core/templates/core/acquisition_requests.html:9
+msgid "Added to the catalogue"
+msgstr "Ավելացված է գրացուցակում"
+
+#: core/discovery_user_models.py:71 core/templates/core/acquisition_requests.html:9
+msgid "Not available to acquire"
+msgstr "Հնարավոր չէ ձեռք բերել"
+
+#: core/discovery_user_models.py:99
+msgid "Only a fulfilled request can link to a catalogue title, and that link is required."
+msgstr "Գրացուցակի գրքին կարող է կապվել միայն կատարված հայտը, և այդ կապը պարտադիր է։"
+
+#: core/discovery_views.py:47
+msgid "The world catalogue is busy. Please try again in a moment."
+msgstr "Համաշխարհային գրացուցակն այս պահին զբաղված է։ Քիչ անց կրկին փորձեք։"
+
+#: core/discovery_views.py:48
+msgid "The world catalogue is temporarily unavailable. Your library's books are still available."
+msgstr "Համաշխարհային գրացուցակը ժամանակավորապես անհասանելի է։ Մեր գրադարանի գրքերը հասանելի են։"
+
+#: core/discovery_views.py:49
+msgid "World catalogue access is currently turned off. You can still explore our shelves."
+msgstr "Համաշխարհային գրացուցակի հասանելիությունն անջատված է։ Կարող եք թերթել մեր գրադարանի գրքերը։"
+
+#: core/discovery_views.py:50
+msgid ""
+"Showing saved catalogue information while the source is unavailable. Check current access on Open"
+" Library."
+msgstr ""
+"Քանի դեռ աղբյուրն անհասանելի է, ցուցադրվում են գրացուցակի պահված տվյալները։ Ընթացիկ "
+"հասանելիությունը ստուգեք Open Library-ում։"
+
+#: core/discovery_views.py:75
+msgid "Use 2–120 characters, a supported language and a page between 1 and 200."
+msgstr "Օգտագործեք 2–120 նիշ, աջակցվող լեզու և 1-ից 200 էջի համար։"
+
+#: core/discovery_views.py:80
+msgid "Search by title, author or ISBN"
+msgstr "Որոնեք վերնագրով, հեղինակով կամ ISBN-ով"
+
+#: core/discovery_views.py:82
+msgid "Searching beyond your library…"
+msgstr "Որոնում ենք գրադարանից դուրս…"
+
+#: core/discovery_views.py:84
+#, python-format
+msgid "%(total)s title found"
+msgid_plural "%(total)s titles found"
+msgstr[0] "Գտնվել է %(total)s գիրք"
+msgstr[1] "Գտնվել է %(total)s գիրք"
+
+#: core/forms.py:11
+msgid "Please complete all required fields."
+msgstr "Լրացրեք պարտադիր դաշտերը։"
+
+#: core/forms.py:18 core/forms.py:122 core/forms.py:138
+msgid "First name"
+msgstr "Անուն"
+
+#: core/forms.py:24 core/forms.py:122 core/forms.py:141
+msgid "Last name"
+msgstr "Ազգանուն"
+
+#: core/forms.py:31 core/forms.py:122 core/templates/core/contact.html:19
+#: core/templates/core/login.html:20
+msgid "Email address"
+msgstr "Էլ․ հասցե"
+
+#: core/forms.py:37 core/templates/core/login.html:28
+msgid "Password"
+msgstr "Գաղտնաբառ"
+
+#: core/forms.py:92
+msgid "Enter a phone number with 7 to 15 digits."
+msgstr "Մուտքագրեք 7–15 թվանշան պարունակող հեռախոսահամար։"
+
+#: core/forms.py:117 core/templates/core/inbox.html:10 core/templates/core/operations.html:15
+msgid "Message"
+msgstr "Հաղորդագրություն"
+
+#: core/forms.py:122
+msgid "Subject"
+msgstr "Թեմա"
+
+#: core/forms.py:143 core/forms.py:180 core/forms.py:215 core/templates/core/contact.html:20
+#: core/templates/core/reader_detail.html:22
+msgid "Phone"
+msgstr "Հեռախոսահամար"
+
+#: core/forms.py:144
+msgid "Current password"
+msgstr "Ընթացիկ գաղտնաբառ"
+
+#: core/forms.py:145
+msgid "New password"
+msgstr "Նոր գաղտնաբառ"
+
+#: core/forms.py:146
+msgid "Confirm password"
+msgstr "Հաստատեք գաղտնաբառը"
+
+#: core/forms.py:163
+msgid "Your current password is incorrect."
+msgstr "Ընթացիկ գաղտնաբառը սխալ է։"
+
+#: core/forms.py:165
+msgid "The new passwords do not match."
+msgstr "Նոր գաղտնաբառերը չեն համընկնում։"
+
+#: core/forms.py:175
+msgid "Identity checked at the desk"
+msgstr "Ինքնությունը ստուգվել է սպասարկման սեղանի մոտ"
+
+#: core/forms.py:180
+msgid "Membership expires on"
+msgstr "Անդամակցության վերջնաժամկետ"
+
+#: core/forms.py:180 core/templates/core/acquisition_requests.html:12
+msgid "Staff note"
+msgstr "Աշխատակցի նշում"
+
+#: core/forms.py:197 core/templates/core/_settlement_form.html:6
+#: core/templates/core/reader_detail.html:18
+msgid "Amount"
+msgstr "Գումար"
+
+#: core/forms.py:198
+msgid "Record as"
+msgstr "Գրանցել որպես"
+
+#: core/forms.py:199
+msgid "Payment reference"
+msgstr "Վճարման հղում կամ համար"
+
+#: core/forms.py:200
+msgid "Reason or note"
+msgstr "Պատճառ կամ նշում"
+
+#: core/forms.py:206
+msgid "Explain why this charge is being waived."
+msgstr "Բացատրեք այս վճարից ազատելու պատճառը։"
+
+#: core/forms.py:211 core/templates/core/borrow_slip.html:12
+msgid "Copy barcode"
+msgstr "Օրինակի շտրիխ կոդ"
+
+#: core/forms.py:212
+msgid "Reader card or email"
+msgstr "Ընթերցողի քարտ կամ էլ․ հասցե"
+
+#: core/forms.py:213
+msgid "Guest first name"
+msgstr "Հյուրի անուն"
+
+#: core/forms.py:214
+msgid "Guest last name"
+msgstr "Հյուրի ազգանուն"
+
+#: core/forms.py:226
+msgid "Enter guest details or select a registered reader."
+msgstr "Մուտքագրեք հյուրի տվյալները կամ ընտրեք գրանցված ընթերցողի։"
+
+#: core/forms.py:231
+msgid "What happened?"
+msgstr "Ի՞նչ է տեղի ունեցել։"
+
+#: core/forms.py:232
+msgid "Reason and resolution"
+msgstr "Պատճառ և լուծում"
+
+#: core/forms.py:233
+msgid "Compensation charge"
+msgstr "Փոխհատուցման գումար"
+
+#: core/incidents.py:23
+msgid "Choose an incident type and explain the resolution."
+msgstr "Ընտրեք միջադեպի տեսակը և նկարագրեք լուծումը։"
+
+#: core/incidents.py:34
+msgid "This operation key was already used. Reload the page."
+msgstr "Այս գործողության բանալին արդեն օգտագործվել է։ Թարմացրեք էջը։"
+
+#: core/incidents.py:41
+msgid "Only a withdrawn copy without an open loan can be restored."
+msgstr ""
+"Կարելի է վերականգնել միայն շրջանառությունից հանված օրինակը, որը չունի գործող ամրագրում կամ "
+"տրամադրում։"
+
+#: core/incidents.py:43
+msgid "Restoring a copy cannot create a compensation charge."
+msgstr "Օրինակը վերականգնելիս փոխհատուցում չի կարող գանձվել։"
+
+#: core/incidents.py:46
+msgid "Compensation can only be charged for a copy already handed to a reader."
+msgstr "Փոխհատուցում կարելի է գանձել միայն ընթերցողին արդեն տրամադրված օրինակի համար։"
+
+#: core/incidents.py:48
+msgid "This copy already has that status."
+msgstr "Այս օրինակն արդեն ունի այդ կարգավիճակը։"
+
+#: core/incidents.py:79
+#, python-format
+msgid "Your reservation for %(title)s has been moved to copy %(copy)s. Your pickup deadline is unchanged."
+msgstr ""
+"«%(title)s» գրքի ձեր ամրագրումը տեղափոխվել է %(copy)s օրինակի վրա։ Վերցնելու վերջնաժամկետը չի "
+"փոխվել։"
+
+#: core/incidents.py:83
+#, python-format
+msgid ""
+"The library has resolved the %(status)s copy of %(title)s. Check your shelf for the recorded "
+"charges."
+msgstr ""
+"Գրադարանը կարգավորել է «%(title)s» գրքի՝ «%(status)s» կարգավիճակով օրինակի հարցը։ Գրանցված "
+"վճարները տեսեք ձեր դարակում։"
+
+#: core/incidents.py:87
+#, python-format
+msgid ""
+"The reserved copy of %(title)s was withdrawn and your reservation has been closed. Please contact"
+" the desk for another copy."
+msgstr ""
+"«%(title)s» գրքի ամրագրված օրինակը հանվել է շրջանառությունից, և ձեր ամրագրումը փակվել է։ Այլ "
+"օրինակ ստանալու համար դիմեք սպասարկման սեղանին։"
+
+#: core/incidents.py:90
+msgid "An update about your library book"
+msgstr "Նոր տեղեկություն ձեր գրադարանային գրքի մասին"
+
+#: core/isbn.py:19
+msgid "Enter a valid ISBN-10 or ISBN-13, including its check digit."
+msgstr "Մուտքագրեք վավեր ISBN-10 կամ ISBN-13՝ ներառյալ ստուգիչ թվանշանը։"
+
+#: core/ledger.py:22
+msgid "Enter a valid amount with at most two decimal places."
+msgstr "Մուտքագրեք վավեր գումար՝ ստորակետից հետո առավելագույնը երկու թվանշանով։"
+
+#: core/ledger.py:39
+msgid "Reload the page before recording a payment."
+msgstr "Վճարումը գրանցելուց առաջ թարմացրեք էջը։"
+
+#: core/ledger.py:41
+msgid "Choose payment or waiver."
+msgstr "Ընտրեք վճարում կամ վճարից ազատում։"
+
+#: core/ledger.py:44
+msgid "A waiver needs a reason."
+msgstr "Վճարից ազատելու համար անհրաժեշտ է պատճառ նշել։"
+
+#: core/ledger.py:49
+msgid "This receipt key was already used for a different transaction."
+msgstr "Այս անդորրագրի բանալին արդեն օգտագործվել է մեկ այլ գործարքի համար։"
+
+#: core/ledger.py:52
+msgid "Close the loan before recording a payment or waiver."
+msgstr "Վճարում կամ վճարից ազատում գրանցելուց առաջ փակեք տրամադրումը։"
+
+#: core/ledger.py:54
+msgid "The amount exceeds the remaining balance. Refresh the loan and try again."
+msgstr "Գումարը գերազանցում է մնացորդը։ Թարմացրեք տրամադրման տվյալները և կրկին փորձեք։"
+
+#: core/ledger.py:65
+msgid "This receipt key was already used. Refresh the page."
+msgstr "Այս անդորրագրի բանալին արդեն օգտագործվել է։ Թարմացրեք էջը։"
+
+#: core/membership.py:65
+msgid "This reader account is inactive. Please contact the library."
+msgstr "Այս ընթերցողի հաշիվն ակտիվ չէ։ Դիմեք գրադարանին։"
+
+#: core/membership.py:68
+msgid "Borrowing is suspended for this reader. Please contact the library."
+msgstr "Այս ընթերցողի համար գրքեր վերցնելը կասեցված է։ Դիմեք գրադարանին։"
+
+#: core/membership.py:70
+msgid "This membership has expired. Please renew it at the circulation desk."
+msgstr "Անդամակցության ժամկետն ավարտվել է։ Այն երկարաձգելու համար դիմեք սպասարկման սեղանին։"
+
+#: core/membership.py:72
+msgid "Please bring your ID to the desk to activate borrowing."
+msgstr ""
+"Գրքեր վերցնելու իրավունքն ակտիվացնելու համար սպասարկման սեղանին ներկայացրեք անձը հաստատող "
+"փաստաթուղթ։"
+
+#: core/membership.py:74
+msgid "Return your overdue books before borrowing another title."
+msgstr "Նոր գիրք վերցնելուց առաջ վերադարձրեք ժամկետանց գրքերը։"
+
+#: core/membership.py:78
+msgid "Please settle the outstanding charges at the circulation desk."
+msgstr "Խնդրում ենք սպասարկման սեղանի մոտ կարգավորել չվճարված գումարները։"
+
+#: core/models.py:17
+msgid "Enter a valid phone number (digits, spaces, dashes, optional leading +)."
+msgstr "Մուտքագրեք վավեր հեռախոսահամար՝ թվանշաններով և անհրաժեշտության դեպքում սկզբում + նշանով։"
+
+#: core/models.py:38
+msgid "English"
+msgstr "Անգլերեն"
+
+#: core/models.py:39
+msgid "Armenian"
+msgstr "Հայերեն"
+
+#: core/models.py:40
+msgid "Russian"
+msgstr "Ռուսերեն"
+
+#: core/models.py:41
+msgid "French"
+msgstr "Ֆրանսերեն"
+
+#: core/models.py:42
+msgid "Spanish"
+msgstr "Իսպաներեն"
+
+#: core/models.py:43
+msgid "German"
+msgstr "Գերմաներեն"
+
+#: core/models.py:44
+msgid "Chinese"
+msgstr "Չինարեն"
+
+#: core/models.py:45
+msgid "Arabic"
+msgstr "Արաբերեն"
+
+#: core/models.py:46
+msgid "Portuguese"
+msgstr "Պորտուգալերեն"
+
+#: core/models.py:50
+msgid "Fiction"
+msgstr "Գեղարվեստական"
+
+#: core/models.py:51
+msgid "Non-Fiction"
+msgstr "Ոչ գեղարվեստական"
+
+#: core/models.py:52
+msgid "Science"
+msgstr "Գիտություն"
+
+#: core/models.py:53
+msgid "Sci-Fi"
+msgstr "Գիտաֆանտաստիկա"
+
+#: core/models.py:54
+msgid "Adventure"
+msgstr "Արկածային"
+
+#: core/models.py:55
+msgid "Fantasy"
+msgstr "Ֆենթեզի"
+
+#: core/models.py:56
+msgid "Biography"
+msgstr "Կենսագրություն"
+
+#: core/models.py:57
+msgid "History"
+msgstr "Պատմություն"
+
+#: core/models.py:58
+msgid "Romance"
+msgstr "Սիրավեպ"
+
+#: core/models.py:59
+msgid "Classic"
+msgstr "Դասական"
+
+#: core/models.py:60
+msgid "Mystery"
+msgstr "Դետեկտիվ"
+
+#: core/models.py:61
+msgid "Self-Help"
+msgstr "Ինքնազարգացում"
+
+#: core/models.py:62
+msgid "Finance"
+msgstr "Ֆինանսներ"
+
+#: core/models.py:63
+msgid "Psychology"
+msgstr "Հոգեբանություն"
+
+#: core/models.py:64
+msgid "Horror"
+msgstr "Սարսափ"
+
+#: core/models.py:128
+msgid "Available"
+msgstr "Առկա"
+
+#: core/models.py:129
+msgid "On hold (awaiting pickup)"
+msgstr "Ամրագրված (սպասում է ստացման)"
+
+#: core/models.py:130
+msgid "Borrowed"
+msgstr "Տրամադրված"
+
+#: core/models.py:131 core/models.py:763
+msgid "Lost"
+msgstr "Կորած"
+
+#: core/models.py:132 core/models.py:763
+msgid "Damaged"
+msgstr "Վնասված"
+
+#: core/models.py:549 core/templates/core/inbox.html:9
+msgid "Open"
+msgstr "Բաց"
+
+#: core/models.py:551
+msgid "General Enquiry"
+msgstr "Ընդհանուր հարց"
+
+#: core/models.py:552
+msgid "Book Borrowing"
+msgstr "Գիրք վերցնելը"
+
+#: core/models.py:553
+msgid "Research Assistance"
+msgstr "Աջակցություն հետազոտությանը"
+
+#: core/models.py:554
+msgid "Digital Library Access"
+msgstr "Թվային գրադարան"
+
+#: core/models.py:555
+msgid "Rare Manuscripts"
+msgstr "Հազվագյուտ ձեռագրեր"
+
+#: core/models.py:556
+msgid "Educational Programmes"
+msgstr "Կրթական ծրագրեր"
+
+#: core/models.py:557
+msgid "Other"
+msgstr "Այլ"
+
+#: core/models.py:676
+msgid "Reservation created"
+msgstr "Ամրագրումը ստեղծվել է"
+
+#: core/models.py:677
+msgid "Waiting list allocated"
+msgstr "Հերթից օրինակ է տրամադրվել"
+
+#: core/models.py:678
+msgid "Pickup confirmed"
+msgstr "Ստացումը հաստատվել է"
+
+#: core/models.py:679
+msgid "Return recorded"
+msgstr "Վերադարձը գրանցվել է"
+
+#: core/models.py:680
+msgid "Reservation cancelled"
+msgstr "Ամրագրումը չեղարկվել է"
+
+#: core/models.py:681
+msgid "Reservation expired"
+msgstr "Ամրագրման ժամկետն ավարտվել է"
+
+#: core/models.py:682
+msgid "Loan renewed"
+msgstr "Փոխառությունը երկարաձգվել է"
+
+#: core/models.py:683
+msgid "Walk-in checkout"
+msgstr "Տրամադրում գրադարանում"
+
+#: core/models.py:684
+msgid "Reserved copy withdrawn"
+msgstr "Ամրագրված օրինակը հանվել է շրջանառությունից"
+
+#: core/models.py:685
+msgid "Replacement reservation created"
+msgstr "Փոխարինող ամրագրումը ստեղծվել է"
+
+#: core/models.py:686
+msgid "Copy incident resolved"
+msgstr "Օրինակի միջադեպը կարգավորվել է"
+
+#: core/models.py:687
+msgid "Payment recorded"
+msgstr "Վճարումը գրանցվել է"
+
+#: core/models.py:688
+msgid "Charge waived"
+msgstr "Վճարից ազատվել է"
+
+#: core/models.py:717 core/templates/core/readers.html:11
+msgid "Active"
+msgstr "Ակտիվ"
+
+#: core/models.py:717 core/templates/core/readers.html:11
+msgid "Suspended"
+msgstr "Կասեցված"
+
+#: core/models.py:741
+msgid "Payment"
+msgstr "Վճարում"
+
+#: core/models.py:741
+msgid "Waiver"
+msgstr "Վճարից ազատում"
+
+#: core/models.py:763
+msgid "Restored to shelf"
+msgstr "Վերադարձվել է դարակ"
+
+#: core/ops_models.py:11
+msgid "Queued"
+msgstr "Հերթում"
+
+#: core/ops_models.py:12
+msgid "Sending"
+msgstr "Ուղարկվում է"
+
+#: core/ops_models.py:13 core/templates/core/operations.html:13
+msgid "Sent"
+msgstr "Ուղարկված"
+
+#: core/ops_models.py:14
+msgid "Delivery failed"
+msgstr "Առաքումը ձախողվել է"
+
+#: core/ops_models.py:15
+msgid "Delivery uncertain"
+msgstr "Առաքումը հաստատված չէ"
+
+#: core/ops_models.py:16
+msgid "Cancelled"
+msgstr "Չեղարկված"
+
+#: core/ops_views.py:48
+msgid "Confirm the retry after checking whether the message was delivered."
+msgstr "Ստուգեք՝ արդյոք նամակն արդեն առաքվել է, ապա հաստատեք կրկին ուղարկելը։"
+
+#: core/ops_views.py:50
+msgid "The message is queued for the next worker run."
+msgstr "Նամակն ավելացվել է հերթում և կուղարկվի հաջորդ գործարկման ժամանակ։"
+
+#: core/ops_views.py:52
+msgid "This message cannot be retried in its current state."
+msgstr "Նամակն իր ընթացիկ կարգավիճակով հնարավոր չէ կրկին ուղարկել։"
+
+#: core/reader_views.py:141
+msgid "Please sign in to reserve books."
+msgstr "Գիրք ամրագրելու համար մուտք գործեք։"
+
+#: core/reader_views.py:145
+msgid "Too many reservations requested from your network. Try again later."
+msgstr "Ձեր ցանցից ամրագրումները շատ են։ Փորձեք ավելի ուշ։"
+
+#: core/reader_views.py:154
+msgid "Please wait before placing another reservation."
+msgstr "Նոր ամրագրում կատարելուց առաջ մի փոքր սպասեք։"
+
+#: core/reader_views.py:165
+msgid "You are on the waiting list. Your place is shown on your shelf."
+msgstr "Դուք հերթագրվեցիք։ Հերթի համարը կարող եք տեսնել ձեր դարակում։"
+
+#: core/reader_views.py:188
+msgid "Your copy is reserved. Bring your slip and photo ID when you collect it."
+msgstr "Ձեր օրինակն ամրագրված է։ Ստանալիս բերեք կտրոնը և լուսանկարով անձը հաստատող փաստաթուղթ։"
+
+#: core/reader_views.py:264
+msgid "Reservation cancelled."
+msgstr "Ամրագրումը չեղարկվեց։"
+
+#: core/reader_views.py:271
+msgid "Loan renewed. Your new due date is shown in My library and on your slip."
+msgstr "Փոխառությունը երկարաձգվել է։ Վերադարձի նոր ժամկետը նշված է «Իմ գրադարանը» բաժնում և կտրոնում։"
+
+#: core/reader_views.py:285
+msgid "You left the waiting list."
+msgstr "Դուրս եկաք հերթից։"
+
+#: core/reader_views.py:295
+msgid "Sign in to save books."
+msgstr "Մուտք գործեք՝ գրքեր պահելու համար։"
+
+#: core/reader_views.py:304
+msgid "Choose whether to save or remove this book."
+msgstr "Ընտրեք՝ պահել, թե հեռացնել այս գիրքը։"
+
+#: core/reader_views.py:308
+msgid "Saved to your reading list."
+msgstr "Պահվել է ձեր ընթերցանության ցանկում։"
+
+#: core/reader_views.py:308
+msgid "Removed from your reading list."
+msgstr "Հեռացվել է ձեր ընթերցանության ցանկից։"
+
+#: core/reminders.py:40
+msgid "Email reminders are off."
+msgstr "Էլ․ հիշեցումներն անջատված են։"
+
+#: core/reminders.py:53
+msgid "Please wait before requesting another verification email."
+msgstr "Նոր հաստատման նամակ խնդրելուց առաջ մի փոքր սպասեք։"
+
+#: core/reminders.py:66
+msgid "Open this link within 24 hours and confirm that you want library reminders."
+msgstr "Բացեք հղումը 24 ժամվա ընթացքում և հաստատեք, որ ցանկանում եք ստանալ գրադարանի հիշեցումները։"
+
+#: core/reminders.py:70
+msgid "Confirm your Folio reminders"
+msgstr "Հաստատեք Folio-ի հիշեցումները"
+
+#: core/reminders.py:76
+msgid "The email could not be sent. Please try again later."
+msgstr "Չհաջողվեց ուղարկել նամակը։ Կրկին փորձեք ավելի ուշ։"
+
+#: core/reminders.py:78
+msgid "Check your email to confirm reminders."
+msgstr "Հիշեցումները հաստատելու համար ստուգեք ձեր էլ․ փոստը։"
+
+#: core/reminders.py:97
+msgid "Email reminders are on."
+msgstr "Էլ․ հիշեցումները միացված են։"
+
+#: core/reminders.py:116
+msgid "Your reservation is ready"
+msgstr "Ձեր ամրագրումը պատրաստ է"
+
+#: core/reminders.py:117
+#, python-format
+msgid "Collect %(title)s by %(date)s."
+msgstr "«%(title)s» գիրքը կարող եք ստանալ մինչև %(date)s։"
+
+#: core/reminders.py:122
+msgid "Your library book is overdue"
+msgstr "Գրքի վերադարձի ժամկետն անցել է"
+
+#: core/reminders.py:122
+msgid "Your return date is approaching"
+msgstr "Գրքի վերադարձի ժամկետը մոտենում է"
+
+#: core/reminders.py:123
+#, python-format
+msgid "Return date for %(title)s: %(date)s."
+msgstr "«%(title)s» գրքի վերադարձի ամսաթիվը՝ %(date)s։"
+
+#: core/shelf.py:45
+msgid "Changes saved successfully."
+msgstr "Փոփոխությունները պահպանվեցին։"
+
+#: core/site_admin.py:11 core/site_models.py:81 core/templates/core/services.html:13
+msgid "Closed"
+msgstr "Փակ է"
+
+#: core/site_admin.py:14
+msgid "Opens"
+msgstr "Բացվում է"
+
+#: core/site_admin.py:14
+msgid "Closes"
+msgstr "Փակվում է"
+
+#: core/site_admin.py:42
+msgid "Choose a closing time after the opening time, or mark the day closed."
+msgstr "Փակման ժամը պետք է լինի բացման ժամից հետո, կամ օրը նշեք որպես փակ։"
+
+#: core/site_models.py:23
+msgid "Provide one opening-hours entry for each day of the week."
+msgstr "Շաբաթվա յուրաքանչյուր օրվա համար նշեք մեկ աշխատանքային ժամանակացույց։"
+
+#: core/site_models.py:26
+msgid "Opening hours must run from Monday to Sunday."
+msgstr "Աշխատանքային ժամերը նշեք երկուշաբթիից կիրակի հերթականությամբ։"
+
+#: core/site_models.py:33
+msgid "Use 24-hour times such as 09:00 and 18:30."
+msgstr "Ժամերը նշեք 24-ժամյա ձևաչափով, օրինակ՝ 09:00 և 18:30։"
+
+#: core/site_models.py:35
+msgid "Closing time must be after opening time."
+msgstr "Փակման ժամը պետք է լինի բացման ժամից հետո։"
+
+#: core/site_models.py:49
+msgid "Confirm that these contact details and hours are ready for real visitors."
+msgstr "Հաստատեք, որ այս կոնտակտային տվյալներն ու ժամերը նախատեսված են իրական այցելուների համար։"
+
+#: core/site_models.py:53 core/site_models.py:54
+msgid "library settings"
+msgstr "գրադարանի կարգավորումներ"
+
+#: core/site_models.py:73
+msgid "Required before marking the library ready for visitors."
+msgstr "Պարտադիր է նախքան գրադարանն այցելուների համար պատրաստ նշելը։"
+
+#: core/staff_views.py:116
+msgid "Reader membership updated."
+msgstr "Ընթերցողի անդամակցությունը թարմացվեց։"
+
+#: core/staff_views.py:132
+msgid "No copy has this barcode."
+msgstr "Այս շտրիխ կոդով օրինակ չկա։"
+
+#: core/staff_views.py:136
+msgid "Enter one reader's exact card number or email address."
+msgstr "Մուտքագրեք մեկ ընթերցողի քարտի ամբողջական համարը կամ էլ․ հասցեն։"
+
+#: core/staff_views.py:151
+msgid "Checkout recorded. Give the reader their return slip."
+msgstr "Գրքի տրամադրումը գրանցվեց։ Ընթերցողին տվեք վերադարձի կտրոնը։"
+
+#: core/staff_views.py:168
+msgid "Settlement recorded."
+msgstr "Հաշվարկը գրանցվեց։"
+
+#: core/staff_views.py:168
+msgid "This settlement was already recorded."
+msgstr "Այս հաշվարկն արդեն գրանցված է։"
+
+#: core/staff_views.py:192
+msgid "Copy incident recorded."
+msgstr "Օրինակի միջադեպը գրանցվեց։"
+
+#: core/staff_views.py:192
+msgid "This incident was already recorded."
+msgstr "Այս միջադեպն արդեն գրանցված է։"
+
+#: core/staff_views.py:194
+msgid "An available copy was reserved for the affected reader. Their pickup deadline is unchanged."
+msgstr "Տվյալ ընթերցողի համար ամրագրվեց ազատ օրինակ։ Վերցնելու վերջնաժամկետը չի փոխվել։"
+
+#: core/templates/403.html:3 core/templates/404.html:3
+msgid "Folio"
+msgstr "Folio"
+
+#: core/templates/403.html:4
+msgid "This page needs a different key."
+msgstr "Այս էջը հասանելի չէ ձեր հաշվին։"
+
+#: core/templates/403.html:4
+msgid ""
+"Your account does not have access to this page. You can return to the catalogue or ask the desk "
+"for help."
+msgstr ""
+"Ձեր հաշիվը չունի այս էջը բացելու իրավունք։ Կարող եք վերադառնալ գրացուցակ կամ օգնության համար "
+"դիմել սպասարկման սեղանին։"
+
+#: core/templates/403.html:4 core/templates/404.html:4 core/templates/core/account.html:17
+msgid "Explore the catalogue"
+msgstr "Բացել գրացուցակը"
+
+#: core/templates/403.html:4 core/templates/404.html:4 core/templates/core/_reservation_panel.html:23
+#: core/templates/core/services.html:13
+msgid "Contact the desk"
+msgstr "Կապ գրադարանի հետ"
+
+#: core/templates/404.html:4
+msgid "This chapter is missing."
+msgstr "Այս գլուխը չի գտնվել։"
+
+#: core/templates/404.html:4
+msgid ""
+"The page may have moved, or the link may no longer be available. There are still plenty of books "
+"to explore."
+msgstr ""
+"Հնարավոր է՝ էջը տեղափոխվել է կամ հղումն այլևս հասանելի չէ։ Գրացուցակում դեռ շատ հետաքրքիր գրքեր "
+"կան։"
+
+#: core/templates/500.html:2
+msgid "Something went wrong"
+msgstr "Սխալ է տեղի ունեցել"
+
+#: core/templates/500.html:2
+msgid "A brief pause in the reading room."
+msgstr "Կարճ դադար ընթերցասրահում։"
+
+#: core/templates/500.html:2
+msgid "We could not complete this request. Please try again in a moment."
+msgstr "Չհաջողվեց կատարել հարցումը։ Մի փոքր անց կրկին փորձեք։"
+
+#: core/templates/500.html:2
+msgid "Back to the reading room"
+msgstr "Վերադառնալ ընթերցասրահ"
+
+#: core/templates/core/_account_loan.html:5
+msgid "On hold"
+msgstr "Ամրագրված"
+
+#: core/templates/core/_account_loan.html:6 core/templates/core/desk.html:9
+#: core/templates/core/desk.html:12 core/templates/core/desk.html:16
+#: core/templates/core/reader_detail.html:13
+msgid "Overdue"
+msgstr "Ուշացած"
+
+#: core/templates/core/_account_loan.html:6
+msgid "Due soon"
+msgstr "Ժամկետը մոտենում է"
+
+#: core/templates/core/_account_loan.html:6 core/templates/core/account.html:10
+#: core/templates/core/desk.html:9 core/templates/core/desk.html:12
+msgid "On loan"
+msgstr "Ընթերցողի մոտ"
+
+#: core/templates/core/_account_loan.html:7
+msgid "unpaid"
+msgstr "չվճարված"
+
+#: core/templates/core/_account_loan.html:9 core/templates/core/desk.html:17
+#: core/templates/core/incident.html:10 core/templates/core/reader_detail.html:13
+msgid "View slip"
+msgstr "Դիտել կտրոնը"
+
+#: core/templates/core/_account_loan.html:9 core/templates/core/borrow_slip.html:15
+msgid "Cancel this reservation?"
+msgstr "Չեղարկե՞լ ամրագրումը։"
+
+#: core/templates/core/_account_loan.html:9 core/templates/core/borrow_slip.html:15
+msgid "Cancel reservation"
+msgstr "Չեղարկել ամրագրումը"
+
+#: core/templates/core/_account_loan.html:9 core/templates/core/_reservation_panel.html:19
+#: core/templates/core/_settlement_form.html:9 core/templates/core/account.html:34
+#: core/templates/core/acquisition_requests.html:12 core/templates/core/base.html:29
+#: core/templates/core/borrow_slip.html:15 core/templates/core/inquiry.html:9
+#: core/templates/core/reader_detail.html:22 core/templates/core/register.html:21
+msgid "Saving…"
+msgstr "Պահպանվում է…"
+
+#: core/templates/core/_account_loan.html:9
+msgid "Renew"
+msgstr "Երկարաձգել"
+
+#: core/templates/core/_book_cards.html:11 core/templates/core/_reservation_panel.html:3
+#, python-format
+msgid "%(n)s copy available"
+msgid_plural "%(n)s copies available"
+msgstr[0] "%(n)s ազատ օրինակ"
+msgstr[1] "%(n)s ազատ օրինակ"
+
+#: core/templates/core/_book_cards.html:11 core/templates/core/_reservation_panel.html:3
+msgid "Currently unavailable"
+msgstr "Ազատ օրինակ չկա"
+
+#: core/templates/core/_book_cards.html:15
+msgid "Reserve"
+msgstr "Ամրագրել"
+
+#: core/templates/core/_book_cards.html:15 core/templates/core/_discovery_cards.html:5
+#: core/templates/core/account.html:28
+msgid "View options"
+msgstr "Տեսնել տարբերակները"
+
+#: core/templates/core/_book_cards.html:16 core/templates/core/_discovery_cards.html:6
+msgid "Save book"
+msgstr "Պահել գիրքը"
+
+#: core/templates/core/_book_cards.html:16 core/templates/core/_book_preview.html:6
+#: core/templates/core/_discovery_cards.html:6 core/templates/core/_discovery_preview.html:7
+#: core/templates/core/base.html:29 core/templates/core/book_detail.html:15
+msgid "Saved"
+msgstr "Պահված"
+
+#: core/templates/core/_book_cards.html:16 core/templates/core/_discovery_cards.html:6
+#: core/templates/core/base.html:29
+msgid "Save"
+msgstr "Պահել"
+
+#: core/templates/core/_book_cards.html:16 core/templates/core/_book_preview.html:6
+#: core/templates/core/_discovery_cards.html:6 core/templates/core/_discovery_preview.html:7
+msgid "Sign in to save"
+msgstr "Մուտք գործել և պահել"
+
+#: core/templates/core/_book_cards.html:21
+msgid "No library books match these filters."
+msgstr "Այս զտիչներին համապատասխան գիրք գրադարանում չկա։"
+
+#: core/templates/core/_book_cards.html:21
+msgid "Try fewer filters or search all books."
+msgstr "Նվազեցրեք զտիչները կամ որոնեք բոլոր գրքերում։"
+
+#: core/templates/core/_book_cards.html:21 core/templates/core/_catalogue_search.html:11
+#: core/templates/core/_discovery_cards.html:9
+msgid "Reset filters"
+msgstr "Զրոյացնել զտիչները"
+
+#: core/templates/core/_book_cards.html:21 core/templates/core/_book_cards.html:22
+#: core/templates/core/_catalogue_search.html:3 core/templates/core/account.html:14
+#: core/templates/core/account.html:32
+msgid "Search all books"
+msgstr "Որոնել բոլոր գրքերում"
+
+#: core/templates/core/_book_cards.html:22
+msgid "No matching copy in this library."
+msgstr "Այս գրադարանում համապատասխան օրինակ չկա։"
+
+#: core/templates/core/_book_cards.html:22
+msgid "The same search can look beyond our shelves."
+msgstr "Նույն որոնումը կարելի է շարունակել գրադարանից դուրս։"
+
+#: core/templates/core/_book_cards.html:23
+msgid "The library catalogue is empty."
+msgstr "Գրադարանի գրացուցակը դատարկ է։"
+
+#: core/templates/core/_book_cards.html:23
+msgid "Search by title or author to discover books on Open Library."
+msgstr "Որոնեք ըստ վերնագրի կամ հեղինակի՝ Open Library-ում գրքեր գտնելու համար։"
+
+#: core/templates/core/_book_preview.html:3 core/templates/core/_discovery_preview.html:4
+#: core/templates/core/base.html:29
+msgid "Open book page"
+msgstr "Բացել գրքի էջը"
+
+#: core/templates/core/_book_preview.html:6 core/templates/core/_discovery_preview.html:7
+#: core/templates/core/book_detail.html:15
+msgid "Save to my shelf"
+msgstr "Ավելացնել իմ դարակին"
+
+#: core/templates/core/_book_preview.html:6
+msgid "Borrowing guide"
+msgstr "Գիրք վերցնելու ուղեցույց"
+
+#: core/templates/core/_book_preview.html:7
+msgid "About this book"
+msgstr "Գրքի մասին"
+
+#: core/templates/core/_book_preview.html:8 core/templates/core/account.html:29
+#: core/templates/core/account.html:32 core/templates/core/book_detail.html:13
+msgid "Pages"
+msgstr "Էջեր"
+
+#: core/templates/core/_book_preview.html:8 core/templates/core/book_detail.html:13
+msgid "Edition"
+msgstr "Հրատարակություն"
+
+# | msgid "Find a reader"
+#: core/templates/core/_catalogue_search.html:2
+msgid "Find a good read"
+msgstr "Գտեք լավ գիրք"
+
+#: core/templates/core/_catalogue_search.html:2 core/templates/core/_discovery_preview.html:5
+#: core/templates/core/account.html:29 core/templates/core/discover.html:3
+msgid "World catalogue"
+msgstr "Համաշխարհային գրացուցակ"
+
+#: core/templates/core/_catalogue_search.html:2 core/templates/core/_header.html:9
+#: core/templates/core/discovery_book.html:5 core/templates/core/explore.html:3
+msgid "Catalogue"
+msgstr "Գրացուցակ"
+
+#: core/templates/core/_catalogue_search.html:2
+msgid "A title, an author, a new direction."
+msgstr "Վերնագիր, հեղինակ, նոր բացահայտում։"
+
+#: core/templates/core/_catalogue_search.html:3
+msgid "No matching titles in this library. Press Enter to search all books."
+msgstr "Այս գրադարանում համապատասխան գիրք չկա։ Սեղմեք Enter՝ բոլոր գրքերում որոնելու համար։"
+
+#: core/templates/core/_catalogue_search.html:3
+msgid "Press Enter to search all books."
+msgstr "Սեղմեք Enter՝ բոլոր գրքերում որոնելու համար։"
+
+#: core/templates/core/_catalogue_search.html:3
+msgid "In this library"
+msgstr "Այս գրադարանում"
+
+#: core/templates/core/_catalogue_search.html:3 core/templates/core/explore.html:18
+msgid "Looking beyond our shelves…"
+msgstr "Որոնում ենք գրադարանից դուրս…"
+
+#: core/templates/core/_catalogue_search.html:5 core/templates/core/home.html:14
+msgid "Title, author or ISBN"
+msgstr "Վերնագիր, հեղինակ կամ ISBN"
+
+#: core/templates/core/_catalogue_search.html:5 core/templates/core/desk.html:13
+msgid "Clear search"
+msgstr "Մաքրել որոնումը"
+
+#: core/templates/core/_catalogue_search.html:5 core/templates/core/acquisition_requests.html:8
+#: core/templates/core/activity.html:10 core/templates/core/home.html:15
+#: core/templates/core/inbox.html:8 core/templates/core/inventory.html:9
+msgid "Search"
+msgstr "Որոնել"
+
+#: core/templates/core/_catalogue_search.html:5
+msgid "Search suggestions"
+msgstr "Որոնման առաջարկներ"
+
+#: core/templates/core/_catalogue_search.html:6
+msgid "Search scope"
+msgstr "Որոնման շրջանակը"
+
+#: core/templates/core/_catalogue_search.html:6
+msgid "All books"
+msgstr "Բոլոր գրքերը"
+
+#: core/templates/core/_catalogue_search.html:6 core/templates/core/explore.html:9
+#: core/templates/core/home.html:18
+msgid "In library"
+msgstr "Մեր գրքերը"
+
+#: core/templates/core/_catalogue_search.html:6 core/templates/core/discover.html:3
+#: core/templates/core/home.html:19
+msgid "Read online"
+msgstr "Կարդալ առցանց"
+
+#: core/templates/core/_catalogue_search.html:7
+msgid "Filters"
+msgstr "Զտիչներ"
+
+#: core/templates/core/_catalogue_search.html:8
+msgid "Genre"
+msgstr "Ժանր"
+
+#: core/templates/core/_catalogue_search.html:8
+msgid "All genres"
+msgstr "Բոլոր ժանրերը"
+
+#: core/templates/core/_catalogue_search.html:8
+msgid "Browse by genre"
+msgstr "Ընտրել ըստ ժանրի"
+
+#: core/templates/core/_catalogue_search.html:9 core/templates/core/book_detail.html:13
+msgid "Language"
+msgstr "Լեզու"
+
+#: core/templates/core/_catalogue_search.html:9
+msgid "All languages"
+msgstr "Բոլոր լեզուները"
+
+#: core/templates/core/_catalogue_search.html:10
+msgid "Sort by"
+msgstr "Դասավորել"
+
+#: core/templates/core/_catalogue_search.html:10
+msgid "Available now"
+msgstr "Այժմ հասանելի է"
+
+#: core/templates/core/_catalogue_search.html:10 core/templates/core/_discovery_cards.html:4
+#: core/templates/core/_discovery_preview.html:6
+msgid "Available online"
+msgstr "Հասանելի է առցանց"
+
+#: core/templates/core/_catalogue_search.html:11
+msgid "Apply filters"
+msgstr "Կիրառել զտիչները"
+
+#: core/templates/core/_catalogue_view_switch.html:1
+msgid "Catalogue view"
+msgstr "Գրացուցակի տեսքը"
+
+#: core/templates/core/_catalogue_view_switch.html:1
+msgid "Grid view"
+msgstr "Ցանցային տեսք"
+
+#: core/templates/core/_catalogue_view_switch.html:1
+msgid "List view"
+msgstr "Ցուցակային տեսք"
+
+#: core/templates/core/_desk_nav.html:2 core/templates/core/acquisition_requests.html:6
+#: core/templates/core/activity.html:7 core/templates/core/checkout.html:7
+#: core/templates/core/desk.html:7 core/templates/core/inbox.html:6 core/templates/core/incident.html:7
+#: core/templates/core/inventory.html:7 core/templates/core/manage_catalogue.html:7
+#: core/templates/core/operations.html:7 core/templates/core/readers.html:7
+msgid "Staff workspace"
+msgstr "Աշխատակցի էջ"
+
+#: core/templates/core/_desk_nav.html:3 core/templates/core/borrow_slip.html:7
+#: core/templates/core/checkout.html:7 core/templates/core/desk.html:3 core/templates/core/desk.html:7
+msgid "Circulation desk"
+msgstr "Սպասարկման սեղան"
+
+#: core/templates/core/_desk_nav.html:4 core/templates/core/_header.html:12
+#: core/templates/core/incident.html:7 core/templates/core/inventory.html:3
+#: core/templates/core/inventory.html:7 core/templates/core/inventory.html:11
+msgid "Inventory"
+msgstr "Գրքային ֆոնդ"
+
+#: core/templates/core/_desk_nav.html:5 core/templates/core/readers.html:3
+#: core/templates/core/readers.html:7 core/templates/core/readers.html:12
+msgid "Readers"
+msgstr "Ընթերցողներ"
+
+#: core/templates/core/_desk_nav.html:6 core/templates/core/activity.html:3
+#: core/templates/core/activity.html:7 core/templates/core/activity.html:11
+msgid "Activity"
+msgstr "Գործողություններ"
+
+#: core/templates/core/_desk_nav.html:7 core/templates/core/acquisition_requests.html:12
+#: core/templates/core/manage_catalogue.html:3 core/templates/core/manage_catalogue.html:7
+msgid "Catalogue tools"
+msgstr "Գրացուցակի գործիքներ"
+
+#: core/templates/core/_desk_nav.html:8 core/templates/core/account.html:8
+#: core/templates/core/acquisition_requests.html:3 core/templates/core/acquisition_requests.html:6
+msgid "Title requests"
+msgstr "Գրքերի հայտեր"
+
+#: core/templates/core/_desk_nav.html:9 core/templates/core/inbox.html:3
+#: core/templates/core/inbox.html:10 core/templates/core/inquiry.html:6
+msgid "Messages"
+msgstr "Հաղորդագրություններ"
+
+#: core/templates/core/_desk_nav.html:10 core/templates/core/operations.html:3
+#: core/templates/core/operations.html:7
+msgid "Operations"
+msgstr "Համակարգի վիճակ"
+
+#: core/templates/core/_discovery_cards.html:4
+msgid "Author not listed"
+msgstr "Հեղինակը նշված չէ"
+
+#: core/templates/core/_discovery_cards.html:4
+msgid "Bibliographic record"
+msgstr "Մատենագիտական գրառում"
+
+#: core/templates/core/_discovery_cards.html:5 core/templates/core/_discovery_preview.html:6
+msgid "Open online"
+msgstr "Բացել առցանց"
+
+#: core/templates/core/_discovery_cards.html:9
+msgid "Start with a title or author"
+msgstr "Սկսեք վերնագրից կամ հեղինակից"
+
+#: core/templates/core/_discovery_cards.html:9
+msgid "Search Open Library to find editions, online access and books to request."
+msgstr "Որոնեք Open Library-ում՝ հրատարակություններ, առցանց տարբերակներ և հայտի գրքեր գտնելու համար։"
+
+#: core/templates/core/_discovery_cards.html:9 core/templates/core/_discovery_preview.html:14
+msgid "The world catalogue is taking a moment."
+msgstr "Համաշխարհային գրացուցակը մի փոքր ուշանում է։"
+
+#: core/templates/core/_discovery_cards.html:9 core/templates/core/_discovery_preview.html:14
+#: core/templates/core/base.html:29 core/templates/core/discover.html:11
+#: core/templates/core/explore.html:11 core/templates/core/explore.html:20
+msgid "Try again"
+msgstr "Կրկին փորձել"
+
+#: core/templates/core/_discovery_cards.html:9
+msgid "No books match this search"
+msgstr "Այս որոնմանը համապատասխան գրքեր չկան"
+
+#: core/templates/core/_discovery_cards.html:9
+msgid "Try a title, author or ISBN, or remove a filter."
+msgstr "Փորձեք վերնագիր, հեղինակ կամ ISBN, կամ հեռացրեք զտիչը։"
+
+#: core/templates/core/_discovery_preview.html:6
+msgid "Open the available edition on Open Library."
+msgstr "Բացեք հասանելի տարբերակը Open Library-ում։"
+
+#: core/templates/core/_discovery_preview.html:6
+msgid "Explore this title"
+msgstr "Ծանոթացեք այս գրքին"
+
+#: core/templates/core/_discovery_preview.html:6
+msgid "Open Library has a record for this book. Check the source for editions and access options."
+msgstr ""
+"Open Library-ում կա այս գրքի գրառումը։ Հրատարակություններն ու հասանելիության տարբերակները ստուգեք"
+" աղբյուրում։"
+
+#: core/templates/core/_discovery_preview.html:6
+msgid "View on Open Library"
+msgstr "Դիտել Open Library-ում"
+
+#: core/templates/core/_discovery_preview.html:9
+msgid "First published"
+msgstr "Առաջին հրատարակությունը"
+
+#: core/templates/core/_discovery_preview.html:9
+msgid "Editions listed"
+msgstr "Նշված հրատարակություններ"
+
+#: core/templates/core/_discovery_preview.html:9
+msgid "Languages"
+msgstr "Լեզուներ"
+
+#: core/templates/core/_discovery_preview.html:10
+msgid "Want a physical copy?"
+msgstr "Ցանկանո՞ւմ եք տպագիր օրինակ։"
+
+#: core/templates/core/_discovery_preview.html:10
+msgid "Your request"
+msgstr "Ձեր հայտը"
+
+#: core/templates/core/_discovery_preview.html:10 core/templates/core/account.html:32
+msgid "View library copy"
+msgstr "Դիտել գրադարանի գիրքը"
+
+#: core/templates/core/_discovery_preview.html:10
+msgid "View my requests"
+msgstr "Դիտել իմ հայտերը"
+
+#: core/templates/core/_discovery_preview.html:10
+msgid "Send a title request for staff to review. Track the decision in My library."
+msgstr "Ուղարկեք գրքի հայտ՝ աշխատակիցների դիտարկման համար։ Որոշմանը հետևեք «Իմ գրադարանը» բաժնում։"
+
+#: core/templates/core/_discovery_preview.html:10
+msgid "Request for the library"
+msgstr "Հայտ ուղարկել գրադարանին"
+
+#: core/templates/core/_discovery_preview.html:10
+msgid "Sign in to request"
+msgstr "Մուտք գործել և հայտ ուղարկել"
+
+#: core/templates/core/_discovery_preview.html:11
+msgid ""
+"Availability and formats are provided by Open Library. The source may offer a text, scan or audio"
+" edition."
+msgstr ""
+"Հասանելիությունն ու ձևաչափերը նշում է Open Library-ն։ Աղբյուրը կարող է առաջարկել տեքստային, "
+"սկանավորված կամ ձայնային տարբերակ։"
+
+#: core/templates/core/_discovery_preview.html:14 core/templates/core/account.html:14
+msgid "Browse local books"
+msgstr "Թերթել մեր գրքերը"
+
+#: core/templates/core/_field.html:3
+msgid "required"
+msgstr "պարտադիր"
+
+#: core/templates/core/_header.html:6
+msgid "Folio home"
+msgstr "Folio-ի գլխավոր էջ"
+
+#: core/templates/core/_header.html:7
+msgid "Menu"
+msgstr "Ընտրացանկ"
+
+#: core/templates/core/_header.html:8
+msgid "Main menu"
+msgstr "Գլխավոր ընտրացանկ"
+
+#: core/templates/core/_header.html:10 core/templates/core/account.html:3
+#: core/templates/core/account.html:6 core/templates/core/base.html:29 core/templates/core/home.html:54
+msgid "My library"
+msgstr "Իմ գրադարանը"
+
+#: core/templates/core/_header.html:11 core/templates/core/base.html:23
+msgid "Help"
+msgstr "Օգնություն"
+
+#: core/templates/core/_header.html:12
+msgid "Desk"
+msgstr "Սպասարկում"
+
+#: core/templates/core/_header.html:14
+msgid "Switch to dark theme"
+msgstr "Միացնել մուգ ձևավորումը"
+
+#: core/templates/core/_header.html:14
+msgid "Switch to light theme"
+msgstr "Միացնել լուսավոր ձևավորումը"
+
+#: core/templates/core/_header.html:14
+msgid "Switch colour theme"
+msgstr "Փոխել գունային ձևավորումը"
+
+#: core/templates/core/_header.html:16 core/templates/core/base.html:29
+#: core/templates/core/login.html:4 core/templates/core/login.html:42
+#: core/templates/core/password_reset_complete.html:7 core/templates/core/register.html:22
+msgid "Sign in"
+msgstr "Մուտք գործել"
+
+#: core/templates/core/_pager.html:3
+msgid "Pagination"
+msgstr "Էջերի ընտրություն"
+
+#: core/templates/core/_pager.html:4 core/templates/core/account.html:29
+#: core/templates/core/account.html:32 core/templates/core/discover.html:13
+#: core/templates/core/explore.html:13
+msgid "Previous"
+msgstr "Նախորդը"
+
+#: core/templates/core/_pager.html:5
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "Էջ %(current)s՝ %(total)s-ից"
+
+#: core/templates/core/_pager.html:6 core/templates/core/account.html:29
+#: core/templates/core/account.html:32
+msgid "Next"
+msgstr "Հաջորդը"
+
+#: core/templates/core/_reservation_panel.html:3 core/templates/core/account.html:13
+#: core/templates/core/account.html:28 core/templates/core/discovery_book.html:6
+msgid "Local library"
+msgstr "Մեր գրադարանը"
+
+#: core/templates/core/_reservation_panel.html:4 core/templates/core/base.html:29
+msgid "Open my slip"
+msgstr "Բացել իմ կտրոնը"
+
+#: core/templates/core/_reservation_panel.html:5
+msgid "You are on the waiting list"
+msgstr "Դուք սպասման ցուցակում եք"
+
+#: core/templates/core/_reservation_panel.html:5 core/templates/core/account.html:18
+#, python-format
+msgid "Your place in the waiting list is %(position)s."
+msgstr "Ձեր համարը հերթում՝ %(position)s։"
+
+#: core/templates/core/_reservation_panel.html:5 core/templates/core/account.html:18
+msgid "Leave this waiting list?"
+msgstr "Դո՞ւրս գալ այս սպասման ցուցակից։"
+
+#: core/templates/core/_reservation_panel.html:5 core/templates/core/account.html:18
+msgid "Leave waiting list"
+msgstr "Դուրս գալ հերթից"
+
+#: core/templates/core/_reservation_panel.html:6
+msgid "Sign in to reserve this copy. Your book will wait at the library for pickup."
+msgstr "Մուտք գործեք՝ այս օրինակն ամրագրելու համար։ Գիրքը ձեզ կսպասի գրադարանում։"
+
+#: core/templates/core/_reservation_panel.html:6
+msgid "Sign in to reserve"
+msgstr "Մուտք գործել ամրագրելու համար"
+
+#: core/templates/core/_reservation_panel.html:8
+#, python-format
+msgid "Held for %(hold_hours)s hours. Your %(loan_days)s-day loan starts when you collect it."
+msgstr ""
+"Օրինակը պահվում է %(hold_hours)s ժամ։ Ձեր %(loan_days)s-օրյա փոխառությունը սկսվում է գիրքը "
+"ստանալիս։"
+
+#: core/templates/core/_reservation_panel.html:8
+msgid "When a copy returns, the first eligible reader gets a reservation on their shelf."
+msgstr "Գիրքը վերադարձնելիս այն ամրագրվում է հերթի առաջին ընթերցողի համար, եթե նա չի հասել սահմանաչափին։"
+
+#: core/templates/core/_reservation_panel.html:14
+msgid "Edit contact details"
+msgstr "Փոխել կապի տվյալները"
+
+#: core/templates/core/_reservation_panel.html:15
+msgid "Your contact details"
+msgstr "Ձեր կապի տվյալները"
+
+#: core/templates/core/_reservation_panel.html:19
+msgid "Confirm reservation"
+msgstr "Հաստատել ամրագրումը"
+
+#: core/templates/core/_reservation_panel.html:19
+msgid "Join waiting list"
+msgstr "Միանալ հերթին"
+
+#: core/templates/core/_reservation_panel.html:20
+msgid "Bring a photo ID when collecting your book."
+msgstr "Գիրքը ստանալիս բերեք լուսանկարով անձը հաստատող փաստաթուղթ։"
+
+#: core/templates/core/_reservation_panel.html:22
+msgid "A copy may become available when another reader returns it."
+msgstr "Օրինակը կարող է հասանելի դառնալ, երբ մեկ այլ ընթերցող այն վերադարձնի։"
+
+#: core/templates/core/_reservation_panel.html:22
+msgid "Sign in to join the waiting list"
+msgstr "Մուտք գործել հերթագրվելու համար"
+
+#: core/templates/core/_reservation_panel.html:23
+msgid "This title is not currently available for borrowing. Contact the desk for help."
+msgstr "Այս գիրքն այժմ հնարավոր չէ վերցնել։ Օգնության համար դիմեք սպասարկման սեղան։"
+
+#: core/templates/core/_settlement_form.html:3
+msgid "Record payment or waiver"
+msgstr "Գրանցել վճարում կամ վճարից ազատում"
+
+#: core/templates/core/_settlement_form.html:6
+msgid "Type"
+msgstr "Տեսակ"
+
+#: core/templates/core/_settlement_form.html:6
+msgid "Payment received"
+msgstr "Վճարումը ստացվել է"
+
+#: core/templates/core/_settlement_form.html:6
+msgid "Waive charge"
+msgstr "Ներել վճարը"
+
+#: core/templates/core/_settlement_form.html:7
+msgid "Receipt or reference"
+msgstr "Անդորրագիր կամ հղման համար"
+
+#: core/templates/core/_settlement_form.html:8
+msgid "Note"
+msgstr "Նշում"
+
+#: core/templates/core/_settlement_form.html:8
+msgid "A reason is required when waiving a charge."
+msgstr "Վճարը ներելիս անհրաժեշտ է նշել պատճառը։"
+
+#: core/templates/core/_settlement_form.html:9
+msgid "Record settlement"
+msgstr "Գրանցել մարումը"
+
+#: core/templates/core/about.html:3 core/templates/core/about.html:7
+msgid "About Folio"
+msgstr "Folio-ի մասին"
+
+#: core/templates/core/about.html:8
+msgid "A library for"
+msgstr "Գրադարան՝"
+
+#: core/templates/core/about.html:8
+msgid "curious readers."
+msgstr "հետաքրքրասեր ընթերցողների համար։"
+
+#: core/templates/core/about.html:11
+msgid "Open books arranged side by side"
+msgstr "Կողք կողքի դասավորված բաց գրքեր"
+
+#: core/templates/core/about.html:13
+msgid "A collection you can borrow"
+msgstr "Գրքեր՝ տուն տանելու համար"
+
+#: core/templates/core/about.html:14
+#, python-format
+msgid ""
+"The catalogue holds %(n)s titles and %(copies)s physical copies. Each copy has its own shelf "
+"location and borrowing record."
+msgstr ""
+"Գրացուցակում կա %(n)s անվանում և %(copies)s օրինակ։ Յուրաքանչյուր օրինակ ունի իր տեղը դարակում և "
+"տրամադրման պատմությունը։"
+
+#: core/templates/core/about.html:15
+msgid ""
+"Find a title in English, Armenian or another language, set a copy aside online and collect it at "
+"the desk."
+msgstr "Գտեք հայերեն, անգլերեն կամ այլ լեզվով գիրք, ամրագրեք այն առցանց և ստացեք գրադարանում։"
+
+#: core/templates/core/about.html:16
+msgid "Open the catalogue"
+msgstr "Բացել գրացուցակը"
+
+#: core/templates/core/account.html:6 core/templates/core/account.html:30
+#: core/templates/core/home.html:3
+msgid "Find a book"
+msgstr "Գտնել գիրք"
+
+#: core/templates/core/account.html:7
+msgid "Your membership is paused. Please contact the desk before making another reservation."
+msgstr "Ձեր անդամակցությունը կասեցված է։ Նոր ամրագրում կատարելուց առաջ դիմեք սպասարկման սեղան։"
+
+#: core/templates/core/account.html:7
+msgid "Your membership has expired. Visit the desk to renew it."
+msgstr "Ձեր անդամակցության ժամկետը լրացել է։ Այն երկարաձգելու համար դիմեք սպասարկման սեղան։"
+
+#: core/templates/core/account.html:8
+msgid "Shelf sections"
+msgstr "Իմ դարակի բաժիններ"
+
+#: core/templates/core/account.html:8
+msgid "Overview"
+msgstr "Ամփոփում"
+
+#: core/templates/core/account.html:8
+msgid "Loans & holds"
+msgstr "Գրքեր և ամրագրումներ"
+
+#: core/templates/core/account.html:8 core/templates/core/account.html:10
+#: core/templates/core/account.html:27
+msgid "Saved books"
+msgstr "Պահպանված գրքեր"
+
+#: core/templates/core/account.html:8 core/templates/core/reader_detail.html:15
+msgid "History & charges"
+msgstr "Պատմություն և վճարներ"
+
+#: core/templates/core/account.html:8
+msgid "Profile"
+msgstr "Անձնական տվյալներ"
+
+#: core/templates/core/account.html:10
+msgid "Ready for pickup"
+msgstr "Պատրաստ է ստացման"
+
+#: core/templates/core/account.html:11
+#, python-format
+msgid "%(n)s book is overdue."
+msgid_plural "%(n)s books are overdue."
+msgstr[0] "%(n)s գրքի վերադարձի ժամկետը լրացել է։"
+msgstr[1] "%(n)s գրքի վերադարձի ժամկետը լրացել է։"
+
+#: core/templates/core/account.html:11
+msgid "View loans"
+msgstr "Դիտել փոխառությունները"
+
+#: core/templates/core/account.html:12
+msgid "Your next steps"
+msgstr "Ձեր հաջորդ քայլերը"
+
+#: core/templates/core/account.html:12 core/templates/core/account.html:13
+#: core/templates/core/account.html:19 core/templates/core/book_detail.html:18
+#: core/templates/core/discovery_book.html:6
+msgid "View all"
+msgstr "Տեսնել բոլորը"
+
+#: core/templates/core/account.html:13
+msgid "Your reading list"
+msgstr "Ձեր ընթերցանության ցանկը"
+
+#: core/templates/core/account.html:14
+msgid "Make room for your next book."
+msgstr "Տեղ բացեք ձեր հաջորդ գրքի համար։"
+
+#: core/templates/core/account.html:14
+msgid "Save books as you browse, open available online editions, or reserve a copy from the library."
+msgstr "Թերթելիս պահեք գրքերը, բացեք առցանց հասանելի տարբերակները կամ ամրագրեք գրադարանի օրինակ։"
+
+#: core/templates/core/account.html:15
+msgid "title requests in progress"
+msgstr "ընթացիկ հայտ"
+
+#: core/templates/core/account.html:15 core/templates/core/account.html:24
+#: core/templates/core/borrow_slip.html:13 core/templates/core/reader_detail.html:10
+#: core/templates/core/readers.html:12
+msgid "Unpaid charges"
+msgstr "Չվճարված գումար"
+
+#: core/templates/core/account.html:15
+#, python-format
+msgid "%(n)s checkout this year"
+msgid_plural "%(n)s checkouts this year"
+msgstr[0] "Այս տարի՝ %(n)s տրամադրում"
+msgstr[1] "Այս տարի՝ %(n)s տրամադրում"
+
+#: core/templates/core/account.html:17 core/templates/core/reader_detail.html:10
+#: core/templates/core/reader_detail.html:12
+msgid "Current reading"
+msgstr "Իմ ընթացիկ գրքերը"
+
+#: core/templates/core/account.html:17
+msgid "Your next chapter starts here."
+msgstr "Ձեր հաջորդ պատմությունն սկսվում է այստեղ։"
+
+#: core/templates/core/account.html:17
+msgid "Your reservations and due dates will appear here."
+msgstr "Ձեր ամրագրումները և վերադարձի ժամկետները կերևան այստեղ։"
+
+#: core/templates/core/account.html:18
+msgid "Waiting list"
+msgstr "Սպասման հերթ"
+
+#: core/templates/core/account.html:18
+msgid "Paused at your loan limit. Open the title to rejoin."
+msgstr "Հասել եք գրքերի սահմանաչափին։ Կրկին հերթագրվելու համար բացեք գրքի էջը։"
+
+#: core/templates/core/account.html:19
+msgid "Recent history"
+msgstr "Վերջին գրառումները"
+
+#: core/templates/core/account.html:21
+msgid "Your reading history"
+msgstr "Ձեր ընթերցանության պատմությունը"
+
+#: core/templates/core/account.html:21
+msgid "A shelf of stories, in time."
+msgstr "Ձեր կարդացած պատմությունների դարակը։"
+
+#: core/templates/core/account.html:21 core/templates/core/reader_detail.html:16
+msgid "No closed loans or reservations yet."
+msgstr "Ավարտված ամրագրումներ կամ գրքատացքեր դեռ չկան։"
+
+#: core/templates/core/account.html:23
+msgid "Payments & waivers"
+msgstr "Վճարումներ և ներումներ"
+
+#: core/templates/core/account.html:23
+msgid "Payments and waived charges recorded at the desk will appear here."
+msgstr "Այստեղ կերևան սպասարկման սեղանի կողմից գրանցված վճարումներն ու ներված գումարները։"
+
+#: core/templates/core/account.html:24
+msgid "Your balance"
+msgstr "Ձեր վճարների ամփոփումը"
+
+#: core/templates/core/account.html:24 core/templates/core/borrow_slip.html:13
+msgid "Recorded charges"
+msgstr "Հաշվարկված վճարներ"
+
+#: core/templates/core/account.html:24
+msgid "Paid"
+msgstr "Վճարված"
+
+#: core/templates/core/account.html:24 core/templates/core/reader_detail.html:10
+msgid "Waived"
+msgstr "Ներված"
+
+#: core/templates/core/account.html:24 core/templates/core/reader_detail.html:10
+msgid "Accruing late fees"
+msgstr "Կուտակվող ուշացման վճարներ"
+
+#: core/templates/core/account.html:24
+msgid ""
+"Contact the desk to settle a charge or ask about your balance. Accruing fees are confirmed when a"
+" book is returned."
+msgstr ""
+"Վճարը մարելու կամ գումարը ճշտելու համար դիմեք սպասարկման սեղան։ Կուտակվող ուշացման վճարները "
+"վերջնականացվում են գիրքը վերադարձնելիս։"
+
+#: core/templates/core/account.html:27
+msgid "Your local finds and worldwide discoveries, ready when you are."
+msgstr "Մեր գրադարանից ու ամբողջ աշխարհից ձեր ընտրած գրքերը՝ մեկ տեղում։"
+
+#: core/templates/core/account.html:28 core/templates/core/account.html:29
+msgid "Remove"
+msgstr "Հեռացնել"
+
+#: core/templates/core/account.html:29
+msgid "Open book"
+msgstr "Բացել գիրքը"
+
+#: core/templates/core/account.html:30
+msgid "Keep a little reading list."
+msgstr "Կազմեք ձեր ընթերցանության ցանկը։"
+
+#: core/templates/core/account.html:30
+msgid "Use the bookmark on a book to add it to your reading list."
+msgstr "Սեղմեք գրքի էջանիշը՝ այն ձեր ընթերցացանկում պահելու համար։"
+
+#: core/templates/core/account.html:32
+msgid "Your title requests"
+msgstr "Ձեր գրքերի հայտերը"
+
+#: core/templates/core/account.html:32
+msgid "Follow the books you have suggested for the local library."
+msgstr "Հետևեք այն գրքերի հայտերին, որոնք առաջարկել եք մեր գրադարանին։"
+
+#: core/templates/core/account.html:32
+msgid "A title you would love to find here?"
+msgstr "Կա՞ գիրք, որը կուզեիք գտնել այստեղ։"
+
+#: core/templates/core/account.html:32
+msgid "Open a book in the world catalogue and choose Request for the library."
+msgstr "Համաշխարհային գրացուցակում բացեք գիրքը և ընտրեք «Հայտ ուղարկել գրադարանին»։"
+
+#: core/templates/core/account.html:34 core/templates/core/verify_reminders.html:22
+msgid "Reader profile"
+msgstr "Ընթերցողի տվյալներ"
+
+#: core/templates/core/account.html:34
+msgid "Change password"
+msgstr "Փոխել գաղտնաբառը"
+
+#: core/templates/core/account.html:34
+msgid "Save changes"
+msgstr "Պահպանել փոփոխությունները"
+
+#: core/templates/core/account.html:35 core/templates/core/account.html:40
+#: core/templates/core/reader_detail.html:21
+msgid "Reader card"
+msgstr "Ընթերցողի քարտ"
+
+#: core/templates/core/account.html:35
+msgid "Your membership"
+msgstr "Ձեր անդամակցությունը"
+
+#: core/templates/core/account.html:35 core/templates/core/reader_detail.html:22
+msgid "Identity"
+msgstr "Ինքնություն"
+
+#: core/templates/core/account.html:35
+msgid "Verified at the desk"
+msgstr "Հաստատված է գրադարանում"
+
+#: core/templates/core/account.html:35
+msgid "Not yet verified"
+msgstr "Դեռ հաստատված չէ"
+
+#: core/templates/core/account.html:35 core/templates/core/reader_detail.html:22
+msgid "Valid until"
+msgstr "Վավեր է մինչև"
+
+#: core/templates/core/account.html:35
+msgid "Bring a photo ID when you visit. Staff can help update or renew your membership."
+msgstr ""
+"Այցելելիս բերեք լուսանկարով անձը հաստատող փաստաթուղթ։ Աշխատակիցները կօգնեն թարմացնել կամ "
+"երկարաձգել ձեր անդամակցությունը։"
+
+#: core/templates/core/account.html:36 core/templates/core/verify_reminders.html:4
+#: core/templates/core/verify_reminders.html:8
+msgid "Email reminders"
+msgstr "Էլ․ հիշեցումներ"
+
+#: core/templates/core/account.html:36 core/templates/core/verify_reminders.html:15
+msgid "Receive an email when a book is ready for pickup, due soon or overdue."
+msgstr "Ստացեք նամակ, երբ գիրքը պատրաստ է ստանալու, մոտենում է վերադարձի օրը կամ ժամկետն անցել է։"
+
+#: core/templates/core/account.html:36
+msgid "Turn off reminders"
+msgstr "Անջատել հիշեցումները"
+
+#: core/templates/core/account.html:36
+msgid "Verify my email"
+msgstr "Հաստատել էլ․ հասցեն"
+
+#: core/templates/core/account.html:40
+msgid "Need a hand?"
+msgstr "Օգնությո՞ւն է պետք։"
+
+#: core/templates/core/account.html:40
+msgid "Sign out"
+msgstr "Դուրս գալ"
+
+#: core/templates/core/acquisition_requests.html:6
+msgid "Review readers’ suggestions and connect approved requests to the local catalogue."
+msgstr "Դիտարկեք ընթերցողների առաջարկները և հաստատված հայտերը կապեք տեղական գրացուցակի գրքերին։"
+
+#: core/templates/core/acquisition_requests.html:6 core/templates/core/manage_catalogue.html:19
+msgid "View inventory"
+msgstr "Դիտել գրքային ֆոնդը"
+
+#: core/templates/core/acquisition_requests.html:8
+msgid "Title, reader or email"
+msgstr "Վերնագիր, ընթերցող կամ էլ․ փոստ"
+
+#: core/templates/core/acquisition_requests.html:8
+#, python-format
+msgid "%(n)s request"
+msgid_plural "%(n)s requests"
+msgstr[0] "%(n)s հայտ"
+msgstr[1] "%(n)s հայտ"
+
+#: core/templates/core/acquisition_requests.html:9
+msgid "Request status"
+msgstr "Հայտի կարգավիճակ"
+
+#: core/templates/core/acquisition_requests.html:9
+msgid "All requests"
+msgstr "Բոլոր հայտերը"
+
+#: core/templates/core/acquisition_requests.html:10
+msgid "Former reader"
+msgstr "Նախկին ընթերցող"
+
+#: core/templates/core/acquisition_requests.html:11
+msgid "Linked library title"
+msgstr "Կապված գրադարանային գիրք"
+
+#: core/templates/core/acquisition_requests.html:12
+msgid "Review request"
+msgstr "Դիտարկել հայտը"
+
+#: core/templates/core/acquisition_requests.html:12
+msgid "Matching library title"
+msgstr "Գրադարանի համապատասխան գիրքը"
+
+#: core/templates/core/acquisition_requests.html:12
+msgid "Select a title"
+msgstr "Ընտրել գիրքը"
+
+#: core/templates/core/acquisition_requests.html:12
+msgid "Required when marking a request as added to the catalogue."
+msgstr "Պարտադիր է, երբ նշում եք, որ գիրքն ավելացվել է գրացուցակում։"
+
+#: core/templates/core/acquisition_requests.html:12
+msgid "No matching local title found. Add the book to the catalogue, then reopen this request."
+msgstr "Տեղական գրացուցակում համապատասխան գիրք չի գտնվել։ Ավելացրեք գիրքը, ապա վերաբացեք այս հայտը։"
+
+#: core/templates/core/acquisition_requests.html:12
+msgid "Visible to staff only."
+msgstr "Տեսանելի է միայն աշխատակիցներին։"
+
+#: core/templates/core/acquisition_requests.html:12
+msgid "Save decision"
+msgstr "Պահպանել որոշումը"
+
+#: core/templates/core/acquisition_requests.html:13 core/templates/core/inquiry.html:9
+msgid "Last updated"
+msgstr "Վերջին թարմացումը"
+
+#: core/templates/core/acquisition_requests.html:13
+msgid "No requests in this view"
+msgstr "Այս պայմաններին համապատասխան հայտեր չկան"
+
+#: core/templates/core/acquisition_requests.html:13
+msgid "Readers can suggest titles from the world catalogue."
+msgstr "Ընթերցողները կարող են գրքեր առաջարկել համաշխարհային գրացուցակից։"
+
+#: core/templates/core/activity.html:7
+msgid "A chronological record of circulation changes."
+msgstr "Փոխառությունների փոփոխությունների ժամանակագրական գրանցամատյան։"
+
+#: core/templates/core/activity.html:10
+msgid "Transaction or copy barcode"
+msgstr "Գործարքի կոդ կամ օրինակի շտրիխկոդ"
+
+#: core/templates/core/activity.html:11
+msgid "Event"
+msgstr "Իրադարձություն"
+
+#: core/templates/core/activity.html:11
+msgid "Actor"
+msgstr "Կատարող"
+
+#: core/templates/core/activity.html:11 core/templates/core/operations.html:15
+#: core/templates/core/reader_detail.html:18
+msgid "Date"
+msgstr "Ամսաթիվ"
+
+#: core/templates/core/activity.html:12
+msgid "System / guest"
+msgstr "Համակարգ / հյուր"
+
+#: core/templates/core/activity.html:13 core/templates/core/desk.html:18
+msgid "No matching record"
+msgstr "Համապատասխան գրառում չկա"
+
+#: core/templates/core/auth_base.html:6 core/templates/core/auth_base.html:11
+msgid "Reader account"
+msgstr "Ընթերցողի հաշիվ"
+
+#: core/templates/core/auth_base.html:8
+msgid "Your reading life,"
+msgstr "Ձեր գրքերը՝"
+
+#: core/templates/core/auth_base.html:8
+msgid "in one place."
+msgstr "մեկ վայրում։"
+
+#: core/templates/core/base.html:9
+msgid "Explore the library catalogue, reserve physical books and manage your loans with Folio."
+msgstr "Բացահայտեք գրադարանի գրացուցակը, ամրագրեք գրքեր և կառավարեք փոխառությունները Folio-ում։"
+
+#: core/templates/core/base.html:11
+msgid "Library catalogue"
+msgstr "Գրադարանի գրացուցակ"
+
+#: core/templates/core/base.html:17
+msgid "Skip to content"
+msgstr "Անցնել բովանդակությանը"
+
+#: core/templates/core/base.html:23
+msgid "A little more room for reading."
+msgstr "Ավելի շատ տեղ ընթերցանության համար։"
+
+#: core/templates/core/base.html:23
+msgid "Footer"
+msgstr "Էջատակի հղումներ"
+
+#: core/templates/core/base.html:23 core/templates/core/contact.html:3
+msgid "Contact"
+msgstr "Կապ"
+
+#: core/templates/core/base.html:23
+msgid "About"
+msgstr "Մեր մասին"
+
+#: core/templates/core/base.html:23
+msgid "Portfolio demo · not an official site of the National Library of Armenia."
+msgstr "Ցուցադրական նախագիծ · Հայաստանի ազգային գրադարանի պաշտոնական կայքը չէ։"
+
+#: core/templates/core/base.html:25 core/templates/core/home.html:29
+msgid "Book preview"
+msgstr "Գրքի նախադիտում"
+
+#: core/templates/core/base.html:25
+msgid "Close preview"
+msgstr "Փակել նախադիտումը"
+
+#: core/templates/core/base.html:29
+msgid "Loading book…"
+msgstr "Գիրքը բեռնվում է…"
+
+#: core/templates/core/base.html:29
+msgid "Something went wrong. Please try again."
+msgstr "Սխալ է տեղի ունեցել։ Կրկին փորձեք։"
+
+#: core/templates/core/base.html:29
+msgid "Reservation confirmed"
+msgstr "Ամրագրումը հաստատված է"
+
+#: core/templates/core/base.html:29
+msgid "Continue browsing"
+msgstr "Շարունակել դիտումը"
+
+#: core/templates/core/base.html:29
+msgid "We could not confirm the result. Check your library before trying again."
+msgstr "Չհաջողվեց հաստատել արդյունքը։ Կրկին փորձելուց առաջ ստուգեք «Իմ գրադարանը» բաժինը։"
+
+#: core/templates/core/base.html:29
+msgid "No saved books in this section yet."
+msgstr "Այս բաժնում դեռ պահված գրքեր չկան։"
+
+#: core/templates/core/book_detail.html:4
+msgid "Check availability and reserve a copy."
+msgstr "Ստուգեք հասանելիությունը և ամրագրեք օրինակ։"
+
+#: core/templates/core/book_detail.html:7
+msgid "Back to catalogue"
+msgstr "Վերադառնալ գրացուցակին"
+
+#: core/templates/core/book_detail.html:9 core/templates/core/home.html:48
+msgid "The collection"
+msgstr "Հավաքածու"
+
+#: core/templates/core/book_detail.html:9
+msgid "Reading room"
+msgstr "Ընթերցասրահ"
+
+#: core/templates/core/book_detail.html:13
+msgid "Published"
+msgstr "Հրատարակման տարի"
+
+#: core/templates/core/book_detail.html:13
+msgid "Publisher"
+msgstr "Հրատարակիչ"
+
+#: core/templates/core/book_detail.html:18
+msgid "Keep exploring"
+msgstr "Շարունակեք բացահայտել"
+
+#: core/templates/core/book_detail.html:18
+msgid "You may also like"
+msgstr "Ձեզ կարող են նաև հետաքրքրել"
+
+#: core/templates/core/borrow_slip.html:3
+msgid "Circulation slip"
+msgstr "Գրքի կտրոն"
+
+#: core/templates/core/borrow_slip.html:6
+msgid "Back to book"
+msgstr "Վերադառնալ գրքին"
+
+#: core/templates/core/borrow_slip.html:8
+msgid "Your reservation"
+msgstr "Ձեր ամրագրումը"
+
+#: core/templates/core/borrow_slip.html:9
+msgid "This is a hold, not a loan yet. Bring this slip and a photo ID to the desk."
+msgstr ""
+"Գիրքն ամրագրված է։ Այն ստանալու համար ներկայացրեք այս կտրոնը և լուսանկարով անձը հաստատող "
+"փաստաթուղթ։"
+
+#: core/templates/core/borrow_slip.html:10
+msgid "Another copy has been reserved for you. Your pickup deadline stays the same."
+msgstr "Ձեզ համար ամրագրվել է մեկ այլ օրինակ։ Ստանալու վերջնաժամկետը մնում է նույնը։"
+
+#: core/templates/core/borrow_slip.html:10 core/templates/core/incident.html:12
+msgid "View replacement reservation"
+msgstr "Դիտել փոխարինող օրինակի ամրագրումը"
+
+#: core/templates/core/borrow_slip.html:12
+msgid "Closed on"
+msgstr "Փակվել է"
+
+#: core/templates/core/borrow_slip.html:12 core/templates/core/reader_detail.html:3
+#: core/templates/core/readers.html:12
+msgid "Reader"
+msgstr "Ընթերցող"
+
+#: core/templates/core/borrow_slip.html:14
+msgid "Transaction barcode"
+msgstr "Գործարքի շտրիխկոդ"
+
+#: core/templates/core/borrow_slip.html:15
+msgid "Download PDF"
+msgstr "Ներբեռնել PDF"
+
+#: core/templates/core/borrow_slip.html:15
+#, python-format
+msgid "Renew for %(loan_days)s days"
+msgstr "Երկարաձգել %(loan_days)s օրով"
+
+#: core/templates/core/borrow_slip.html:15
+msgid "Reserve again"
+msgstr "Կրկին ամրագրել"
+
+#: core/templates/core/borrow_slip.html:16
+msgid "Keep this PDF. A guest reservation can only be reopened from the browser session that created it."
+msgstr ""
+"Պահեք PDF-ը։ Հյուրի ամրագրումը հասանելի է միայն այն դիտարկիչի աշխատաշրջանում, որտեղ այն ստեղծվել "
+"է։"
+
+#: core/templates/core/borrow_slip.html:19
+msgid "Staff actions"
+msgstr "Աշխատակցի գործողություններ"
+
+#: core/templates/core/borrow_slip.html:19 core/templates/core/checkout.html:13
+#: core/templates/core/desk.html:17 core/templates/core/incident.html:11
+msgid "Recording…"
+msgstr "Գրանցվում է…"
+
+#: core/templates/core/borrow_slip.html:19 core/templates/core/desk.html:17
+msgid "Confirm pickup"
+msgstr "Հաստատել ստացումը"
+
+#: core/templates/core/borrow_slip.html:19 core/templates/core/desk.html:17
+msgid "Record return"
+msgstr "Գրանցել վերադարձը"
+
+#: core/templates/core/borrow_slip.html:19
+msgid "Report copy condition"
+msgstr "Գրանցել օրինակի վիճակը"
+
+#: core/templates/core/checkout.html:3 core/templates/core/checkout.html:7
+#: core/templates/core/desk.html:7 core/templates/core/reader_detail.html:8
+#: core/templates/core/readers.html:7
+msgid "New checkout"
+msgstr "Գրքի տրամադրում"
+
+#: core/templates/core/checkout.html:7
+msgid "Hand a physical copy to a reader at the desk."
+msgstr "Գրանցեք գրքի օրինակի տրամադրումն ընթերցողին։"
+
+#: core/templates/core/checkout.html:9
+msgid "Copy & reader"
+msgstr "Օրինակ և ընթերցող"
+
+#: core/templates/core/checkout.html:9
+msgid "Enter the copy barcode and the reader's card number or email."
+msgstr "Մուտքագրեք օրինակի շտրիխկոդը և ընթերցողի քարտի համարը կամ էլ․ փոստը։"
+
+#: core/templates/core/checkout.html:12
+msgid "Guest checkout or contact details"
+msgstr "Հյուրին տրամադրում կամ կապի տվյալներ"
+
+#: core/templates/core/checkout.html:12
+msgid "Leave the reader field empty for a guest. Enter their name and phone number below."
+msgstr "Հյուրին տրամադրելիս ընթերցողի դաշտը թողեք դատարկ։ Ստորև լրացրեք նրա անունն ու հեռախոսահամարը։"
+
+#: core/templates/core/checkout.html:13
+msgid "Confirm checkout"
+msgstr "Հաստատել տրամադրումը"
+
+#: core/templates/core/checkout.html:13 core/templates/core/incident.html:11
+#: core/templates/core/manage_catalogue.html:15
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#: core/templates/core/checkout.html:15
+msgid "Before handing over the book"
+msgstr "Նախքան գիրքը տրամադրելը"
+
+#: core/templates/core/checkout.html:15
+msgid "Check the copy barcode and the reader's photo ID."
+msgstr "Ստուգեք օրինակի շտրիխկոդը և ընթերցողի լուսանկարով անձը հաստատող փաստաթուղթը։"
+
+#: core/templates/core/checkout.html:15
+msgid "Use the exact card number or email to select a registered reader."
+msgstr "Գրանցված ընթերցողին ընտրելու համար մուտքագրեք քարտի համարը կամ էլ․ փոստը՝ առանց փոփոխության։"
+
+#: core/templates/core/checkout.html:15
+#, python-format
+msgid "The return date starts today. The usual loan period is %(loan_days)s days."
+msgstr "Փոխառության ժամկետը հաշվվում է այսօրվանից։ Սովորական տևողությունը %(loan_days)s օր է։"
+
+#: core/templates/core/checkout.html:15
+msgid "After confirmation, print or download the reader's slip."
+msgstr "Հաստատելուց հետո տպեք կամ ներբեռնեք ընթերցողի կտրոնը։"
+
+#: core/templates/core/checkout.html:15
+msgid "Find a reader"
+msgstr "Գտնել ընթերցողին"
+
+#: core/templates/core/contact.html:6 core/templates/core/services.html:3
+#: core/templates/core/services.html:6
+msgid "Reader services"
+msgstr "Ծառայություններ"
+
+#: core/templates/core/contact.html:6
+msgid "A little help"
+msgstr "Օգնություն՝"
+
+#: core/templates/core/contact.html:6
+msgid "from the desk."
+msgstr "գրադարանի կողմից։"
+
+#: core/templates/core/contact.html:6
+msgid "Questions about a title, your membership or a return? Start here."
+msgstr "Հարցեր ունե՞ք գրքի, անդամակցության կամ վերադարձի մասին։ Սկսեք այստեղից։"
+
+#: core/templates/core/contact.html:7
+msgid "Send a message"
+msgstr "Գրեք մեզ"
+
+#: core/templates/core/contact.html:8
+msgid "Messages are saved in this demo. The contact details are placeholders and no reply is sent."
+msgstr ""
+"Այս ցուցադրական տարբերակում հաղորդագրությունները պահպանվում են։ Կոնտակտային տվյալներն օրինակներ "
+"են, պատասխան չի ուղարկվում։"
+
+#: core/templates/core/contact.html:9
+msgid "Your message was saved."
+msgstr "Ձեր հաղորդագրությունը պահպանվեց։"
+
+#: core/templates/core/contact.html:11 core/views.py:107
+msgid "Please wait before sending another message."
+msgstr "Սպասեք և հետո ուղարկեք հաջորդ հաղորդագրությունը։"
+
+#: core/templates/core/contact.html:14
+msgid "Sending…"
+msgstr "Ուղարկվում է…"
+
+#: core/templates/core/contact.html:14
+msgid "Send message"
+msgstr "Ուղարկել"
+
+#: core/templates/core/contact.html:16
+msgid "Visit the reading room"
+msgstr "Այցելեք ընթերցասրահ"
+
+#: core/templates/core/contact.html:16
+msgid "Yerevan desk"
+msgstr "Երևանի գրասեղան"
+
+#: core/templates/core/contact.html:18
+msgid "Address"
+msgstr "Հասցե"
+
+#: core/templates/core/contact.html:19
+msgid "Email (sample)"
+msgstr "Էլ․ փոստ (օրինակ)"
+
+#: core/templates/core/contact.html:22
+msgid "Get directions"
+msgstr "Տեսնել ճանապարհը"
+
+#: core/templates/core/contact.html:22
+msgid "View opening hours"
+msgstr "Դիտել աշխատաժամերը"
+
+#: core/templates/core/desk.html:7
+msgid "The next pickup. The next return. Everything in its place."
+msgstr "Ամրագրումներ, տրամադրումներ և վերադարձներ՝ մեկ տեղում։"
+
+#: core/templates/core/desk.html:7
+msgid "Administration"
+msgstr "Կառավարում"
+
+#: core/templates/core/desk.html:9 core/templates/core/desk.html:12
+msgid "Awaiting pickup"
+msgstr "Սպասում է ստացման"
+
+#: core/templates/core/desk.html:9
+msgid "Reservations"
+msgstr "Ամրագրումներ"
+
+#: core/templates/core/desk.html:9
+msgid "Active loans"
+msgstr "Ընթացիկ փոխառություններ"
+
+#: core/templates/core/desk.html:9 core/templates/core/desk.html:12
+msgid "Due today"
+msgstr "Վերադարձն այսօր"
+
+#: core/templates/core/desk.html:9
+msgid "Expected returns"
+msgstr "Սպասվող վերադարձներ"
+
+#: core/templates/core/desk.html:9
+msgid "Needs attention"
+msgstr "Ուշադրություն է պահանջվում"
+
+#: core/templates/core/desk.html:11
+msgid "Barcode, title or reader"
+msgstr "Շտրիխկոդ, գիրք կամ ընթերցող"
+
+#: core/templates/core/desk.html:11
+msgid "Find record"
+msgstr "Գտնել գրառումը"
+
+#: core/templates/core/desk.html:11
+msgid "Scan a barcode or search by name"
+msgstr "Սկանավորեք շտրիխկոդը կամ որոնեք անունով"
+
+#: core/templates/core/desk.html:12
+msgid "Circulation lists"
+msgstr "Սպասարկման ցուցակներ"
+
+#: core/templates/core/desk.html:13
+#, python-format
+msgid "Records for “%(q)s”"
+msgstr "«%(q)s» կոդի գրառումները"
+
+#: core/templates/core/desk.html:18
+msgid "Try a barcode, book title, reader name or card number."
+msgstr "Փորձեք շտրիխկոդ, գրքի վերնագիր, ընթերցողի անուն կամ քարտի համար։"
+
+#: core/templates/core/desk.html:18
+msgid "No reservations awaiting pickup"
+msgstr "Ստացման սպասող ամրագրումներ չկան"
+
+#: core/templates/core/desk.html:18
+msgid "New reservations will appear here when readers set a copy aside."
+msgstr "Նոր ամրագրումները կերևան այստեղ, երբ ընթերցողներն օրինակ ամրագրեն։"
+
+#: core/templates/core/desk.html:18
+msgid "No books due today"
+msgstr "Այսօր վերադարձի ենթակա գրքեր չկան"
+
+#: core/templates/core/desk.html:18
+msgid "The return list is clear for today."
+msgstr "Այսօր սպասվող վերադարձներ չկան։"
+
+#: core/templates/core/desk.html:18
+msgid "No overdue books"
+msgstr "Ուշացած գրքեր չկան"
+
+#: core/templates/core/desk.html:18
+msgid "All current loans are within their return dates."
+msgstr "Բոլոր ընթացիկ փոխառությունները վերադարձի ժամկետի սահմաններում են։"
+
+#: core/templates/core/desk.html:18
+msgid "No books out on loan"
+msgstr "Տրամադրված գրքեր չկան"
+
+#: core/templates/core/desk.html:18
+msgid "Confirmed checkouts will appear here."
+msgstr "Հաստատված տրամադրումները կերևան այստեղ։"
+
+#: core/templates/core/discover.html:9 core/templates/core/discovery_book.html:5
+#: core/templates/core/explore.html:17
+msgid "Showing saved catalogue results while the source is temporarily unavailable."
+msgstr "Քանի դեռ աղբյուրը ժամանակավորապես անհասանելի է, ցուցադրվում են գրացուցակի պահված արդյունքները։"
+
+#: core/templates/core/discover.html:10
+msgid "Searching the world catalogue…"
+msgstr "Որոնվում է համաշխարհային գրացուցակում…"
+
+#: core/templates/core/discover.html:11 core/templates/core/explore.html:11
+msgid "Could not load these books. Your current results are still here."
+msgstr "Չհաջողվեց բեռնել գրքերը։ Նախորդ արդյունքները պահպանվել են։"
+
+#: core/templates/core/discover.html:11 core/templates/core/explore.html:11
+#: core/templates/core/explore.html:19 core/templates/core/explore.html:20
+msgid "Open results page"
+msgstr "Բացել արդյունքների էջը"
+
+#: core/templates/core/discover.html:13 core/templates/core/explore.html:13
+msgid "Load more"
+msgstr "Ցույց տալ ավելին"
+
+#: core/templates/core/discover.html:14
+msgid "Catalogue data and covers from Open Library."
+msgstr "Գրացուցակի տվյալներն ու շապիկները՝ Open Library-ից։"
+
+#: core/templates/core/discover.html:14 core/templates/core/explore.html:23
+msgid "Online editions open on the source website."
+msgstr "Առցանց տարբերակները բացվում են աղբյուրի կայքում։"
+
+#: core/templates/core/discovery_book.html:6
+msgid "Related books on our shelves"
+msgstr "Նմանատիպ գրքեր մեր դարակներում"
+
+#: core/templates/core/email/password_reset_email.txt:1
+msgid "Someone requested a new password for your Folio account."
+msgstr "Ձեր Folio հաշվի համար պահանջվել է գաղտնաբառի վերականգնում։"
+
+#: core/templates/core/email/password_reset_email.txt:3
+msgid "Use this link to choose a new password."
+msgstr "Նոր գաղտնաբառ ընտրելու համար բացեք այս հղումը։"
+
+#: core/templates/core/email/password_reset_email.txt:6
+msgid "If you did not request this, you can ignore this email."
+msgstr "Եթե հարցումը ձերը չէ, կարող եք անտեսել նամակը։"
+
+#: core/templates/core/email/password_reset_subject.txt:1
+msgid "Reset your password"
+msgstr "Վերականգնեք գաղտնաբառը"
+
+#: core/templates/core/explore.html:10
+msgid "Updating the catalogue…"
+msgstr "Գրացուցակը թարմացվում է…"
+
+#: core/templates/core/explore.html:12
+msgid "Could not load these books. Try again."
+msgstr "Չհաջողվեց բեռնել գրքերը։ Կրկին փորձեք։"
+
+#: core/templates/core/explore.html:16
+msgid "Beyond our shelves"
+msgstr "Մեր գրադարանից դուրս"
+
+#: core/templates/core/explore.html:22
+msgid "More books"
+msgstr "Այլ գրքեր"
+
+# | msgid "A library for"
+#: core/templates/core/home.html:9
+msgid "A library, within reach"
+msgstr "Գրադարանը՝ ձեր կողքին"
+
+# | msgid "Find record"
+#: core/templates/core/home.html:10
+msgid "Find your"
+msgstr "Գտեք ձեր"
+
+# | msgid "Your next chapter starts here."
+#: core/templates/core/home.html:10
+msgid "next chapter."
+msgstr "հաջորդ գլուխը։"
+
+# | msgid ""
+# | "Search the library and Open Library together. Borrow a copy or open an "
+# | "available online edition."
+#: core/templates/core/home.html:11
+msgid "Search our shelves and the world beyond. Borrow a book or read an available edition online."
+msgstr ""
+"Որոնեք մեր գրադարանում և դրա սահմաններից դուրս։ Վերցրեք գիրքը կամ կարդացեք առցանց հասանելի "
+"հրատարակությունը։"
+
+#: core/templates/core/home.html:17
+msgid "Where to find books"
+msgstr "Որտեղ գտնել գրքեր"
+
+# | msgid "Clear search"
+#: core/templates/core/home.html:20
+msgid "to search"
+msgstr "որոնելու համար"
+
+# | msgid "Yerevan desk"
+#: core/templates/core/home.html:24 core/templates/core/home.html:25
+msgid "On the reading desk"
+msgstr "Ընթերցասեղանին"
+
+# | msgid "Select a title"
+#: core/templates/core/home.html:29
+#, python-format
+msgid "Select %(title)s"
+msgstr "Ընտրել «%(title)s» գիրքը"
+
+# | msgid "Previous"
+#: core/templates/core/home.html:42
+msgid "Previous book"
+msgstr "Նախորդ գիրքը"
+
+# | msgid "Save book"
+#: core/templates/core/home.html:42
+msgid "Next book"
+msgstr "Հաջորդ գիրքը"
+
+#: core/templates/core/home.html:48
+msgid "A place to begin."
+msgstr "Սկսեք այստեղից։"
+
+# | msgid "Explore this title"
+#: core/templates/core/home.html:48
+msgid "Explore the shelves"
+msgstr "Բացահայտեք մեր գրքերը"
+
+#: core/templates/core/home.html:50
+#, python-format
+msgid "%(n)s title in this library"
+msgid_plural "%(n)s titles in this library"
+msgstr[0] "%(n)s գիրք այս գրադարանում"
+msgstr[1] "%(n)s գիրք այս գրադարանում"
+
+# | msgid "Searching the world catalogue…"
+#: core/templates/core/home.html:50
+msgid "More to discover in the world catalogue."
+msgstr "Ավելի շատ գրքեր՝ համաշխարհային գրացուցակում։"
+
+#: core/templates/core/home.html:53
+msgid "Make yourself at home"
+msgstr "Ձեզ զգացեք ինչպես տանը"
+
+# | msgid "No books out on loan"
+#: core/templates/core/home.html:53
+msgid "Your books. Your own pace."
+msgstr "Ձեր գրքերը՝ ձեր ռիթմով։"
+
+#: core/templates/core/home.html:54
+msgid "Save a title for later, reserve a library copy, and keep your pickup dates and loans together."
+msgstr ""
+"Պահեք գիրքը հետագայի համար, ամրագրեք գրադարանի օրինակը և հետևեք ստացման ժամկետներին ու վերցրած "
+"գրքերին մեկ տեղում։"
+
+#: core/templates/core/home.html:54
+msgid "How borrowing works"
+msgstr "Ինչպես օգտվել գրադարանից"
+
+#: core/templates/core/inbox.html:6
+msgid "The desk inbox"
+msgstr "Գրադարանի նամակները"
+
+#: core/templates/core/inbox.html:6
+msgid "Reader questions, follow-ups and a clear record of what needs attention."
+msgstr "Ընթերցողների հարցերն ու դրանց ընթացքը՝ մեկ տեղում։"
+
+#: core/templates/core/inbox.html:8
+msgid "Search messages"
+msgstr "Որոնել նամակներում"
+
+#: core/templates/core/inbox.html:8
+msgid "Name, email or message"
+msgstr "Անուն, էլ․ փոստ կամ նամակ"
+
+#: core/templates/core/inbox.html:8
+msgid "messages"
+msgstr "նամակ"
+
+#: core/templates/core/inbox.html:9
+msgid "Message status"
+msgstr "Նամակի կարգավիճակ"
+
+#: core/templates/core/inbox.html:9
+msgid "All messages"
+msgstr "Բոլոր նամակները"
+
+#: core/templates/core/inbox.html:10
+msgid "From"
+msgstr "Ուղարկող"
+
+#: core/templates/core/inbox.html:10
+msgid "Received"
+msgstr "Ստացվել է"
+
+#: core/templates/core/inbox.html:10 core/templates/core/inventory.html:11
+#: core/templates/core/operations.html:15 core/templates/core/readers.html:12
+msgid "Actions"
+msgstr "Գործողություններ"
+
+#: core/templates/core/inbox.html:10
+msgid "Open message"
+msgstr "Բացել նամակը"
+
+#: core/templates/core/inbox.html:10
+msgid "A quiet moment at the desk."
+msgstr "Սպասարկման սեղանի հանգիստ պահը։"
+
+#: core/templates/core/inbox.html:10
+msgid "No messages match this view."
+msgstr "Այս պայմաններին համապատասխան նամակներ չկան։"
+
+#: core/templates/core/incident.html:3 core/templates/core/incident.html:7
+msgid "Copy condition"
+msgstr "Օրինակի վիճակը"
+
+#: core/templates/core/incident.html:7
+msgid "Record damage, a lost copy or a return to circulation."
+msgstr "Գրանցեք վնասումը, օրինակի կորուստը կամ վերադարձը շրջանառություն։"
+
+#: core/templates/core/incident.html:10
+msgid "This copy has an active hold or loan."
+msgstr "Այս օրինակն ունի գործող ամրագրում կամ փոխառություն։"
+
+#: core/templates/core/incident.html:11
+msgid "Record condition"
+msgstr "Գրանցել վիճակը"
+
+#: core/templates/core/incident.html:12
+msgid "Keep the circulation record complete"
+msgstr "Պահպանեք շրջանառության ամբողջական պատկերը"
+
+#: core/templates/core/incident.html:12
+msgid ""
+"Describe what happened and any compensation charge. The copy's loan and availability are updated "
+"together."
+msgstr ""
+"Նկարագրեք տեղի ունեցածը և նշեք փոխհատուցման գումարը, եթե կա։ Օրինակի փոխառությունն ու "
+"հասանելիությունը թարմացվում են միաժամանակ։"
+
+#: core/templates/core/incident.html:12
+msgid "When a reserved copy is affected, an available replacement is assigned if possible."
+msgstr "Եթե օրինակը ամրագրված է, հնարավորության դեպքում այն փոխարինվում է այլ հասանելի օրինակով։"
+
+#: core/templates/core/incident.html:12
+msgid "Only restore a copy after it is ready to be borrowed again."
+msgstr "Օրինակը վերադարձրեք շրջանառություն միայն այն ժամանակ, երբ այն կրկին պատրաստ է տրամադրման։"
+
+#: core/templates/core/incident.html:12
+msgid "Condition history"
+msgstr "Վիճակի պատմությունը"
+
+#: core/templates/core/incident.html:12
+msgid "Staff"
+msgstr "Աշխատակից"
+
+#: core/templates/core/inquiry.html:3 core/templates/core/inquiry.html:6
+msgid "Reader message"
+msgstr "Ընթերցողի նամակը"
+
+#: core/templates/core/inquiry.html:6
+msgid "Reply by email"
+msgstr "Պատասխանել էլ․ փոստով"
+
+#: core/templates/core/inquiry.html:8
+msgid "Reply by email opens your email application. Sending and delivery take place there."
+msgstr "Այս կոճակը բացում է ձեր էլ․ փոստի ծրագիրը։ Նամակի ուղարկումն ու առաքումը կատարվում են այնտեղ։"
+
+#: core/templates/core/inquiry.html:9
+msgid "Follow-up"
+msgstr "Հարցի ընթացքը"
+
+#: core/templates/core/inquiry.html:9
+msgid "Save follow-up"
+msgstr "Պահպանել ընթացքը"
+
+#: core/templates/core/inventory.html:7
+msgid "Every copy, its location and its place in circulation."
+msgstr "Յուրաքանչյուր օրինակ, դրա տեղը և շրջանառության կարգավիճակը։"
+
+#: core/templates/core/inventory.html:7
+msgid "Import catalogue"
+msgstr "Ներմուծել գրացուցակ"
+
+#: core/templates/core/inventory.html:7
+msgid "Add a copy"
+msgstr "Ավելացնել օրինակ"
+
+#: core/templates/core/inventory.html:9
+msgid "Title, barcode or location"
+msgstr "Վերնագիր, շտրիխ կոդ կամ գտնվելու վայր"
+
+#: core/templates/core/inventory.html:9
+#, python-format
+msgid "%(n)s copy"
+msgid_plural "%(n)s copies"
+msgstr[0] "%(n)s օրինակ"
+msgstr[1] "%(n)s օրինակ"
+
+#: core/templates/core/inventory.html:10 core/templates/core/inventory.html:11
+msgid "Copy status"
+msgstr "Օրինակի կարգավիճակ"
+
+#: core/templates/core/inventory.html:11
+msgid "Barcode"
+msgstr "Շտրիխ կոդ"
+
+#: core/templates/core/inventory.html:12
+msgid "Check out"
+msgstr "Տրամադրել"
+
+#: core/templates/core/inventory.html:12
+msgid "Condition"
+msgstr "Վիճակ"
+
+#: core/templates/core/inventory.html:12
+msgid "Edit"
+msgstr "Խմբագրել"
+
+#: core/templates/core/inventory.html:13
+msgid "No matching copies"
+msgstr "Համապատասխան օրինակներ չկան"
+
+#: core/templates/core/inventory.html:13
+msgid "Try another title, barcode or shelf location."
+msgstr "Փորձեք այլ վերնագիր, շտրիխկոդ կամ դարակի տեղ։"
+
+#: core/templates/core/login.html:7
+msgid "Welcome back."
+msgstr "Բարի վերադարձ։"
+
+#: core/templates/core/login.html:10
+msgid "Sign in to see your reservations, saved books and due dates."
+msgstr "Մուտք գործեք՝ ձեր ամրագրումները, պահպանված գրքերն ու վերադարձի ժամկետները տեսնելու համար։"
+
+#: core/templates/core/login.html:15
+msgid "Too many failed sign-in attempts. Please try again later."
+msgstr "Մուտքի անհաջող փորձերը շատ են։ Փորձեք ավելի ուշ։"
+
+#: core/templates/core/login.html:17
+msgid "Invalid email or password. Please try again."
+msgstr "Էլ․ հասցեն կամ գաղտնաբառը սխալ է։ Կրկին փորձեք։"
+
+#: core/templates/core/login.html:38
+msgid "Remember me"
+msgstr "Հիշել ինձ"
+
+#: core/templates/core/login.html:40
+msgid "Forgot password?"
+msgstr "Մոռացե՞լ եք գաղտնաբառը"
+
+#: core/templates/core/login.html:42
+msgid "Signing in…"
+msgstr "Մուտք է գործում…"
+
+#: core/templates/core/login.html:43 core/templates/core/services.html:12
+msgid "Create a reader account"
+msgstr "Բացել ընթերցողի հաշիվ"
+
+#: core/templates/core/manage_catalogue.html:7
+msgid "Bring a collection into Folio. Review every change before importing."
+msgstr "Ներմուծեք ձեր հավաքածուն Folio։ Նախքան ներմուծելը ստուգեք բոլոր փոփոխությունները։"
+
+#: core/templates/core/manage_catalogue.html:7
+msgid "Export catalogue"
+msgstr "Արտահանել գրացուցակը"
+
+#: core/templates/core/manage_catalogue.html:9
+msgid "Import steps"
+msgstr "Ներմուծման քայլերը"
+
+#: core/templates/core/manage_catalogue.html:9
+msgid "Upload CSV"
+msgstr "Վերբեռնել CSV"
+
+#: core/templates/core/manage_catalogue.html:9
+msgid "Review changes"
+msgstr "Ստուգել փոփոխությունները"
+
+#: core/templates/core/manage_catalogue.html:9
+msgid "Import"
+msgstr "Ներմուծել"
+
+#: core/templates/core/manage_catalogue.html:10
+msgid "Check the file before importing."
+msgstr "Ստուգեք ֆայլը՝ նախքան ներմուծելը։"
+
+#: core/templates/core/manage_catalogue.html:10
+msgid "No catalogue changes have been made."
+msgstr "Գրացուցակում փոփոխություններ չեն կատարվել։"
+
+#: core/templates/core/manage_catalogue.html:10
+msgid "Row"
+msgstr "Տող"
+
+#: core/templates/core/manage_catalogue.html:12
+msgid "Ready for your review"
+msgstr "Պատրաստ է ստուգման"
+
+#: core/templates/core/manage_catalogue.html:12
+msgid ""
+"Existing ISBNs update the matching title. New copies are added only when the requested total is "
+"higher."
+msgstr ""
+"Գոյություն ունեցող ISBN-ի դեպքում թարմացվում է համապատասխան գիրքը։ Նոր օրինակներ ավելացվում են "
+"միայն, երբ նշված ընդհանուր քանակն ավելի մեծ է։"
+
+#: core/templates/core/manage_catalogue.html:12
+msgid "Choose another file"
+msgstr "Ընտրել այլ ֆայլ"
+
+#: core/templates/core/manage_catalogue.html:13
+msgid "New titles"
+msgstr "Նոր գրքեր"
+
+#: core/templates/core/manage_catalogue.html:13
+msgid "Titles to update"
+msgstr "Թարմացվող գրքեր"
+
+#: core/templates/core/manage_catalogue.html:13
+msgid "New physical copies"
+msgstr "Նոր ֆիզիկական օրինակներ"
+
+#: core/templates/core/manage_catalogue.html:14
+msgid "Import preview"
+msgstr "Ներմուծման նախադիտում"
+
+#: core/templates/core/manage_catalogue.html:14
+msgid "Change"
+msgstr "Փոփոխություն"
+
+#: core/templates/core/manage_catalogue.html:14
+msgid "Language & genre"
+msgstr "Լեզու և ժանր"
+
+#: core/templates/core/manage_catalogue.html:14
+msgid "Copies"
+msgstr "Օրինակներ"
+
+#: core/templates/core/manage_catalogue.html:14
+msgid "Location"
+msgstr "Տեղը"
+
+#: core/templates/core/manage_catalogue.html:14
+msgid "Create"
+msgstr "Ստեղծել"
+
+#: core/templates/core/manage_catalogue.html:14
+msgid "Update"
+msgstr "Թարմացնել"
+
+#: core/templates/core/manage_catalogue.html:15
+msgid "Importing…"
+msgstr "Ներմուծվում է…"
+
+#: core/templates/core/manage_catalogue.html:15
+#, python-format
+msgid "Import %(n)s title"
+msgid_plural "Import %(n)s titles"
+msgstr[0] "Ներմուծել %(n)s գիրք"
+msgstr[1] "Ներմուծել %(n)s գիրք"
+
+#: core/templates/core/manage_catalogue.html:15
+msgid "Review expires"
+msgstr "Հաստատման վերջնաժամկետ"
+
+#: core/templates/core/manage_catalogue.html:18
+msgid "Start with a CSV file"
+msgstr "Սկսեք CSV ֆայլից"
+
+#: core/templates/core/manage_catalogue.html:18
+msgid "Upload your titles and copy counts. You will see a preview before anything is added."
+msgstr "Վերբեռնեք գրքերն ու օրինակների քանակները։ Նախքան ավելացնելը կտեսնեք փոփոխությունների նախադիտումը։"
+
+#: core/templates/core/manage_catalogue.html:18
+msgid "UTF-8 CSV · up to 2 MB · up to 2,000 rows"
+msgstr "UTF-8 CSV · մինչև 2 ՄԲ · մինչև 2 000 տող"
+
+#: core/templates/core/manage_catalogue.html:18
+msgid "Checking file…"
+msgstr "Ֆայլը ստուգվում է…"
+
+#: core/templates/core/manage_catalogue.html:18
+msgid "Review import"
+msgstr "Ստուգել ներմուծումը"
+
+#: core/templates/core/manage_catalogue.html:18
+msgid "Download template"
+msgstr "Ներբեռնել ձևանմուշը"
+
+#: core/templates/core/manage_catalogue.html:19
+msgid "Prepare your collection"
+msgstr "Պատրաստեք ձեր հավաքածուն"
+
+#: core/templates/core/manage_catalogue.html:19
+msgid "Use the template to keep column names and formats consistent."
+msgstr "Օգտագործեք ձևանմուշը՝ սյունակների անուններն ու ձևաչափերը պահպանելու համար։"
+
+#: core/templates/core/manage_catalogue.html:19
+msgid "Required columns"
+msgstr "Պարտադիր սյունակներ"
+
+#: core/templates/core/manage_catalogue.html:19
+msgid "Optional columns"
+msgstr "Ընտրովի սյունակներ"
+
+#: core/templates/core/manage_catalogue.html:19
+msgid "How matching works"
+msgstr "Ինչպես են համընկնումները որոշվում"
+
+#: core/templates/core/manage_catalogue.html:19
+msgid ""
+"Rows match by ISBN or, when it is blank, by title, author and edition. Matching titles are "
+"updated; unmatched rows create new titles. Copy counts are targets; existing copies are never "
+"deleted."
+msgstr ""
+"Տողերը համեմատվում են ISBN-ով, իսկ դրա բացակայության դեպքում՝ վերնագրով, հեղինակով և "
+"հրատարակությամբ։ Համընկնող գրքերը թարմացվում են, մյուս տողերի համար ստեղծվում են նոր գրառումներ։ "
+"Օրինակների քանակը ցանկալի ընդհանուր թիվն է․ առկա օրինակները չեն ջնջվում։"
+
+#: core/templates/core/operations.html:7
+msgid "Reminders, delivery status and scheduled library work."
+msgstr "Հիշեցումներ, առաքման կարգավիճակ և գրադարանի պլանավորված աշխատանքներ։"
+
+#: core/templates/core/operations.html:7
+msgid "Refresh status"
+msgstr "Թարմացնել կարգավիճակը"
+
+#: core/templates/core/operations.html:10
+msgid "Scheduled work needs attention"
+msgstr "Պլանավորված աշխատանքները ուշադրության կարիք ունեն"
+
+#: core/templates/core/operations.html:10
+msgid "Scheduled work is up to date"
+msgstr "Պլանավորված աշխատանքները կատարված են"
+
+#: core/templates/core/operations.html:10
+msgid "Last completed run"
+msgstr "Վերջին ավարտված գործարկումը"
+
+#: core/templates/core/operations.html:10
+msgid "No successful scheduled run has been recorded yet."
+msgstr "Դեռևս հաջող պլանավորված գործարկում չի գրանցվել։"
+
+#: core/templates/core/operations.html:11
+msgid "Email delivery"
+msgstr "Էլ․ նամակների առաքում"
+
+#: core/templates/core/operations.html:11
+msgid "Preview mode: messages are recorded locally and are not delivered to inboxes."
+msgstr "Նախադիտման ռեժիմ․ նամակները գրանցվում են տեղում և չեն ուղարկվում հասցեատերերին։"
+
+#: core/templates/core/operations.html:11
+msgid "Delivery receipts below show the result of each send attempt."
+msgstr "Ստորև նշված գրառումները ցույց են տալիս ուղարկման յուրաքանչյուր փորձի արդյունքը։"
+
+#: core/templates/core/operations.html:13
+msgid "Waiting to send"
+msgstr "Սպասում է ուղարկման"
+
+#: core/templates/core/operations.html:13
+msgid "Queued messages"
+msgstr "Հերթում գտնվող նամակներ"
+
+#: core/templates/core/operations.html:13
+msgid "Recorded deliveries"
+msgstr "Գրանցված առաքումներ"
+
+#: core/templates/core/operations.html:13 core/templates/core/operations.html:20
+msgid "Failed"
+msgstr "Ձախողված"
+
+#: core/templates/core/operations.html:13
+msgid "Check delivery details"
+msgstr "Ստուգեք առաքման մանրամասները"
+
+#: core/templates/core/operations.html:13
+msgid "Needs review"
+msgstr "Ստուգման կարիք ունի"
+
+#: core/templates/core/operations.html:13
+msgid "Delivery is uncertain"
+msgstr "Առաքումը հաստատված չէ"
+
+#: core/templates/core/operations.html:14 core/templates/core/operations.html:15
+msgid "Email deliveries"
+msgstr "Էլ․ նամակների առաքումներ"
+
+#: core/templates/core/operations.html:14
+msgid "A delivery can be retried after its previous attempt has stopped."
+msgstr "Առաքումը կարելի է կրկնել նախորդ փորձի ավարտից հետո։"
+
+#: core/templates/core/operations.html:14
+msgid "Delivery status"
+msgstr "Առաքման կարգավիճակ"
+
+#: core/templates/core/operations.html:14
+msgid "All statuses"
+msgstr "Բոլոր կարգավիճակները"
+
+#: core/templates/core/operations.html:14
+msgid "Apply"
+msgstr "Կիրառել"
+
+#: core/templates/core/operations.html:15
+msgid "Attempts"
+msgstr "Փորձեր"
+
+#: core/templates/core/operations.html:16
+msgid "Delivery details"
+msgstr "Առաքման մանրամասներ"
+
+#: core/templates/core/operations.html:16
+msgid "Next attempt"
+msgstr "Հաջորդ փորձը"
+
+#: core/templates/core/operations.html:16
+msgid ""
+"The provider may already have delivered this message. Retrying could send a duplicate. Retry this"
+" message?"
+msgstr ""
+"Մատակարարը կարող է արդեն առաքած լինել այս նամակը։ Նոր փորձը կարող է կրկնօրինակ ուղարկել։ Կրկի՞ն "
+"ուղարկել։"
+
+#: core/templates/core/operations.html:16
+msgid "Queue retry"
+msgstr "Կրկին ուղարկել հերթ"
+
+#: core/templates/core/operations.html:16
+msgid "Check the provider first; a retry may send a duplicate."
+msgstr "Նախ ստուգեք մատակարարի տվյալները․ կրկնակի փորձը կարող է կրկնօրինակ ուղարկել։"
+
+#: core/templates/core/operations.html:17
+msgid "No deliveries in this view"
+msgstr "Այս պայմաններին համապատասխան առաքումներ չկան"
+
+#: core/templates/core/operations.html:17
+msgid "Queued reminders and verification messages will appear here."
+msgstr "Հերթագրված հիշեցումներն ու հաստատման նամակները կերևան այստեղ։"
+
+#: core/templates/core/operations.html:20
+msgid "Recent scheduled runs"
+msgstr "Վերջին պլանավորված գործարկումները"
+
+#: core/templates/core/operations.html:20
+msgid "Hold expiry, waiting-list allocation and reminder delivery."
+msgstr "Ամրագրումների ժամկետի ավարտ, սպասման ցուցակից հատկացումներ և հիշեցումների առաքում։"
+
+#: core/templates/core/operations.html:20
+msgid "Started"
+msgstr "Սկիզբ"
+
+#: core/templates/core/operations.html:20
+msgid "Result"
+msgstr "Արդյունք"
+
+#: core/templates/core/operations.html:20
+msgid "Duration"
+msgstr "Տևողություն"
+
+#: core/templates/core/operations.html:20
+msgid "Details"
+msgstr "Մանրամասներ"
+
+#: core/templates/core/operations.html:20
+msgid "Completed"
+msgstr "Ավարտված"
+
+#: core/templates/core/operations.html:20
+msgid "Running"
+msgstr "Ընթացքի մեջ"
+
+#: core/templates/core/operations.html:20
+msgid "No scheduled runs have been recorded yet."
+msgstr "Դեռևս պլանավորված գործարկումներ չեն գրանցվել։"
+
+#: core/templates/core/password_reset_complete.html:3
+#: core/templates/core/password_reset_complete.html:4
+msgid "Password updated"
+msgstr "Գաղտնաբառը փոխվեց"
+
+#: core/templates/core/password_reset_complete.html:6
+msgid "Your new password is ready to use."
+msgstr "Կարող եք մուտք գործել նոր գաղտնաբառով։"
+
+#: core/templates/core/password_reset_confirm.html:4 core/templates/core/password_reset_form.html:3
+#: core/templates/core/password_reset_form.html:4
+msgid "Reset password"
+msgstr "Վերականգնել գաղտնաբառը"
+
+#: core/templates/core/password_reset_confirm.html:8
+msgid "Choose a new password"
+msgstr "Ընտրեք նոր գաղտնաբառ"
+
+#: core/templates/core/password_reset_confirm.html:10 core/templates/core/verify_reminders.html:10
+msgid "Link expired"
+msgstr "Հղումն այլևս վավեր չէ"
+
+#: core/templates/core/password_reset_confirm.html:18
+msgid "Check the highlighted fields."
+msgstr "Ստուգեք նշված դաշտերը։"
+
+#: core/templates/core/password_reset_confirm.html:23
+msgid "Save password"
+msgstr "Պահպանել գաղտնաբառը"
+
+#: core/templates/core/password_reset_confirm.html:26
+msgid "This reset link is invalid or has already been used."
+msgstr "Վերականգնման հղումն անվավեր է կամ արդեն օգտագործվել է։"
+
+#: core/templates/core/password_reset_confirm.html:27
+msgid "Request a new link"
+msgstr "Ստանալ նոր հղում"
+
+#: core/templates/core/password_reset_done.html:3 core/templates/core/password_reset_done.html:4
+msgid "Check your inbox"
+msgstr "Ստուգեք ձեր էլ․ փոստը"
+
+#: core/templates/core/password_reset_done.html:6
+msgid "If the address matches an account, a password reset link has been sent."
+msgstr "Եթե այս հասցեով գրանցված հաշիվ կա, գաղտնաբառի վերականգնման հղումն ուղարկվել է։"
+
+#: core/templates/core/password_reset_done.html:7
+msgid "In a local demo, email is written to the server console unless SMTP is configured."
+msgstr ""
+"Տեղային տարբերակում նամակը երևում է սերվերի պատուհանում։ Առաքման համար անհրաժեշտ է կարգավորել "
+"SMTP-ն։"
+
+#: core/templates/core/password_reset_done.html:8
+msgid "Back to sign in"
+msgstr "Վերադառնալ մուտքի էջին"
+
+#: core/templates/core/password_reset_form.html:6
+msgid "Enter your account email to get a reset link."
+msgstr "Գաղտնաբառի վերականգնման հղումն ստանալու համար մուտքագրեք ձեր հաշվի էլ․ հասցեն։"
+
+#: core/templates/core/password_reset_form.html:9
+msgid "Too many reset requests. Please try again later."
+msgstr "Վերականգնման հարցումները շատ են։ Փորձեք ավելի ուշ։"
+
+#: core/templates/core/password_reset_form.html:11
+msgid "Send reset link"
+msgstr "Ուղարկել հղումը"
+
+#: core/templates/core/reader_detail.html:7 core/templates/core/readers.html:11
+msgid "All readers"
+msgstr "Բոլոր ընթերցողները"
+
+#: core/templates/core/reader_detail.html:8
+msgid "Reader record"
+msgstr "Ընթերցողի գրառումը"
+
+#: core/templates/core/reader_detail.html:10
+msgid "Open loans & holds"
+msgstr "Ընթացիկ փոխառություններ և ամրագրումներ"
+
+#: core/templates/core/reader_detail.html:10
+msgid "Paid / waived"
+msgstr "Վճարված / ներված"
+
+#: core/templates/core/reader_detail.html:12
+msgid "Open a slip to view pickup and return details."
+msgstr "Բացեք կտրոնը՝ ստանալու և վերադարձի մանրամասները տեսնելու համար։"
+
+#: core/templates/core/reader_detail.html:13
+msgid "Nothing currently on loan"
+msgstr "Ընթացիկ փոխառություններ չկան"
+
+#: core/templates/core/reader_detail.html:13
+msgid "This reader has no active loans or reservations."
+msgstr "Այս ընթերցողը գործող փոխառություններ կամ ամրագրումներ չունի։"
+
+#: core/templates/core/reader_detail.html:15
+msgid "Payments and waivers reduce recorded charges. Active late fees are shown separately."
+msgstr ""
+"Վճարումներն ու ներումները նվազեցնում են հաշվարկված գումարը։ Կուտակվող ուշացման վճարները "
+"ցուցադրվում են առանձին։"
+
+#: core/templates/core/reader_detail.html:16
+msgid "Outstanding"
+msgstr "Չվճարված"
+
+#: core/templates/core/reader_detail.html:16
+msgid "Recorded"
+msgstr "Գրանցված"
+
+#: core/templates/core/reader_detail.html:18
+msgid "Settlement history"
+msgstr "Մարումների պատմությունը"
+
+#: core/templates/core/reader_detail.html:18
+msgid "Recorded payments and approved waivers."
+msgstr "Գրանցված վճարումներ և հաստատված ներումներ։"
+
+#: core/templates/core/reader_detail.html:18
+msgid "Entry"
+msgstr "Գրառում"
+
+#: core/templates/core/reader_detail.html:18
+msgid "Recorded by"
+msgstr "Գրանցել է"
+
+#: core/templates/core/reader_detail.html:19
+msgid "Copy incidents"
+msgstr "Օրինակների հետ կապված դեպքեր"
+
+#: core/templates/core/reader_detail.html:22
+msgid "Membership details"
+msgstr "Անդամակցության տվյալները"
+
+#: core/templates/core/reader_detail.html:22
+msgid "This membership has expired."
+msgstr "Այս անդամակցության ժամկետը լրացել է։"
+
+#: core/templates/core/reader_detail.html:22
+msgid "Save membership"
+msgstr "Պահպանել անդամակցությունը"
+
+#: core/templates/core/reader_detail.html:22
+msgid "Verified"
+msgstr "Հաստատված"
+
+#: core/templates/core/reader_detail.html:22 core/templates/core/readers.html:11
+#: core/templates/core/readers.html:13
+msgid "Not verified"
+msgstr "Չհաստատված"
+
+#: core/templates/core/readers.html:7
+msgid "Memberships, current reading and balances at the desk."
+msgstr "Անդամակցություններ, ընթացիկ փոխառություններ և չվճարված գումարներ։"
+
+#: core/templates/core/readers.html:10
+msgid "Name, email, phone or reader card"
+msgstr "Անուն, էլ․ փոստ, հեռախոս կամ ընթերցողի քարտ"
+
+#: core/templates/core/readers.html:10
+msgid "Name, email or reader card"
+msgstr "Անուն, էլ․ փոստ կամ ընթերցողի քարտ"
+
+#: core/templates/core/readers.html:10
+msgid "Find reader"
+msgstr "Գտնել ընթերցողին"
+
+#: core/templates/core/readers.html:10
+msgid "readers"
+msgstr "ընթերցող"
+
+#: core/templates/core/readers.html:11
+msgid "Membership status"
+msgstr "Անդամակցության կարգավիճակ"
+
+#: core/templates/core/readers.html:12
+msgid "Card & membership"
+msgstr "Քարտ և անդամակցություն"
+
+#: core/templates/core/readers.html:12
+msgid "Open loans"
+msgstr "Ընթացիկ փոխառություններ"
+
+#: core/templates/core/readers.html:13
+msgid "Expired"
+msgstr "Ժամկետանց"
+
+#: core/templates/core/readers.html:13
+msgid "View reader"
+msgstr "Դիտել ընթերցողին"
+
+#: core/templates/core/readers.html:14
+msgid "No matching reader"
+msgstr "Համապատասխան ընթերցող չկա"
+
+#: core/templates/core/readers.html:14
+msgid "Try a name, email address, phone number or reader card."
+msgstr "Փորձեք անուն, էլ․ փոստի հասցե, հեռախոսահամար կամ ընթերցողի քարտ։"
+
+#: core/templates/core/register.html:4 core/templates/core/register.html:21
+msgid "Create account"
+msgstr "Գրանցվել"
+
+#: core/templates/core/register.html:7
+msgid "Join the library."
+msgstr "Դարձեք ընթերցող։"
+
+#: core/templates/core/register.html:10
+msgid "Keep a reading list, manage your loans and join the queue for a book."
+msgstr "Պահեք գրքերի ցանկ, հետևեք վերցրած գրքերին և հերթագրվեք զբաղված գրքի համար։"
+
+#: core/templates/core/services.html:6
+msgid "Good books."
+msgstr "Լավ գրքեր։"
+
+#: core/templates/core/services.html:6
+msgid "Simple borrowing."
+msgstr "Պարզ փոխառություն։"
+
+#: core/templates/core/services.html:6
+msgid "Everything you need to collect, renew and return a book."
+msgstr "Ինչպես ստանալ գիրքը, երկարաձգել ժամկետը և վերադարձնել այն։"
+
+#: core/templates/core/services.html:8
+msgid "Reserve a copy"
+msgstr "Ամրագրել օրինակ"
+
+#: core/templates/core/services.html:8
+#, python-format
+msgid "Select a title and reserve an available copy. Your pickup window lasts %(hold_hours)s hours."
+msgstr "Ընտրեք գիրքը և ամրագրեք ազատ օրինակը։ Այն կարող եք ստանալ %(hold_hours)s ժամվա ընթացքում։"
+
+#: core/templates/core/services.html:9
+msgid "Collect at the desk"
+msgstr "Ստացեք գրադարանում"
+
+#: core/templates/core/services.html:9
+#, python-format
+msgid "Bring your slip and a photo ID. Your %(loan_days)s-day loan starts at pickup."
+msgstr ""
+"Ներկայացրեք կտրոնը և լուսանկարով անձը հաստատող փաստաթուղթ։ %(loan_days)s օրը հաշվվում է գիրքն "
+"ստանալու պահից։"
+
+#: core/templates/core/services.html:10
+msgid "Renew or return"
+msgstr "Երկարաձգել կամ վերադարձնել"
+
+#: core/templates/core/services.html:10
+#, python-format
+msgid ""
+"Members can renew once before a loan becomes overdue if nobody is waiting. Late returns accrue "
+"%(fine_per_day)s %(fine_currency)s per day."
+msgstr ""
+"Մինչև վերադարձի ժամկետը կարող եք մեկ անգամ երկարաձգել այն, եթե հերթ չկա։ Ուշացման յուրաքանչյուր "
+"օրվա տույժը %(fine_per_day)s %(fine_currency)s է։"
+
+#: core/templates/core/services.html:11
+msgid "Keep your reading together"
+msgstr "Ձեր ընթերցանությունը՝ մեկ տեղում"
+
+#: core/templates/core/services.html:11
+#, python-format
+msgid ""
+"Your shelf keeps track of your reservations, due dates and saved books. You can have up to "
+"%(max_loans)s active holds or loans at a time."
+msgstr ""
+"Ձեր դարակում կգտնեք ամրագրումները, վերադարձի ժամկետներն ու պահված գրքերը։ Միաժամանակ կարող եք "
+"ունենալ մինչև %(max_loans)s գործող ամրագրում կամ փոխառություն։"
+
+#: core/templates/core/services.html:12
+msgid "Open my shelf"
+msgstr "Բացել իմ դարակը"
+
+#: core/templates/core/services.html:13
+msgid "Plan your visit"
+msgstr "Պլանավորեք ձեր այցը"
+
+#: core/templates/core/services.html:13
+msgid "Sample hours"
+msgstr "Օրինակելի աշխատաժամեր"
+
+#: core/templates/core/services.html:13
+msgid "Opening hours"
+msgstr "Աշխատանքային ժամեր"
+
+#: core/templates/core/services.html:13
+msgid "Today"
+msgstr "Այսօր"
+
+#: core/templates/core/services.html:13
+msgid "Local time in Yerevan"
+msgstr "Երևանի տեղական ժամանակով"
+
+#: core/templates/core/verify_reminders.html:18
+msgid "Confirm reminders"
+msgstr "Հաստատել հիշեցումները"
+
+#: core/templates/core/verify_reminders.html:21
+msgid "Request a fresh confirmation link from your profile."
+msgstr "Անձնական տվյալների էջից խնդրեք հաստատման նոր հղում։"
+
+msgid "A shelf for you."
+msgstr "Գրադարակ՝ ձեզ համար։"
+
+msgid "Aggregate circulation and inventory insights; no reader identities."
+msgstr "Գրքերի տրամադրման և ֆոնդի ամփոփ վիճակագրություն՝ առանց ընթերցողների անձնական տվյալների։"
+
+msgid "Analytics"
+msgstr "Վերլուծություն"
+
+msgid "Available copies"
+msgstr "Հասանելի օրինակներ"
+
+msgid "Back to the full catalogue"
+msgstr "Վերադառնալ ամբողջական գրացուցակին"
+
+msgid "Book"
+msgstr "Գիրք"
+
+msgid "Browse the catalogue"
+msgstr "Դիտել գրացուցակը"
+
+msgid "By meaning (local ML)"
+msgstr "Ըստ իմաստի (տեղային մեքենայական ուսուցում)"
+
+msgid "Catalogue titles"
+msgstr "Գրացուցակի անվանումներ"
+
+msgid "Checkouts"
+msgstr "Տրամադրումներ"
+
+msgid "Checkouts in period"
+msgstr "Տրամադրումներ տվյալ ժամանակահատվածում"
+
+msgid "Daily checkout count"
+msgstr "Օրական տրամադրումների քանակ"
+
+msgid "Daily checkouts"
+msgstr "Օրական տրամադրումներ"
+
+msgid "Discovery"
+msgstr "Բացահայտում"
+
+msgid "Explore the local collection by meaning, topic or words in a description."
+msgstr "Որոնեք տեղային հավաքածուում ըստ իմաստի, թեմայի կամ նկարագրության բառերի։"
+
+msgid "Find your next read."
+msgstr "Գտեք ձեր հաջորդ գիրքը։"
+
+msgid "For example: astronomy or mystery stories"
+msgstr "Օրինակ՝ աստղագիտություն կամ դետեկտիվ պատմություններ"
+
+msgid "Full text"
+msgstr "Ամբողջական տեքստ"
+
+msgid "Inventory status"
+msgstr "Ֆոնդի վիճակը"
+
+msgid "Library analytics"
+msgstr "Գրադարանի վերլուծություն"
+
+msgid "Most borrowed titles"
+msgstr "Ամենաշատ տրամադրված գրքերը"
+
+msgid "No checkouts in this period."
+msgstr "Այս ժամանակահատվածում գրքեր չեն տրամադրվել։"
+
+msgid "No matches. Try another phrase or switch search methods."
+msgstr "Համընկնումներ չկան։ Փորձեք այլ արտահայտություն կամ փոխեք որոնման եղանակը։"
+
+msgid "No new suggestions yet. Browse the catalogue to discover more titles."
+msgstr "Նոր առաջարկներ դեռ չկան։ Դիտեք գրացուցակը՝ ավելի շատ գրքեր գտնելու համար։"
+
+msgid "Open holds"
+msgstr "Ակտիվ ամրագրումներ"
+
+msgid "Peak"
+msgstr "Առավելագույնը"
+
+msgid "Period"
+msgstr "Ժամանակահատված"
+
+msgid "Popular books to get you started. Save or borrow titles to help us personalize future suggestions."
+msgstr "Սկսեք հանրաճանաչ գրքերից։ Պահպանեք կամ վերցրեք գրքեր՝ հետագա առաջարկներն անհատականացնելու համար։"
+
+msgid ""
+"Public portfolio demo: browse sample books only. Reader accounts and staff operations are "
+"available in the local demo."
+msgstr ""
+"Պորտֆոլիոյի հանրային ցուցադրություն․ հասանելի է միայն օրինակելի գրացուցակը։ Ընթերցողի հաշիվներն "
+"ու աշխատակցի գործառույթները հասանելի են տեղային ցուցադրությունում։"
+
+msgid "Recommended books"
+msgstr "Առաջարկվող գրքեր"
+
+msgid "Recommended for you"
+msgstr "Առաջարկվում է ձեզ"
+
+msgid "Search by meaning or description"
+msgstr "Որոնել ըստ իմաստի կամ նկարագրության"
+
+msgid "Search method"
+msgstr "Որոնման եղանակ"
+
+msgid "Search results"
+msgstr "Որոնման արդյունքներ"
+
+msgid "Smart catalogue search"
+msgstr "Խելացի որոնում գրացուցակում"
+
+msgid ""
+"Suggestions based on the topics in books you saved or borrowed. Calculated locally; your reading "
+"history is not sent to an AI provider."
+msgstr ""
+"Առաջարկներ՝ ձեր պահպանած կամ վերցրած գրքերի թեմաների հիման վրա։ Մշակումը կատարվում է տեղում. ձեր "
+"ընթերցանության պատմությունը չի փոխանցվում ԱԲ ծառայությանը։"
+
+msgid ""
+"The meaning-based model uses a bounded local catalogue and may miss relevant books. Full text "
+"searches the full local catalogue. No query is sent to an external AI service."
+msgstr ""
+"Իմաստային մոդելն օգտագործում է սահմանափակ տեղային գրացուցակ և կարող է բաց թողնել համապատասխան "
+"գրքեր։ Ամբողջական տեքստով որոնումն ընդգրկում է ողջ տեղային գրացուցակը։ Հարցումները չեն ուղարկվում"
+" արտաքին ԱԲ ծառայության։"
+
+msgid "View exact daily counts"
+msgstr "Դիտել օրական ճշգրիտ տվյալները"
+
+msgid "What are you interested in?"
+msgstr "Ի՞նչն է ձեզ հետաքրքրում։"
+
+msgid "Your library"
+msgstr "Ձեր գրադարանը"
+
+msgid "matches"
+msgstr "համընկնումներ"
+

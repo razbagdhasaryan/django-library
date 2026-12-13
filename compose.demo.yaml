@@ -1,0 +1,46 @@
+# Public portfolio demo, isolated from real users and production data.
+# docker compose --env-file .env.demo -f compose.demo.yaml up --build -d
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      DJANGO_DEBUG: 'False'
+      DEMO_MODE: 'True'
+      PUBLIC_DEMO_READ_ONLY: 'True'
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set a unique demo secret}
+      DJANGO_ALLOWED_HOSTS: ${SITE_DOMAIN:?Set a real domain},localhost,127.0.0.1,web
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://${SITE_DOMAIN:?Set a real domain}
+      PUBLIC_BASE_URL: https://${SITE_DOMAIN:?Set a real domain}
+      TRUSTED_PROXY_COUNT: '1'
+      DISCOVERY_ENABLED: 'False'
+      DB_SQLITE_PATH: /data/demo.sqlite3
+      EMAIL_BACKEND: django.core.mail.backends.dummy.EmailBackend
+      SMART_CATALOGUE_LIMIT: '2000'
+    volumes:
+      - demo_data:/data
+    expose: ['8000']
+    command: ['sh', '-c', 'python manage.py migrate --noinput && python manage.py seed_demo && exec gunicorn library.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 60']
+    healthcheck:
+      test: [CMD, python, '-c', 'import urllib.request; urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:8000/health/ready/", headers={"X-Forwarded-Proto":"https"}), timeout=5)']
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 45s
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set a real domain}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - demo_caddy_data:/data
+      - demo_caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+volumes:
+  demo_data:
+  demo_caddy_data:
+  demo_caddy_config:

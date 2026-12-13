@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+{% load i18n %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block description %}{{ book.title }} — {{ book.author }}. {% translate "Check availability and reserve a copy." %}{% endblock %}
+{% block content %}
+<div class="wrap detail-page">
+  <a class="back-link" href="{% url 'explore' %}">← {% translate "Back to catalogue" %}</a>
+  <article class="book-detail">
+    <div class="detail-art"><span class="detail-art-label">{% translate "The collection" %} / {{ book.language_code|upper }}</span><div class="detail-jacket">{% include "core/_jacket.html" with eager=True %}</div><div class="detail-art-foot"><span>FOLIO / {% translate "Reading room" %}</span><span>{% translate book.genre %}</span></div></div>
+    <div class="detail-content">
+      <p class="eyebrow"><span class="short-rule"></span>{% translate book.genre %}</p><h1>{{ book.title }}</h1><p class="byline">{{ book.author }}</p>
+      {% if book.description %}<p class="description">{{ book.description }}</p>{% endif %}
+      <dl class="metadata"><div><dt>{% translate "Language" %}</dt><dd>{% translate book.language %}</dd></div>{% if book.publication_year %}<div><dt>{% translate "Published" %}</dt><dd>{{ book.publication_year }}</dd></div>{% endif %}{% if book.page_count %}<div><dt>{% translate "Pages" %}</dt><dd>{{ book.page_count }}</dd></div>{% endif %}<div><dt>{% translate "Publisher" %}</dt><dd>{{ book.publisher.name }}</dd></div>{% if book.isbn %}<div><dt>ISBN</dt><dd>{{ book.isbn }}</dd></div>{% endif %}{% if book.edition %}<div><dt>{% translate "Edition" %}</dt><dd>{{ book.edition }}</dd></div>{% endif %}</dl>
+      {% include "core/_reservation_panel.html" %}
+      {% if user.is_authenticated %}<form method="post" action="{% url 'save_book' book.pk %}" class="save-control" data-async-action="save">{% csrf_token %}<button name="state" value="{% if saved %}remove{% else %}save{% endif %}" aria-pressed="{% if saved %}true{% else %}false{% endif %}"><span class="mini-bookmark" aria-hidden="true"></span><span data-save-label>{% if saved %}{% translate "Saved" %}{% else %}{% translate "Save to my shelf" %}{% endif %}</span></button></form>{% endif %}
+    </div>
+  </article>
+  {% if related_books %}<section class="related-section"><div class="section-heading"><div><p class="eyebrow">{% translate "Keep exploring" %}</p><h2>{% translate "You may also like" %}</h2></div><a class="btn btn-line" href="{% url 'explore' %}?genre={{ book.genre|urlencode }}">{% translate "View all" %}<span aria-hidden="true">↗</span></a></div><div class="book-grid related-grid">{% include "core/_book_cards.html" with books=related_books %}</div></section>{% endif %}
+</div>
+{% endblock %}
